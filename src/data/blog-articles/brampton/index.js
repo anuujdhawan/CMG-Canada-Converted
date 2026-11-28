@@ -1,4 +1,6 @@
 /** Locally focused Brampton and Peel articles. */
+import bramptonExpressEntryResearchersNovember2026 from "./brampton-express-entry-researchers-november-2026";
+import bramptonOntarioRediProgramEligibility2027 from "./brampton-ontario-redi-program-eligibility-2027";
 import bramptonStemExpressEntryDraw2026 from "./brampton-stem-express-entry-draw-2026";
 import expressEntryCrsChangesBramptonNovember2026 from "./express-entry-crs-changes-brampton-november-2026";
 import expressEntry2026CategoriesBramptonWorkers from "./express-entry-2026-categories-brampton-workers";
@@ -28,6 +30,8 @@ import proceduralFairnessLetterResponseBrampton from "./procedural-fairness-lett
 import bramptonInternationalStudentHousingStatusChecklist from "./brampton-international-student-housing-status-checklist";
 
 export default {
+  "brampton-express-entry-researchers-november-2026": bramptonExpressEntryResearchersNovember2026,
+  "brampton-ontario-redi-program-eligibility-2027": bramptonOntarioRediProgramEligibility2027,
   "brampton-stem-express-entry-draw-2026": bramptonStemExpressEntryDraw2026,
   "express-entry-crs-changes-brampton-november-2026": expressEntryCrsChangesBramptonNovember2026,
   "express-entry-2026-categories-brampton-workers": expressEntry2026CategoriesBramptonWorkers,

@@ -335,6 +335,34 @@ const BLOG_IMAGE_BY_CATEGORY = {
  * image hosts or runtime downloads.
  */
 const BLOG_IMAGE_BY_RESEARCH_SLUG = {
+  "brampton-express-entry-researchers-november-2026": {
+    src: "/images/blog/brampton-researchers-express-entry-november-2026.webp",
+    alt: "A researcher examining a chemical formula on a laptop in a laboratory",
+    socialSrc: "/images/blog/brampton-researchers-express-entry-november-2026.jpg",
+    socialAlt: "A researcher working at a laboratory computer",
+    socialType: "image/jpeg",
+  },
+  "brampton-ontario-redi-program-eligibility-2027": {
+    src: "/images/blog/ontario-redi-2026-2027.webp",
+    alt: "A snow-covered church in Greater Sudbury, an Ontario REDI partner community",
+    socialSrc: "/images/blog/ontario-redi-2026-2027.jpg",
+    socialAlt: "A snow-covered Greater Sudbury church representing an Ontario regional community",
+    socialType: "image/jpeg",
+  },
+  "humanitarian-compassionate-pr-2027-canada": {
+    src: "/images/blog/humanitarian-pr-2027.webp",
+    alt: "People carefully reviewing papers together at a desk",
+    socialSrc: "/images/blog/humanitarian-pr-2027.jpg",
+    socialAlt: "People reviewing documents together",
+    socialType: "image/jpeg",
+  },
+  "family-pr-transition-spaces-2027-canada": {
+    src: "/images/blog/in-canada-family-pr-2027.webp",
+    alt: "A family embracing at home beside a bright window",
+    socialSrc: "/images/blog/in-canada-family-pr-2027.jpg",
+    socialAlt: "A family sharing a warm embrace at home",
+    socialType: "image/jpeg",
+  },
   "brampton-stem-express-entry-draw-2026": {
     src: "/images/blog/brampton-stem-express-entry-2026.webp",
     alt: "Two science professionals working at computer stations in a laboratory",

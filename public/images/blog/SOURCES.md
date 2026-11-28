@@ -7,3 +7,12 @@ The following Unsplash photographs were downloaded and converted to local WebP a
 - `protected-persons-pr-initiative-2026.webp` / `.jpg`: [A family walks on a wooden boardwalk](https://unsplash.com/photos/a-family-walks-on-a-wooden-boardwalk-4joDZIJNEEg). Used as a general family image; the people shown are not identified as protected persons or clients.
 
 License: [Unsplash License](https://unsplash.com/license).
+
+## Additional covers downloaded November 28, 2026
+
+These Pexels photographs were downloaded from their free photo pages and converted into local 1600×900 WebP article covers and optimized 1200×630 JPEG social previews. They are illustrative stock images, not CMG clients or applicants. The [Pexels License](https://www.pexels.com/license/) permits free use and modification.
+
+- brampton-researchers-express-entry-november-2026.webp / .jpg: Artem Podrez, [Brunette woman looking at a chemical formula on a laptop screen](https://www.pexels.com/photo/brunette-woman-looking-at-chemical-formula-on-laptop-screen-8533093/). Illustrates research work; it does not depict a specific Express Entry candidate or Brampton institution.
+- ontario-redi-2026-2027.webp / .jpg: Ahmad Aquib, [Historic church in snowy Greater Sudbury](https://www.pexels.com/photo/historic-church-in-snowy-greater-sudbury-31136665/). Depicts Greater Sudbury, one of Ontario’s named REDI partner communities.
+- humanitarian-pr-2027.webp / .jpg: Mikhail Nilov, [People reviewing documents](https://www.pexels.com/photo/a-close-up-shot-of-people-reviewing-documents-8730981/). Illustrative only; the documents are not identified as immigration records.
+- in-canada-family-pr-2027.webp / .jpg: Vlada Karpovich, [Happy family hugging near a window](https://www.pexels.com/photo/happy-family-hugging-4609037/). Illustrative family image; the people are not identified as applicants or clients.

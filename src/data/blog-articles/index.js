@@ -16,6 +16,8 @@
  */
 
 import bramptonArticles from "./brampton";
+import humanitarianCompassionatePr2027Canada from "./humanitarian-compassionate-pr-2027-canada";
+import familyPrTransitionSpaces2027Canada from "./family-pr-transition-spaces-2027-canada";
 import expressEntryFrenchLanguageDrawNovember2026 from "./express-entry-french-language-draw-november-2026";
 import protectedPersonsPrInitiativeCanada2026 from "./protected-persons-pr-initiative-canada-2026";
 import canadaImmigrationLevelsPlan2027To2029 from "./canada-immigration-levels-plan-2027-2029";
@@ -79,6 +81,8 @@ import oecdCanadaPermanentMigration2025WhatItMeans from "./oecd-canada-permanent
 /** Article bodies keyed by the slug used in `blog-research.js`. */
 export const BLOG_ARTICLES = {
   ...bramptonArticles,
+  "humanitarian-compassionate-pr-2027-canada": humanitarianCompassionatePr2027Canada,
+  "family-pr-transition-spaces-2027-canada": familyPrTransitionSpaces2027Canada,
   "express-entry-french-language-draw-november-2026": expressEntryFrenchLanguageDrawNovember2026,
   "protected-persons-pr-initiative-canada-2026": protectedPersonsPrInitiativeCanada2026,
   "northwest-territories-pnp-350-nominations-november-2026": northwestTerritoriesPnp350NominationsNovember2026,
