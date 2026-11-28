@@ -3,29 +3,12 @@ import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { getImageObjectPosition } from "@/lib/imagePresentation";
 import { getLatestBlogPosts } from "@/lib/latestBlogs";
-import {
-  LatestBlogsCarouselControl,
-  LatestBlogsCarouselObserver,
-} from "./LatestBlogsCarouselControls";
+import { LatestBlogsCarouselControl } from "./LatestBlogsCarouselControls";
 
 /**
- * "Latest guides" strip — a continuously auto-scrolling carousel of blog cards.
- *
- * How the seamless loop works: the track renders the same set of cards twice and
- * translates by exactly -50%. Each card carries its own `margin-right` (instead
- * of a flex `gap`) so that 50% of the track width is precisely one full set,
- * including the trailing gutter — with `gap` the loop drifts by half a gutter
- * every cycle.
- *
- * Accessibility: the second (duplicate) set is decorative — `aria-hidden`,
- * `inert`, no links and no headings — so keyboard and screen-reader users meet
- * every article exactly once. The motion itself is CSS-only, so it also works
- * with JavaScript disabled, and it stops entirely under
- * `prefers-reduced-motion` (where the strip becomes a normal scroll area).
+ * "Latest guides" strip. A single scrollable list keeps each guide available
+ * without duplicating cards to create an infinite animation.
  */
-
-/** Seconds one card takes to travel past a fixed point. */
-const SECONDS_PER_CARD = 5.6;
 
 /** Static data — safe to resolve once at module scope. */
 const POSTS = getLatestBlogPosts();
@@ -47,20 +30,18 @@ const CARD_CLASS = [
   "focus-visible:before:scale-x-100",
 ].join(" ");
 
-function BlogCard({ post, decorative = false }) {
-  const TitleTag = decorative ? "span" : "h3";
-
-  const content = (
-    <>
+function BlogCard({ post }) {
+  return (
+    <Link href={post.href} className={CARD_CLASS}>
       <figure className="cmg-blog-marquee__media relative m-0 aspect-[16/10] overflow-hidden bg-[var(--secondary)] after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(180deg,transparent_46%,color-mix(in_srgb,var(--cmg-template-deep-surface)_78%,transparent)_100%)] after:content-['']">
         <Image
           className="object-cover [transition:transform_.8s_cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]"
           src={post.cover.src}
-          alt={decorative ? "" : post.cover.alt}
+          alt={post.cover.alt}
           fill
           quality={75}
           sizes="(max-width: 1043px) 240px, (max-width: 1426px) 23vw, 328px"
-          style={{ objectPosition: getImageObjectPosition(post.cover.src) }}
+          style={{ objectPosition: getImageObjectPosition(post.cover.src), objectFit: "cover" }}
         />
         <span className="absolute left-[0.8rem] top-[0.8rem] z-[1] inline-flex items-center gap-[6px] rounded-full border border-[color-mix(in_srgb,var(--template-on-primary)_26%,transparent)] bg-[color-mix(in_srgb,var(--cmg-template-deep-surface)_64%,transparent)] px-[11px] py-[6px] text-[10px] font-extrabold uppercase leading-none tracking-[.13em] text-[var(--template-on-primary)] backdrop-blur-[10px]">
           <BookOpen width={12} height={12} aria-hidden="true" />
@@ -69,9 +50,9 @@ function BlogCard({ post, decorative = false }) {
       </figure>
 
       <div className="flex flex-1 flex-col p-[20px_20px_18px]">
-        <TitleTag className="cmg-blog-marquee__title m-0 text-[19px] font-extrabold leading-[1.26] tracking-[-.01em] text-[var(--ink)]">
+        <h3 className="cmg-blog-marquee__title m-0 text-[19px] font-extrabold leading-[1.26] tracking-[-.01em] text-[var(--ink)]">
           {post.title}
-        </TitleTag>
+        </h3>
         <p className="cmg-blog-marquee__text m-0 mt-[10px] text-[13.5px] leading-[1.62] text-[var(--muted)]">
           {post.description}
         </p>
@@ -85,22 +66,6 @@ function BlogCard({ post, decorative = false }) {
           />
         </span>
       </div>
-    </>
-  );
-
-  // The duplicate half of the loop is pure decoration: not focusable, not
-  // announced, and carrying no links or headings of its own.
-  if (decorative) {
-    return (
-      <div className={CARD_CLASS} aria-hidden="true" inert>
-        {content}
-      </div>
-    );
-  }
-
-  return (
-    <Link href={post.href} className={CARD_CLASS}>
-      {content}
     </Link>
   );
 }
@@ -141,21 +106,14 @@ export default function LatestBlogsCarousel() {
           id="latest-guides-viewport"
           className="cmg-blog-marquee__viewport"
         >
-          <div
-            className="cmg-blog-marquee__track"
-            style={{ "--cmg-blog-duration": `${POSTS.length * SECONDS_PER_CARD}s` }}
-          >
+          <div className="cmg-blog-marquee__track">
             {POSTS.map((post) => (
               <BlogCard key={post.id} post={post} />
-            ))}
-            {POSTS.map((post) => (
-              <BlogCard key={`loop-${post.id}`} post={post} decorative />
             ))}
           </div>
         </div>
 
         <LatestBlogsCarouselControl direction="next" />
-        <LatestBlogsCarouselObserver />
       </div>
 
       <div className="section-inner relative mx-auto w-[var(--container)]">

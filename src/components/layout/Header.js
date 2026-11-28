@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronDown, AlertTriangle, ArrowRight } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 import { navigation } from "@/config/navigation";
 import { site } from "@/config/site";
 import { cn, slugify } from "@/lib/utils";
@@ -164,35 +164,27 @@ function MegaDropdown({ item }) {
 }
 
 function DropdownLink({ link }) {
+  const className = "relative flex items-start gap-2.5 rounded-lg px-2.5 py-2 pr-7 text-[13px] font-semibold leading-tight text-ink no-underline transition-[background,color] duration-150 hover:bg-accent-soft hover:text-primary focus-visible:bg-accent-soft focus-visible:text-primary after:absolute after:right-2.5 after:top-1/2 after:-translate-y-1/2 after:content-['→'] after:text-primary after:opacity-0 after:transition-[opacity,transform] after:duration-200 hover:after:translate-x-0.5 hover:after:opacity-100 focus-visible:after:translate-x-0.5 focus-visible:after:opacity-100";
   const content = (
-    <span className="group relative flex items-start gap-2.5 px-2.5 py-2 transition-all duration-150">
-      {link.urgent && <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />}
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="flex items-start gap-1.5 text-[13px] font-semibold text-ink leading-tight transition-colors">
-          <span className="dropdown-item-title min-w-0 flex-1">{link.label}</span>
-          {link.urgent && (
-            <span className="shrink-0 rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white border border-primary shadow-sm">
-              Urgent
-            </span>
-          )}
+    <>
+      <span className="dropdown-item-title min-w-0 flex-1">{link.label}</span>
+      {link.urgent && (
+        <span className="shrink-0 rounded-full border border-primary bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white shadow-sm">
+          Urgent
         </span>
-      </span>
-      <ArrowRight
-        aria-hidden
-        className="mt-0.5 h-3 w-3 shrink-0 -translate-x-1 opacity-0 text-primary transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
-      />
-    </span>
+      )}
+    </>
   );
 
   if (link.external) {
     return (
-      <a href={link.href} target="_blank" rel="noopener noreferrer" className="block">
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className={className}>
         {content}
       </a>
     );
   }
   return (
-    <Link href={link.href} className="block">
+    <Link href={link.href} className={className}>
       {content}
     </Link>
   );
@@ -242,21 +234,10 @@ function NavItemInner({ item, hasPanel = false }) {
  * scrolled states are enhanced by a small client controller. */
 const NAV_ITEM_CLASS = "relative flex items-center gap-1 rounded-md px-0.5 py-2.5 text-[12px] xl:text-[12px] font-semibold text-white transition-all duration-150 whitespace-nowrap";
 
-function activePathsFor(item) {
-  return [
-    item.href,
-    ...(item.columns || []).flatMap((column) => column.items || []).map((link) => link.href),
-    ...(item.children || []).map((link) => link.href),
-    item.featured?.href,
-  ].filter(Boolean);
-}
-
-const ACTIVE_NAV_RULES = navigation.header.map(activePathsFor);
-
 export default function Header() {
   return (
     <>
-      <HeaderInteractionController activeNavRules={ACTIVE_NAV_RULES} />
+      <HeaderInteractionController />
       <header className="site-header fixed top-0 inset-x-0" style={{ zIndex: 200 }}>
         <div className="site-header__utility-strip">
           <div className="site-header__utility-inner mx-auto flex h-9 max-w-7xl items-center justify-end px-4 sm:px-6 lg:px-8">
@@ -280,6 +261,7 @@ export default function Header() {
                         <div key={item.label} data-nav-menu data-nav-label={item.label}>
                           <button
                             data-nav-index={index}
+                            data-nav-href={item.href || ""}
                             data-nav-trigger
                             className={cn(NAV_ITEM_CLASS, standaloneClass)}
                             aria-haspopup="true"

@@ -34,6 +34,9 @@ const nextConfig = {
     // against the site's images; at quality 75 our sampled photos encoded larger.
     formats: ["image/webp"],
     qualities: [60, 75],
+    // Public image filenames are not content-hashed, so keep the optimizer's
+    // cache useful without making updated images stale for an entire year.
+    minimumCacheTTL: 60 * 60 * 24,
   },
 
   async headers() {
@@ -48,6 +51,14 @@ const nextConfig = {
       {
         source: "/_next/static/media/:filename(.*\\.woff2?)",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+      {
+        source: "/api/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
   },

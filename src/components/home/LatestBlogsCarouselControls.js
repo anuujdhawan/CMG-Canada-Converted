@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const MOBILE_CONTROL_STYLE = {
+const CONTROL_STYLE = {
   position: "absolute",
   top: "50%",
   zIndex: 5,
@@ -21,11 +20,11 @@ const MOBILE_CONTROL_STYLE = {
   cursor: "pointer",
 };
 
-function scrollMobileCard(direction) {
+function scrollGuideCard(direction) {
   const viewport = document.getElementById("latest-guides-viewport");
   if (!viewport) return;
 
-  const cards = Array.from(viewport.querySelectorAll(".cmg-blog-marquee__card:not([inert])"));
+  const cards = Array.from(viewport.querySelectorAll(".cmg-blog-marquee__card"));
   const firstCard = cards[0];
   if (!firstCard) return;
 
@@ -34,7 +33,12 @@ function scrollMobileCard(direction) {
   if (!cardStride) return;
 
   const currentIndex = Math.round(viewport.scrollLeft / cardStride);
-  const targetIndex = (currentIndex + direction + cards.length) % cards.length;
+  const lastIndex = Math.max(0, Math.round((viewport.scrollWidth - viewport.clientWidth) / cardStride));
+  const targetIndex = direction > 0 && currentIndex >= lastIndex
+    ? 0
+    : direction < 0 && currentIndex <= 0
+      ? lastIndex
+      : Math.max(0, Math.min(lastIndex, currentIndex + direction));
 
   viewport.scrollTo({
     left: targetIndex * cardStride,
@@ -48,33 +52,14 @@ export function LatestBlogsCarouselControl({ direction }) {
 
   return (
     <button
-      className="cmg-blog-marquee__control hidden max-[620px]:flex"
-      style={{ ...MOBILE_CONTROL_STYLE, ...(previous ? { left: "0.5rem" } : { right: "0.5rem" }) }}
+      className="cmg-blog-marquee__control inline-flex"
+      style={{ ...CONTROL_STYLE, ...(previous ? { left: "0.5rem" } : { right: "0.5rem" }) }}
       type="button"
       aria-label={`${previous ? "Previous" : "Next"} immigration guide`}
       aria-controls="latest-guides-viewport"
-      onClick={() => scrollMobileCard(previous ? -1 : 1)}
+      onClick={() => scrollGuideCard(previous ? -1 : 1)}
     >
       <Icon width={22} height={22} aria-hidden="true" />
     </button>
   );
-}
-
-export function LatestBlogsCarouselObserver() {
-  useEffect(() => {
-    const viewport = document.getElementById("latest-guides-viewport");
-    if (!viewport || typeof IntersectionObserver === "undefined") return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) delete viewport.dataset.paused;
-        else viewport.dataset.paused = "true";
-      },
-      { threshold: 0 },
-    );
-    observer.observe(viewport);
-    return () => observer.disconnect();
-  }, []);
-
-  return null;
 }

@@ -2830,55 +2830,31 @@ html[data-theme="light"] .cmg-template-home .live-success-videos__arrow:focus-vi
     transition: none;
   }
 }
-/* ---------------------------------------------------------------------------
-   Latest blog carousel — the "Fresh guidance…" band on the homepage and on
-   service pages. A seamless, continuously auto-scrolling strip of article
-   cards: the track holds two identical sets and translates by exactly -50%.
-
-   Two details are load-bearing:
-
-   1. Each card carries its own `margin-right` instead of the track using a flex
-      `gap`. With `gap` the track width is `2n·card + (2n-1)·gap`, and half of
-      that is *not* one full set — the loop drifts by half a gutter every cycle
-      and visibly stutters. With a per-card margin the width is `2n·(card +
-      gutter)` and -50% lands exactly on the first card of the duplicate set.
-
-   2. The hover/focus pause lives on the viewport, not on the cards. The
-      duplicate half of the loop is `inert`, so it is not hit-testable; pausing
-      per-card would release the pause whenever the pointer sat over a duplicate
-      and the strip would jerk. The viewport always receives the pointer.
---------------------------------------------------------------------------- */
+/* Latest homepage guide rail. */
 .cmg-blog-marquee {
   --cmg-blog-card: clamp(15rem, 23vw, 20.5rem);
   --cmg-blog-gutter: clamp(0.85rem, 1.4vw, 1.2rem);
 }
 .cmg-blog-marquee__viewport {
   position: relative;
-  overflow: hidden;
+  overflow-x: auto;
   padding: 0.4rem 0 1.15rem;
   margin: 0 max(1rem, calc(var(--cmg-blog-card) * 0.4));
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.cmg-blog-marquee__viewport::-webkit-scrollbar {
+  display: none;
 }
 .cmg-blog-marquee__track {
   display: flex;
   width: max-content;
-  animation: cmg-blog-marquee-scroll var(--cmg-blog-duration, 56s) linear infinite;
-  will-change: transform;
 }
 .cmg-blog-marquee__card {
   flex: 0 0 auto;
   width: var(--cmg-blog-card);
   margin-right: var(--cmg-blog-gutter);
-}
-.cmg-blog-marquee__viewport:hover .cmg-blog-marquee__track,
-.cmg-blog-marquee__viewport:focus-within .cmg-blog-marquee__track,
-.cmg-blog-marquee__viewport[data-paused="true"] .cmg-blog-marquee__track {
-  animation-play-state: paused;
-}
-@keyframes cmg-blog-marquee-scroll {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
+  scroll-snap-align: start;
 }
 /* Clamped copy keeps a long headline from stretching the whole strip; the flex
    track stretches every card to the tallest one, so heights stay uniform. */
@@ -2890,29 +2866,15 @@ html[data-theme="light"] .cmg-template-home .live-success-videos__arrow:focus-vi
 }
 .cmg-blog-marquee__title { -webkit-line-clamp: 3; }
 .cmg-blog-marquee__text { -webkit-line-clamp: 3; }
-/* On narrow screens an always-moving, masked marquee leaves every card in an
-   arbitrary clipped state. Use a normal touch rail instead so mobile users
-   can read one complete card and swipe deliberately between guides. */
+/* The cards remain individually readable on phones. */
 @media (max-width: 620px) {
   .cmg-template-home .cmg-blog-marquee__viewport {
     margin: 0 1rem;
-    overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .cmg-template-home .cmg-blog-marquee__viewport::-webkit-scrollbar { display: none; }
-  .cmg-template-home .cmg-blog-marquee__track {
-    animation: none;
-    transform: none;
   }
   .cmg-template-home .cmg-blog-marquee__card {
     width: min(20.5rem, calc(100vw - 2rem));
     margin-right: 1rem;
-    scroll-snap-align: start;
   }
-  .cmg-template-home .cmg-blog-marquee__card[inert] { display: none; }
 }
 html[data-theme="light"] .cmg-template-home .cmg-blog-marquee {
   /* In light theme `--secondary` is pure white, which is also the card surface;
@@ -2933,24 +2895,6 @@ html[data-theme="light"] .cmg-template-home .cmg-blog-marquee__card:hover,
 html[data-theme="light"] .cmg-template-home .cmg-blog-marquee__card:focus-visible {
   border-color: var(--cmg-light-primary);
   box-shadow: 0 24px 48px color-mix(in srgb, var(--cmg-light-primary) 18%, transparent);
-}
-@media (prefers-reduced-motion: reduce) {
-  /* The template-wide rule above forces `animation-duration: .01ms !important`
-     on everything, which would snap this strip to its end position and freeze
-     it there. Drop the animation and hand the user a normal swipeable rail. */
-  .cmg-template-home .cmg-blog-marquee__track {
-    animation: none !important;
-    transform: none !important;
-  }
-  .cmg-template-home .cmg-blog-marquee__viewport {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .cmg-template-home .cmg-blog-marquee__viewport::-webkit-scrollbar { display: none; }
-  .cmg-template-home .cmg-blog-marquee__card { scroll-snap-align: start; }
-  /* The duplicate half exists only to make the loop seamless. */
-  .cmg-template-home .cmg-blog-marquee__card[inert] { display: none; }
 }
 html[data-theme="light"] .cmg-template-home .visual-record__row > span {
   color: var(--cmg-light-muted);

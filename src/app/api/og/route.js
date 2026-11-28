@@ -232,7 +232,7 @@ export async function GET(request) {
       width: WIDTH,
       height: HEIGHT,
       headers: {
-        "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
+        "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
       },
     },
   );
@@ -240,7 +240,7 @@ export async function GET(request) {
   const png = Buffer.from(await imageResponse.arrayBuffer());
   return new Response(png, {
     headers: {
-      "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
+      "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
       "Content-Type": "image/png",
       "Content-Length": String(png.byteLength),
       "X-Robots-Tag": "noindex",

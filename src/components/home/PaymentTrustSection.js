@@ -90,6 +90,7 @@ export default function PaymentTrustSection() {
                   height={logoHeight}
                   sizes={`${logoDisplayWidth}px`}
                   className={`h-auto w-full object-contain ${logoClassName}`}
+                  style={{ objectFit: "contain" }}
                 />
               </div>
               <p className="!m-[22px_0_0] !text-[11px] !font-extrabold !leading-[1.5] tracking-[.15em] uppercase !text-[var(--primary)]">{name}</p>

@@ -19,7 +19,7 @@ export default function BrandLockup({ className = "", onClick }) {
       <span className={styles.mark} aria-hidden="true">
         <Image
           src={site.logos.brandMarkOnly}
-          alt=""
+          alt="Commonwealth Migration Group maple doorway logo"
           width={755}
           height={670}
           sizes="54px"

@@ -8,11 +8,11 @@
 ## SEO Metadata
 
 - **Title tag:** Licensed Immigration Consultant in Brampton, Ontario
-- **Meta description:** RCIC Pankaj Khanna advises Brampton clients on Express Entry, PNP, permits, Super Visa, family sponsorship and refusals. Online consultations worldwide.
+- **Meta description:** Need a licensed immigration consultant in Brampton? Pankaj Khanna, RCIC, advises on Express Entry, PNP, permits, family sponsorship and refusals. Book online.
 - **Meta keywords:** immigration consultant in Brampton, immigration consultants in Brampton, licensed immigration consultant in Brampton, RCIC Brampton, Brampton immigration firm, Express Entry consultant Brampton, PNP consultant Brampton, online immigration consultant Canada, verify an RCIC licence in Canada, immigration help for Brampton families
 - **Canonical URL:** https://commonwealthmigration.ca
 - **OG title:** Licensed Immigration Consultant in Brampton, Ontario
-- **OG description:** RCIC Pankaj Khanna advises Brampton clients on Express Entry, PNP, permits, Super Visa, family sponsorship and refusals. Online consultations worldwide.
+- **OG description:** Need a licensed immigration consultant in Brampton? Pankaj Khanna, RCIC, advises on Express Entry, PNP, permits, family sponsorship and refusals. Book online.
 - **Robots:** index, follow
 
 ## Heading Outline

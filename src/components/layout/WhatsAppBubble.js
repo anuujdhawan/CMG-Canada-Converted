@@ -20,7 +20,7 @@ export default function WhatsAppBubble({ landing = false, message = "" } = {}) {
         <Image
           className="cmg-whatsapp-bubble-svg block w-full h-full"
           src="/images/whatsapp-green.svg"
-          alt=""
+          alt="WhatsApp"
           width={256}
           height={256}
           sizes="48px"

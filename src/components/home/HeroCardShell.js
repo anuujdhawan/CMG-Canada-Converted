@@ -10,7 +10,7 @@ export default function HeroCardShell({ ariaLabel, children, className = "", flu
     <article style={{ "--template-on-primary": "var(--ink)" }} className={`${HERO_CARD_CLASS_NAME} ${mobileHeightClass} ${flush ? "!p-0 max-[880px]:!p-0 max-[480px]:!p-0" : HERO_CARD_PADDING_CLASS_NAME} ${className}`.trim()} aria-label={ariaLabel}>
       <Image
         src="/images/maple-door-watermark.png"
-        alt=""
+        alt="Commonwealth Migration Group maple doorway logo"
         aria-hidden="true"
         width={512}
         height={512}

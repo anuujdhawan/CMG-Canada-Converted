@@ -9,9 +9,20 @@ const MobileMenu = dynamic(() => import("./MobileMenu"), { ssr: false });
 const SHADOW_DEFAULT = "shadow-[0_4px_24px_color-mix(in_srgb,var(--brand-navy)_8%,transparent),0_1px_4px_color-mix(in_srgb,var(--brand-navy)_4%,transparent)]";
 const SHADOW_SCROLLED = "shadow-[0_8px_32px_color-mix(in_srgb,var(--brand-navy)_12%,transparent),0_2px_8px_color-mix(in_srgb,var(--brand-navy)_6%,transparent)]";
 
-function activeIndexes(pathname, rules) {
-  if (!pathname) return [];
-  return rules.flatMap((hrefs, index) => hrefs.some((href) => isActivePath(pathname, href)) ? [index] : []);
+function activeIndexes(pathname, header) {
+  if (!pathname || !header) return [];
+
+  return Array.from(header.querySelectorAll(".site-header__desktop-nav [data-nav-index]"))
+    .filter((control) => {
+      const menu = control.closest("[data-nav-menu]");
+      const hrefs = [control.getAttribute("href"), control.dataset.navHref];
+      if (menu) {
+        hrefs.push(...Array.from(menu.querySelectorAll(".site-header__dropdown-panel a[href]"), (link) => link.getAttribute("href")));
+      }
+      return hrefs.some((href) => isActivePath(pathname, href));
+    })
+    .map((control) => Number(control.dataset.navIndex))
+    .filter(Number.isInteger);
 }
 
 function activeStyles(indexes) {
@@ -45,11 +56,11 @@ function updateControlState(control, active, open = false) {
   }
 }
 
-export default function HeaderInteractionController({ activeNavRules }) {
+export default function HeaderInteractionController() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeNavIndexes, setActiveNavIndexes] = useState([]);
   const closeMenusRef = useRef(() => {});
-  const indexes = activeIndexes(pathname, activeNavRules);
 
   const closeMobileMenu = useCallback(() => {
     setMobileOpen(false);
@@ -177,17 +188,19 @@ export default function HeaderInteractionController({ activeNavRules }) {
     if (!header) return;
     closeMenusRef.current();
 
-    activeNavRules.forEach((hrefs, index) => {
-      const control = header.querySelector(`[data-nav-index="${index}"]`);
-      if (!control) return;
-      const active = Boolean(pathname && hrefs.some((href) => isActivePath(pathname, href)));
-      updateControlState(control, active, control.getAttribute("aria-expanded") === "true");
+    const indexes = activeIndexes(pathname, header);
+    const active = new Set(indexes);
+    setActiveNavIndexes(indexes);
+
+    header.querySelectorAll(".site-header__desktop-nav [data-nav-index]").forEach((control) => {
+      const index = Number(control.dataset.navIndex);
+      updateControlState(control, active.has(index), control.getAttribute("aria-expanded") === "true");
     });
-  }, [pathname, activeNavRules]);
+  }, [pathname]);
 
   return (
     <>
-      <style data-cmg-header-active>{activeStyles(indexes)}</style>
+      <style data-cmg-header-active>{activeStyles(activeNavIndexes)}</style>
       {mobileOpen && <MobileMenu open onClose={closeMobileMenu} />}
     </>
   );

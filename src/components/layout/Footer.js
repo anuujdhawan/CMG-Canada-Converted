@@ -76,7 +76,7 @@ export default function Footer() {
             <Link href="/" className={styles.logoLink} aria-label={`${site.displayName} — home`}>
               <Image
                 src={site.logos.brandLight}
-                alt=""
+                alt={`${site.displayName} logo`}
                 width={1600}
                 height={899}
                 sizes="(max-width: 720px) 100vw, 384px"
@@ -84,7 +84,7 @@ export default function Footer() {
               />
               <Image
                 src={site.logos.brandDark}
-                alt=""
+                alt={`${site.displayName} logo`}
                 width={1600}
                 height={899}
                 sizes="(max-width: 720px) 100vw, 384px"

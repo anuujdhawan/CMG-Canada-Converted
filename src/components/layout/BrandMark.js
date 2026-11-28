@@ -15,7 +15,7 @@ export default function BrandMark({ size = 18, className = "" }) {
     >
       <Image
         src={site.logos.brandMarkOnly}
-        alt=""
+        alt="Commonwealth Migration Group maple doorway logo"
         width={755}
         height={670}
         sizes={`${size}px`}
@@ -23,7 +23,7 @@ export default function BrandMark({ size = 18, className = "" }) {
       />
       <Image
         src={site.logos.brandMarkOnlyDark}
-        alt=""
+        alt="Commonwealth Migration Group maple doorway logo"
         width={755}
         height={670}
         sizes={`${size}px`}
