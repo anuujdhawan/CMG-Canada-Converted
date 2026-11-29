@@ -612,6 +612,9 @@ export default function BlogArticlePage({ post, article = null }) {
   const reviewed = formatMonth(post.updated || post.date || post.meta?.lastModified);
   const updateLabel = post.updatedLabel || (reviewed ? `Updated ${reviewed}` : null);
   const author = post.author || site.rcic.consultant.nameWithCredential;
+  const marketingByline = post.marketingLicensee
+    ? `Published by ${author} · Licensed representative: ${post.marketingLicensee}`
+    : `By ${author}`;
   const sourceLinkPlan = buildSourceLinkPlan(article, post);
 
   // Related guides lead with the article's own category, then widen to the rest
@@ -648,11 +651,11 @@ export default function BlogArticlePage({ post, article = null }) {
       <TemplateMotion />
 
       <BlogHero
-        eyebrow={`Resources · ${post.category}`}
+        eyebrow={`${post.marketingLicensee ? `${post.marketingLicensee} · ` : ""}Resources · ${post.category}`}
         title={post.articleTitle || post.title}
         lead={post.description}
         chips={[
-          { icon: ShieldCheck, label: `By ${author}` },
+          { icon: ShieldCheck, label: marketingByline },
           updateLabel
             ? { icon: CalendarDays, label: updateLabel }
             : { icon: ExternalLink, label: `Official source: ${sourceLabel(post.source)}` },

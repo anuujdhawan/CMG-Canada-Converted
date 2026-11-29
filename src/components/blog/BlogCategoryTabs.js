@@ -145,7 +145,7 @@ export default function BlogCategoryTabs({ groups = [], activeCategory = ALL_BLO
             <span className="reference-blog-group__banner-overlay absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,transparent_35%,color-mix(in_srgb,var(--cmg-template-deep-surface)_62%,transparent))]" aria-hidden="true" />
             <span className="reference-blog-group__banner-label absolute left-[18px] right-[18px] bottom-[18px] z-[1] inline-flex items-center justify-between gap-3 px-[14px] py-3 pl-4 border border-[color-mix(in_srgb,var(--template-on-primary)_18%,transparent)] rounded-full bg-[color-mix(in_srgb,var(--cmg-template-deep-surface)_72%,transparent)] text-[var(--template-on-primary)] font-bold text-[13px] leading-[1.2] backdrop-blur-[10px]">
               <span className="min-w-0">
-                {featuredDateLabels?.publishedLabel && <span className="mb-1 block text-[10px] font-extrabold uppercase tracking-[.1em] opacity-80">{featuredDateLabels.publishedLabel}</span>}
+                {(featuredDateLabels?.publishedLabel || featured.marketingLicensee) && <span className="mb-1 block text-[10px] font-extrabold uppercase tracking-[.1em] opacity-80">{[featuredDateLabels?.publishedLabel, featured.marketingLicensee ? `Licensed representative: ${featured.marketingLicensee}` : null].filter(Boolean).join(" · ")}</span>}
                 <span>Open: {featured.title}</span>
               </span>
               <ArrowUpRight className="flex-none [transition:transform_.3s_ease] group-hover:translate-x-[3px] group-hover:translate-y-[-3px] group-focus-visible:translate-x-[3px] group-focus-visible:translate-y-[-3px]" width={16} height={16} aria-hidden="true" />

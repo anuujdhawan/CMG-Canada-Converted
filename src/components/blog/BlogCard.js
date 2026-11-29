@@ -27,7 +27,9 @@ export default function BlogCard({ post, index = 0 }) {
         <div className="reference-blog-card__meta flex items-center justify-between gap-[14px] mb-4 text-[var(--primary)] font-extrabold text-[11px] leading-[1.2] tracking-[.11em] uppercase max-[620px]:items-start max-[620px]:flex-col max-[620px]:gap-[6px]">
           <span>{post.category.label}</span>
           <span className="flex flex-wrap justify-end gap-x-2 gap-y-1 text-[var(--muted)] font-bold tracking-[.04em] normal-case max-[620px]:justify-start">
-            <span>By {post.author || site.rcic.consultant.nameWithCredential}</span>
+            <span>{post.marketingLicensee
+              ? `Published by ${post.author || site.name} · Licensed representative: ${post.marketingLicensee}`
+              : `By ${post.author || site.rcic.consultant.nameWithCredential}`}</span>
             {publishedLabel && (publicationDate
               ? <time dateTime={publicationDate}>{publishedLabel}</time>
               : <span>{publishedLabel}</span>)}

@@ -335,6 +335,83 @@ const BLOG_IMAGE_BY_CATEGORY = {
  * image hosts or runtime downloads.
  */
 const BLOG_IMAGE_BY_RESEARCH_SLUG = {
+  "brampton-oinp-earnings-2026": {
+    src: "/images/blog/brampton-oinp-earnings-2026.webp",
+    alt: "Hands reviewing paperwork together for an Ontario immigration application",
+    socialSrc: "/images/blog/brampton-oinp-earnings-2026.jpg",
+    socialAlt: "Applicants reviewing documents together",
+    socialType: "image/jpeg",
+  },
+  "brampton-oinp-integrity-orders-2026": {
+    src: "/images/blog/brampton-oinp-integrity-orders-2026.webp",
+    alt: "Two colleagues carefully reviewing official-looking paperwork",
+    socialSrc: "/images/blog/brampton-oinp-integrity-orders-2026.jpg",
+    socialAlt: "Colleagues reviewing paperwork",
+    socialType: "image/jpeg",
+  },
+  "canada-immigration-representative-penalties-2026": {
+    src: "/images/blog/canada-immigration-representative-penalties-2026.webp",
+    alt: "A worker reading an important document at a desk",
+    socialSrc: "/images/blog/canada-immigration-representative-penalties-2026.jpg",
+    socialAlt: "A worker reviewing paperwork",
+    socialType: "image/jpeg",
+  },
+  "canadian-citizenship-by-descent-bill-c3": {
+    src: "/images/blog/canadian-citizenship-by-descent-bill-c3.webp",
+    alt: "Three generations of a family sharing a moment at home",
+    socialSrc: "/images/blog/canadian-citizenship-by-descent-bill-c3.jpg",
+    socialAlt: "Three generations together at home",
+    socialType: "image/jpeg",
+  },
+  "super-visa-income-rule-2026": {
+    src: "/images/blog/super-visa-income-rule-2026.webp",
+    alt: "Grandparents and a younger family member smiling together outdoors",
+    socialSrc: "/images/blog/super-visa-income-rule-2026.jpg",
+    socialAlt: "A multigenerational family outdoors",
+    socialType: "image/jpeg",
+  },
+  "international-student-coop-permit-2026": {
+    src: "/images/blog/international-student-coop-permit-2026.webp",
+    alt: "International students working together in a classroom",
+    socialSrc: "/images/blog/international-student-coop-permit-2026.jpg",
+    socialAlt: "Students collaborating in class",
+    socialType: "image/jpeg",
+  },
+  "settlement-services-economic-pr-2026": {
+    src: "/images/blog/settlement-services-economic-pr-2026.webp",
+    alt: "A family arranging boxes after moving into a new home",
+    socialSrc: "/images/blog/settlement-services-economic-pr-2026.jpg",
+    socialAlt: "Family settling into a new home",
+    socialType: "image/jpeg",
+  },
+  "haiti-sudan-work-permit-renewal-2027": {
+    src: "/images/blog/haiti-sudan-work-permit-renewal-2027.webp",
+    alt: "Family sharing a joyful moment together at home",
+    socialSrc: "/images/blog/haiti-sudan-work-permit-renewal-2027.jpg",
+    socialAlt: "Family together at home",
+    socialType: "image/jpeg",
+  },
+  "canada-pr-admissions-2025-report": {
+    src: "/images/blog/canada-pr-admissions-2025-report.webp",
+    alt: "Toronto skyline in daylight representing Canada’s permanent-resident system",
+    socialSrc: "/images/blog/canada-pr-admissions-2025-report.jpg",
+    socialAlt: "Toronto city skyline",
+    socialType: "image/jpeg",
+  },
+  "canada-temporary-resident-arrivals-2025": {
+    src: "/images/blog/canada-temporary-resident-arrivals-2025.webp",
+    alt: "Travellers walking through a bright airport terminal",
+    socialSrc: "/images/blog/canada-temporary-resident-arrivals-2025.jpg",
+    socialAlt: "Travellers in an airport terminal",
+    socialType: "image/jpeg",
+  },
+  "canada-ebola-immigration-measures-2027": {
+    src: "/images/blog/canada-ebola-immigration-measures-2027.webp",
+    alt: "Passengers walking through an airport terminal",
+    socialSrc: "/images/blog/canada-ebola-immigration-measures-2027.jpg",
+    socialAlt: "Passengers in an airport terminal",
+    socialType: "image/jpeg",
+  },
   "brampton-express-entry-researchers-november-2026": {
     src: "/images/blog/brampton-researchers-express-entry-november-2026.webp",
     alt: "A researcher examining a chemical formula on a laptop in a laboratory",
@@ -754,6 +831,7 @@ export function getBlogPosts() {
     category: { slug: researchCategorySlug(post.category), label: post.category, title: post.category, description: post.description },
     image: getResearchBlogImage(post.slug, post.category),
     author: post.author,
+    marketingLicensee: post.marketingLicensee,
     research: post,
   }));
   return [...sourcePosts, ...generatedPosts].sort((a, b) => a.title.localeCompare(b.title));

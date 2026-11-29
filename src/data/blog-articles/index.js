@@ -16,6 +16,15 @@
  */
 
 import bramptonArticles from "./brampton";
+import canadaImmigrationRepresentativePenalties2026 from "./canada-immigration-representative-penalties-2026";
+import canadianCitizenshipByDescentBillC3 from "./canadian-citizenship-by-descent-bill-c3";
+import superVisaIncomeRule2026 from "./super-visa-income-rule-2026";
+import internationalStudentCoopPermit2026 from "./international-student-coop-permit-2026";
+import settlementServicesEconomicPr2026 from "./settlement-services-economic-pr-2026";
+import haitiSudanWorkPermitRenewal2027 from "./haiti-sudan-work-permit-renewal-2027";
+import canadaPrAdmissions2025Report from "./canada-pr-admissions-2025-report";
+import canadaTemporaryResidentArrivals2025 from "./canada-temporary-resident-arrivals-2025";
+import canadaEbolaImmigrationMeasures2027 from "./canada-ebola-immigration-measures-2027";
 import humanitarianCompassionatePr2027Canada from "./humanitarian-compassionate-pr-2027-canada";
 import familyPrTransitionSpaces2027Canada from "./family-pr-transition-spaces-2027-canada";
 import expressEntryFrenchLanguageDrawNovember2026 from "./express-entry-french-language-draw-november-2026";
@@ -81,6 +90,15 @@ import oecdCanadaPermanentMigration2025WhatItMeans from "./oecd-canada-permanent
 /** Article bodies keyed by the slug used in `blog-research.js`. */
 export const BLOG_ARTICLES = {
   ...bramptonArticles,
+  "canada-immigration-representative-penalties-2026": canadaImmigrationRepresentativePenalties2026,
+  "canadian-citizenship-by-descent-bill-c3": canadianCitizenshipByDescentBillC3,
+  "super-visa-income-rule-2026": superVisaIncomeRule2026,
+  "international-student-coop-permit-2026": internationalStudentCoopPermit2026,
+  "settlement-services-economic-pr-2026": settlementServicesEconomicPr2026,
+  "haiti-sudan-work-permit-renewal-2027": haitiSudanWorkPermitRenewal2027,
+  "canada-pr-admissions-2025-report": canadaPrAdmissions2025Report,
+  "canada-temporary-resident-arrivals-2025": canadaTemporaryResidentArrivals2025,
+  "canada-ebola-immigration-measures-2027": canadaEbolaImmigrationMeasures2027,
   "humanitarian-compassionate-pr-2027-canada": humanitarianCompassionatePr2027Canada,
   "family-pr-transition-spaces-2027-canada": familyPrTransitionSpaces2027Canada,
   "express-entry-french-language-draw-november-2026": expressEntryFrenchLanguageDrawNovember2026,
