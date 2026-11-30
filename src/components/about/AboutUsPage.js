@@ -235,7 +235,6 @@ export default function AboutUsPage() {
           <ActionLinks compact />
         </section>
 
-        <p className={styles.disclaimer}>The information on this page is general and is not legal advice. Commonwealth Migration Group Inc. does not guarantee visa or permit approval; all decisions are made by IRCC and other government authorities.</p>
       </div>
     </div>
   );

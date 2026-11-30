@@ -574,15 +574,6 @@
   border-color: rgba(255, 255, 255, 0.35);
 }
 
-.disclaimer {
-  max-width: 1000px;
-  margin: 1.1rem auto 2.4rem;
-  color: var(--muted);
-  font-size: 0.74rem;
-  line-height: 1.6;
-  text-align: center;
-}
-
 @media (max-width: 980px) {
   .gallerySection .galleryPhotos {
     height: 540px;
@@ -656,10 +647,6 @@
   .actionsCompact {
     align-items: stretch;
     flex-direction: column;
-  }
-
-  .disclaimer {
-    padding-inline: 0.4rem;
   }
 }
 
