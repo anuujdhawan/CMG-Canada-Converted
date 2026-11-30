@@ -62,9 +62,22 @@
   list-style: none;
 }
 
-:global(html[data-theme="light"]) .trustPoints {
-  color: var(--cmg-light-ink);
-  -webkit-text-fill-color: var(--cmg-light-ink);
+/* The light theme keeps a dark skyline on desktop, then adds a pale wash at
+   the same 880px breakpoint used by the mobile hero. Match the trust text to
+   the background treatment at each size. */
+@media (min-width: 881px) {
+  :global(html[data-theme="light"]) .trustPoints {
+    color: var(--cmg-light-on-primary);
+    -webkit-text-fill-color: var(--cmg-light-on-primary);
+    text-shadow: 0 1px 4px rgba(5, 7, 11, 0.88), 0 0 12px rgba(5, 7, 11, 0.48);
+  }
+}
+
+@media (max-width: 880px) {
+  :global(html[data-theme="light"]) .trustPoints {
+    color: var(--cmg-light-ink);
+    -webkit-text-fill-color: var(--cmg-light-ink);
+  }
 }
 
 @media (max-width: 1120px) {
