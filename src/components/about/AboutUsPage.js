@@ -199,7 +199,6 @@ export default function AboutUsPage() {
           </ol>
         </section>
 
-        <TeamSection />
         <ConsultantProfileSection id="licensed-rcic-about" className={styles.profileSection} />
 
         <section className={styles.areaSection} aria-labelledby="service-areas-title">
