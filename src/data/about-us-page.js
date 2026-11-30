@@ -10,7 +10,7 @@ const dateModified = "2026-11-28";
 export const aboutUsFaqs = [
   {
     question: "Who is Commonwealth Migration?",
-    answer: "Commonwealth Migration Group Inc. (CMG Canada) is a CICC-regulated Canadian immigration consultancy in Brampton, Ontario. Applications are represented and submitted by Regulated Canadian Immigration Consultant Pankaj Khanna (R711256). We help clients in Canada and worldwide with permanent residence, work permits, study permits, sponsorship and visitor visas.",
+    answer: "Commonwealth Migration Group (CMG Canada) is a CICC-regulated Canadian immigration consultancy in Brampton, Ontario. Applications are represented and submitted by Regulated Canadian Immigration Consultant Pankaj Khanna (R711256). We help clients in Canada and worldwide with permanent residence, work permits, study permits, sponsorship and visitor visas.",
   },
   {
     question: "Is Commonwealth Migration a licensed immigration consultant?",
@@ -203,7 +203,7 @@ export const aboutUsProcess = [
   },
 ];
 
-const lead = "Commonwealth Migration Group Inc. (CMG Canada) is a CICC-regulated Canadian immigration consultancy based in Brampton, Ontario. Our files are represented and submitted by a Regulated Canadian Immigration Consultant (RCIC), Pankaj Khanna (licence R711256). We help individuals, families, students, workers and employers in Canada and around the world with permanent residence, work permits, study permits, sponsorship and visitor visas.";
+const lead = "Commonwealth Migration Group (CMG Canada) is a CICC-regulated Canadian immigration consultancy based in Brampton, Ontario. Our files are represented and submitted by a Regulated Canadian Immigration Consultant (RCIC), Pankaj Khanna (licence R711256). We help individuals, families, students, workers and employers in Canada and around the world with permanent residence, work permits, study permits, sponsorship and visitor visas.";
 
 const faqContentBlocks = aboutUsFaqs.flatMap(({ question, answer }) => [
   { type: "paragraph", text: `Q: ${question}` },
@@ -219,7 +219,7 @@ const contentBlocks = [
     "Service in English, Hindi, Punjabi, Marathi, Gujarati, French and Arabic",
   ] },
   { type: "heading", level: 2, text: "Who we are" },
-  { type: "paragraph", text: "Commonwealth Migration is a Canadian immigration consulting firm incorporated in Ontario as Commonwealth Migration Group Inc. Our tagline, ‘Canada Immigration Simplified’, describes what we do: we take federal and provincial immigration rules, which change often, and turn them into a clear plan, a complete application and regular updates you can follow." },
+  { type: "paragraph", text: "Commonwealth Migration is a Canadian immigration consulting firm incorporated in Ontario as Commonwealth Migration Group Our tagline, ‘Canada Immigration Simplified’, describes what we do: we take federal and provincial immigration rules, which change often, and turn them into a clear plan, a complete application and regular updates you can follow." },
   { type: "paragraph", text: "We are a regulated practice. Every application we prepare is reviewed, signed and submitted by a licensed RCIC who is a member in good standing of the College of Immigration and Citizenship Consultants (CICC), the federal regulator for immigration consultants in Canada. That means you are protected by the CICC Code of Professional Conduct, a written service agreement and a formal complaints process." },
   { type: "paragraph", text: "Our team has supported immigration clients since 2016. Our case processing, client support and regional teams work with clients in Canada, India, the Middle East and the UK." },
   { type: "heading", level: 2, text: "Our mission" },
@@ -235,9 +235,9 @@ const contentBlocks = [
   { type: "paragraph", text: "Your file is handled by a licensed RCIC, supported by a dedicated case and client team. Only licensed RCICs give immigration advice and represent clients before IRCC on our team." },
   ...aboutUsTeam.map((member) => ({ type: "paragraph", text: `${member.name}: ${member.role}.` })),
   { type: "heading", level: 2, text: "About our RCIC: Pankaj Khanna (R711256)" },
-  { type: "paragraph", text: "Pankaj Khanna is a Regulated Canadian Immigration Consultant (RCIC) and Principal Immigration Consultant at Commonwealth Migration Group Inc. The CICC public register lists the licence status as ‘Eligible to Provide Service’. Pankaj leads case strategy and represents clients on economic immigration, work and study permits, family sponsorship, and permanent and temporary residence." },
+  { type: "paragraph", text: "Pankaj Khanna is a Regulated Canadian Immigration Consultant (RCIC) and Principal Immigration Consultant at Commonwealth Migration Group The CICC public register lists the licence status as ‘Eligible to Provide Service’. Pankaj leads case strategy and represents clients on economic immigration, work and study permits, family sponsorship, and permanent and temporary residence." },
   { type: "heading", level: 2, text: "Our office: immigration consultant in Brampton, Ontario" },
-  { type: "paragraph", text: "Commonwealth Migration Group Inc., 2250 Bovaird Dr E, Unit 615, Brampton, ON L6R 0W3, Canada. Call or WhatsApp +1 942 991 3999 or email info@commonwealthmigration.ca. Office hours are Monday to Saturday, 9:30 a.m. to 6:30 p.m. ET; Sunday closed. Visits are by appointment and free parking is available in front of the building." },
+  { type: "paragraph", text: "Commonwealth Migration Group, 2250 Bovaird Dr E, Unit 615, Brampton, ON L6R 0W3, Canada. Call or WhatsApp +1 942 991 3999 or email info@commonwealthmigration.ca. Office hours are Monday to Saturday, 9:30 a.m. to 6:30 p.m. ET; Sunday closed. Visits are by appointment and free parking is available in front of the building." },
   { type: "paragraph", text: "Our Brampton office serves clients from Brampton, Mississauga, Toronto, Caledon, Vaughan and the wider GTA. We also serve clients in every Canadian province and worldwide through online consultations, at the same professional fee. See our Brampton office page and service locations." },
   { type: "heading", level: 2, text: "Frequently asked questions about Commonwealth Migration" },
   ...faqContentBlocks,
@@ -250,8 +250,8 @@ const jsonLd = {
       "@type": "AboutPage",
       "@id": `${url}#page`,
       url,
-      name: "About Commonwealth Migration Group Inc.",
-      description: "Commonwealth Migration Group Inc. is CICC-regulated in Brampton. Meet our licensed RCIC for PR, work and study permits, sponsorship and visitor visas.",
+      name: "About Commonwealth Migration Group",
+      description: "Commonwealth Migration Group is CICC-regulated in Brampton. Meet our licensed RCIC for PR, work and study permits, sponsorship and visitor visas.",
       about: { "@id": organizationId },
       breadcrumb: { "@id": breadcrumbId },
       inLanguage: "en-CA",
@@ -347,8 +347,8 @@ export const aboutUsPage = {
   h1: "About Commonwealth Migration: Licensed Canadian Immigration Consultants in Brampton, Ontario",
   title: "About Commonwealth Migration | Licensed RCIC Consultants in Brampton",
   seoTitle: "About Commonwealth Migration | Licensed RCIC Consultants in Brampton",
-  description: "Commonwealth Migration Group Inc. is CICC-regulated in Brampton. Meet our licensed RCIC for PR, work and study permits, sponsorship and visitor visas.",
-  metaDescription: "Commonwealth Migration Group Inc. is CICC-regulated in Brampton. Meet our licensed RCIC for PR, work and study permits, sponsorship and visitor visas.",
+  description: "Commonwealth Migration Group is CICC-regulated in Brampton. Meet our licensed RCIC for PR, work and study permits, sponsorship and visitor visas.",
+  metaDescription: "Commonwealth Migration Group is CICC-regulated in Brampton. Meet our licensed RCIC for PR, work and study permits, sponsorship and visitor visas.",
   keywords: [
     "immigration consultant Brampton",
     "licensed immigration consultant Canada",

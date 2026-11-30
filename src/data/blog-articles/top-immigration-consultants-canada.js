@@ -44,7 +44,7 @@ export default {
         {
           heading: "Commonwealth Migration Group: Brampton-based Canadian guidance",
           body: [
-            "Commonwealth Migration Group Inc. is described in the guide as a Brampton, Ontario practice led by Pankaj Khanna, RCIC, College ID R711256. Its published service areas include Express Entry, provincial nominee programs, work and study permits, family sponsorship, visitor visas, citizenship, permanent residence documents, and employer-related LMIA support. The firm also describes online consultations and tools such as a CRS calculator, PNP eligibility check, and NOC finder. (commonwealthmigration.ca)",
+            "Commonwealth Migration Group is described in the guide as a Brampton, Ontario practice led by Pankaj Khanna, RCIC, College ID R711256. Its published service areas include Express Entry, provincial nominee programs, work and study permits, family sponsorship, visitor visas, citizenship, permanent residence documents, and employer-related LMIA support. The firm also describes online consultations and tools such as a CRS calculator, PNP eligibility check, and NOC finder. (commonwealthmigration.ca)",
             "Because the practice publishes this guide, treat the description as a transparent self-inclusion rather than independent proof of superiority. Check the current CICC record, confirm who will handle your file, and ask which part of the work is included in the proposed consultation or representation agreement.",
           ],
         },

@@ -610,7 +610,7 @@ export default function OntarioPrLanding({ variant = "oinp" }) {
             </div>
           </div>
           <div className="op-footer__disclaimers">
-            <p>Commonwealth Migration Group Inc. is a private immigration consultancy. We are not affiliated with, endorsed by, or acting on behalf of the Government of Canada or the Government of Ontario.</p>
+            <p>Commonwealth Migration Group is a private immigration consultancy. We are not affiliated with, endorsed by, or acting on behalf of the Government of Canada or the Government of Ontario.</p>
             <p>Individuals can pursue these programmes directly without a representative. Our fees are for professional representation and file preparation only.</p>
             <p>Eligibility and outcomes are determined by IRCC and the Government of Ontario. No outcome is guaranteed.</p>
             <p className="op-footer__license">Licensed RCIC · {site.rcic.number} · CICC-regulated</p>
@@ -620,7 +620,7 @@ export default function OntarioPrLanding({ variant = "oinp" }) {
             <a href={site.legal.terms.href}>Terms of Use</a>
             <a href={site.legal.disclaimer.href}>Disclaimer</a>
           </nav>
-          <p className="op-footer__copyright">© {new Date().getFullYear()} Commonwealth Migration Group Inc. All rights reserved.</p>
+          <p className="op-footer__copyright">© {new Date().getFullYear()} Commonwealth Migration Group All rights reserved.</p>
         </div>
       </footer>
 

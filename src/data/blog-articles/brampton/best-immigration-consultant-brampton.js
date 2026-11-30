@@ -159,7 +159,7 @@ export default {
       id: "cmg-brampton-services",
       heading: "Immigration services in Brampton at Commonwealth Migration Group",
       body: [
-        "Commonwealth Migration Group Inc. is based at 2250 Bovaird Dr E, Suite 615, Brampton, Ontario. The firm’s site identifies Pankaj Khanna, RCIC R711256, as its licensed consultant. Clients can meet at the Brampton office or arrange an online consultation. Confirm availability before travelling.",
+        "Commonwealth Migration Group is based at 2250 Bovaird Dr E, Suite 615, Brampton, Ontario. The firm’s site identifies Pankaj Khanna, RCIC R711256, as its licensed consultant. Clients can meet at the Brampton office or arrange an online consultation. Confirm availability before travelling.",
         "The team consults in English, Hindi, Punjabi, Marathi, Gujarati, French and Arabic. Ask who will advise you, what the proposed service includes and how the fee is calculated before you decide to proceed.",
       ],
       image: {

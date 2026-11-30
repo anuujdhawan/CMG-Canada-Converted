@@ -223,7 +223,7 @@ export async function GET(request) {
             <span style={{ display: "flex", gap: 9 }}>• Refusal and deadline reviews</span>
           </div>
           <div style={{ display: "flex", marginTop: "auto", paddingTop: 16, borderTop: "1px solid rgba(255,255,255,.18)", fontSize: 12, color: "rgba(255,255,255,.68)" }}>
-            Commonwealth Migration Group Inc.
+            Commonwealth Migration Group
           </div>
         </div>
       </div>

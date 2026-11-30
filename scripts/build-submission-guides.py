@@ -57,8 +57,8 @@ def footer(canvas, doc):
     canvas.setFont("Helvetica", 8)
     canvas.setFillColor(MUTED)
     canvas.drawString(18 * mm, 12 * mm,
-                      "General information only — not legal advice. Confirm current requirements with IRCC.")
-    canvas.drawRightString(A4[0] - 18 * mm, 12 * mm, "Commonwealth Migration Group Inc. · Brampton, ON")
+                      "General information only - not legal advice. Confirm current requirements with IRCC.")
+    canvas.drawRightString(A4[0] - 18 * mm, 12 * mm, "Commonwealth Migration Group · Brampton, ON")
     canvas.setStrokeColor(colors.HexColor("#D8DEE6"))
     canvas.line(18 * mm, 15 * mm, A4[0] - 18 * mm, 15 * mm)
     canvas.restoreState()
@@ -72,9 +72,9 @@ def build(filename, title, subtitle, blocks, keywords="", subject=None):
         str(path), pagesize=A4,
         leftMargin=18 * mm, rightMargin=18 * mm,
         topMargin=18 * mm, bottomMargin=20 * mm,
-        title=title, author="Commonwealth Migration Group Inc.",
+        title=title, author="Commonwealth Migration Group",
         subject=subject or subtitle,
-        creator="Commonwealth Migration Group Inc. — Brampton, Ontario",
+        creator="Commonwealth Migration Group - Brampton, Ontario",
     )
 
     def seo_meta(canvas, document):
@@ -101,7 +101,7 @@ def build(filename, title, subtitle, blocks, keywords="", subject=None):
 
 
 # ---------------------------------------------------------------------------
-# Guide 1 — the Brampton choice checklist. Targets the exact money keyword.
+# Guide 1 - the Brampton choice checklist. Targets the exact money keyword.
 # ---------------------------------------------------------------------------
 build(
     "Choosing-a-Licensed-Immigration-Consultant-in-Brampton.pdf",
@@ -141,19 +141,19 @@ build(
               LINK.format(u=f"{SITE}/locations/brampton", t="Brampton office details") +
               " and confirm the address independently before travelling."),
         ("h2", "About this guide"),
-        ("p", "Prepared by Commonwealth Migration Group Inc., a Brampton-based practice led by Pankaj Khanna, "
+        ("p", "Prepared by Commonwealth Migration Group, a Brampton-based practice led by Pankaj Khanna, "
               "RCIC (CICC R711256). General information only; it is not legal advice and does not create a "
-              "client relationship. Requirements change — always confirm with current IRCC instructions."),
+              "client relationship. Requirements change - always confirm with current IRCC instructions."),
         ("p", LINK.format(u=SITE, t="commonwealthmigration.ca")),
     ],
     keywords="immigration consultant Brampton, licensed immigration consultant Brampton Ontario, "
              "RCIC Brampton, CICC registered consultant, authorized representative Brampton, "
              "immigration lawyer Brampton, immigration services Brampton, Commonwealth Migration Group",
-    subject="How to choose a licensed immigration consultant in Brampton, Ontario — RCIC and CICC checklist",
+    subject="How to choose a licensed immigration consultant in Brampton, Ontario - RCIC and CICC checklist",
 )
 
 # ---------------------------------------------------------------------------
-# Guide 2 — work permit types. Targets the article we linked to Attorneys Mag.
+# Guide 2 - work permit types. Targets the article we linked to Attorneys Mag.
 # ---------------------------------------------------------------------------
 build(
     "Open-vs-Employer-Specific-Work-Permits-Canada-2026.pdf",
@@ -170,15 +170,15 @@ build(
               " explains the evidence and conditions that attach to each category."),
         ("h2", "Side by side"),
         ("bullets", [
-            "<b>Open permits</b> — common for spouses and partners of students or workers, post-graduation "
+            "<b>Open permits</b> - common for spouses and partners of students or workers, post-graduation "
             "work permit holders, and some applicants with a permanent residence application in progress.",
-            "<b>Employer-specific permits</b> — usually require a job offer plus either a positive Labour "
+            "<b>Employer-specific permits</b> - usually require a job offer plus either a positive Labour "
             "Market Impact Assessment (LMIA) or a valid LMIA exemption code.",
-            "<b>LMIA route</b> — sits under the Temporary Foreign Worker Program. The employer carries the "
+            "<b>LMIA route</b> - sits under the Temporary Foreign Worker Program. The employer carries the "
             "recruitment and compliance obligations.",
-            "<b>LMIA-exempt route</b> — sits under the International Mobility Program. Intra-company "
+            "<b>LMIA-exempt route</b> - sits under the International Mobility Program. Intra-company "
             "transfers and many trade-agreement workers fall here.",
-            "<b>Global Talent Stream</b> — a faster, employer-driven stream inside the Temporary Foreign "
+            "<b>Global Talent Stream</b> - a faster, employer-driven stream inside the Temporary Foreign "
             "Worker Program for specific technology and specialised occupations. It still requires an "
             "employer and a Labour Market Benefits Plan; it is not an open permit.",
         ]),
@@ -190,13 +190,13 @@ build(
         ("h2", "Common mistakes"),
         ("bullets", [
             "Starting a new job before the new permit or written authorization is in place.",
-            "Assuming a positive LMIA guarantees a work permit — it does not; eligibility is still assessed.",
+            "Assuming a positive LMIA guarantees a work permit - it does not; eligibility is still assessed.",
             "Letting status expire while waiting for a new decision without checking maintained status rules.",
             "Using an old permit condition after a role or employer change.",
         ]),
         ("h2", "About this guide"),
-        ("p", "Prepared by Commonwealth Migration Group Inc., Brampton, Ontario. Pankaj Khanna, RCIC "
-              "(CICC R711256). General information only — not legal advice. Verify all requirements "
+        ("p", "Prepared by Commonwealth Migration Group, Brampton, Ontario. Pankaj Khanna, RCIC "
+              "(CICC R711256). General information only - not legal advice. Verify all requirements "
               "against current IRCC and ESDC guidance."),
         ("p", LINK.format(u=f"{SITE}/work-and-study/tfwp-employer-compliance", t="Employer compliance guidance") +
               " · " + LINK.format(u=SITE, t="commonwealthmigration.ca")),
@@ -204,16 +204,16 @@ build(
     keywords="work permit Canada 2026, open work permit, employer specific work permit, LMIA, "
              "Global Talent Stream, Temporary Foreign Worker Program, immigration consultant Brampton, "
              "work permit Brampton Ontario, Commonwealth Migration Group",
-    subject="Open vs employer-specific work permits in Canada — a Brampton immigration consultant's guide",
+    subject="Open vs employer-specific work permits in Canada - a Brampton immigration consultant's guide",
 )
 
 # ---------------------------------------------------------------------------
-# Guide 3 — newcomer settlement / information gap. Broad topical relevance.
+# Guide 3 - newcomer settlement / information gap. Broad topical relevance.
 # ---------------------------------------------------------------------------
 build(
     "Newcomer-Information-Checklist-Arriving-in-Canada.pdf",
     "A Newcomer's Information Checklist for Canada",
-    "What to verify after arrival — and which sources to trust · November 2026",
+    "What to verify after arrival - and which sources to trust · November 2026",
     [
         ("h2", "Why the information gap matters"),
         ("p", "Most newcomers do not arrive with the wrong documents. They arrive with outdated ones, or "
@@ -236,7 +236,7 @@ build(
         ("bullets", [
             "Confirm your status documents and expiry dates; diarise renewals early.",
             "Check whether your work or study conditions match what you actually plan to do.",
-            "Set up a file for immigration correspondence — never rely only on a phone photo.",
+            "Set up a file for immigration correspondence - never rely only on a phone photo.",
             "Verify any agent or representative before paying a fee.",
             "Learn which decisions can be appealed or reconsidered and what the deadlines are.",
         ]),
@@ -248,14 +248,14 @@ build(
             "A representative who is not on the CICC register and is not a lawyer or notary.",
         ]),
         ("h2", "About this guide"),
-        ("p", "Prepared by Commonwealth Migration Group Inc., based in Brampton, Ontario. General "
-              "information only — not legal advice. Confirm current requirements with IRCC."),
+        ("p", "Prepared by Commonwealth Migration Group, based in Brampton, Ontario. General "
+              "information only - not legal advice. Confirm current requirements with IRCC."),
         ("p", LINK.format(u=SITE, t="commonwealthmigration.ca")),
     ],
     keywords="newcomer checklist Canada, arriving in Canada, settlement services Brampton, "
              "immigration documents Canada, RCIC Brampton, immigration consultant Brampton Ontario, "
              "IRCC updates, Commonwealth Migration Group",
-    subject="A newcomer's information checklist for Canada — verifying advice after arrival",
+    subject="A newcomer's information checklist for Canada - verifying advice after arrival",
 )
 
 print("done")

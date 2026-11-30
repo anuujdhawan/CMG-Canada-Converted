@@ -263,7 +263,7 @@ const article = {
       id: "licensed-consultant",
       heading: "Talk to a licensed consultant",
       body: [
-        "These changes affect people differently depending on their occupation, wages, job offer and status in Canada. Commonwealth Migration Group Inc. offers online consultations for clients in Brampton, Toronto, Mississauga, Hamilton and across Canada, and cases are filed by Pankaj Khanna, RCIC (R711256), regardless of location. Book a consultation to find out how the changes apply to you.",
+        "These changes affect people differently depending on their occupation, wages, job offer and status in Canada. Commonwealth Migration Group offers online consultations for clients in Brampton, Toronto, Mississauga, Hamilton and across Canada, and cases are filed by Pankaj Khanna, RCIC (R711256), regardless of location. Book a consultation to find out how the changes apply to you.",
         "This article is general information and is not legal advice or a guarantee of any immigration outcome. All decisions rest with IRCC and the Government of Ontario. Rules, point values and occupation lists change, so check the sources below before acting.",
       ],
     },

@@ -42,7 +42,7 @@ export async function generateMetadata({ params }) {
           width: 1200,
           height: 630,
           type: "image/jpeg",
-          alt: "About Commonwealth Migration Group Inc., licensed RCIC immigration consultants in Brampton",
+          alt: "About Commonwealth Migration Group, licensed RCIC immigration consultants in Brampton",
         }],
       },
       twitter: {

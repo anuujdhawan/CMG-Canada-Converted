@@ -55,7 +55,7 @@ export default function HeroProofCard({ ariaLabel = "Track record and files we h
         </ul>
       </div>
       <div className="visual-card__footer flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2 mt-auto border-t border-[color-mix(in_srgb,var(--template-on-primary)_15%,transparent)] pt-[14px] text-[color-mix(in_srgb,var(--template-on-primary)_66%,transparent)] text-[12px] leading-[1.35] max-[480px]:pt-2 max-[480px]:text-[10.5px]">
-        <span>Commonwealth Migration Group Inc</span>
+        <span>Commonwealth Migration Group</span>
         {/* Names the licensed consultant behind the practice. The colour sits on
             the inner span because `.cmg-template-home a { color: inherit }` is
             unlayered and beats text-colour utilities on the <a> itself. */}

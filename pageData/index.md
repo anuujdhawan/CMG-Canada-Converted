@@ -38,7 +38,7 @@
 
 # Licensed Immigration Consultant (RCIC) in Brampton, Ontario
 
-Commonwealth Migration Group Inc. is a Canadian immigration firm based in Brampton, Ontario. Our licensed RCIC team helps with Express Entry, PNP, work and study permits, Super Visa applications, family sponsorship, refusal responses, and judicial reviews. Online consultations are available to clients across Canada and worldwide.
+Commonwealth Migration Group is a Canadian immigration firm based in Brampton, Ontario. Our licensed RCIC team helps with Express Entry, PNP, work and study permits, Super Visa applications, family sponsorship, refusal responses, and judicial reviews. Online consultations are available to clients across Canada and worldwide.
 
 - Express Entry, PNP and temporary-resident options
 - Family sponsorship, citizenship and employer support
@@ -50,7 +50,7 @@ Commonwealth Migration Group Inc. is a Canadian immigration firm based in Brampt
 
 
 
-Commonwealth Migration Group Inc. is based in Brampton and provides online immigration consultations across Canada and internationally. The team helps individuals, families and employers understand the process that may fit their circumstances, what evidence is needed and which official instructions control the next step. Federal Court judicial reviews must be handled by a lawyer.
+Commonwealth Migration Group is based in Brampton and provides online immigration consultations across Canada and internationally. The team helps individuals, families and employers understand the process that may fit their circumstances, what evidence is needed and which official instructions control the next step. Federal Court judicial reviews must be handled by a lawyer.
 
 
 

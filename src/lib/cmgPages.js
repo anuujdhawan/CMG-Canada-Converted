@@ -525,7 +525,7 @@ export function getLegalPage(pathname) {
     path: page.path,
     h1: page.title,
     title: page.title,
-    hero: `# ${page.title}\n\nThe official ${page.title.toLowerCase()} for Commonwealth Migration Group Inc.`,
+    hero: `# ${page.title}\n\nThe official ${page.title.toLowerCase()} for Commonwealth Migration Group`,
     contentBlocks: [
       { type: "heading", level: 2, text: page.title },
       { type: "legalText", text: page.text },
@@ -533,7 +533,7 @@ export function getLegalPage(pathname) {
     content: page.text,
     seo: {
       title: page.seoTitle || `${page.title} | Commonwealth Migration Canada`,
-      description: page.seoDescription || `${page.title} for Commonwealth Migration Group Inc.`,
+      description: page.seoDescription || `${page.title} for Commonwealth Migration Group`,
       keywords: page.keywords || [],
       canonical: page.path,
       robots: "index, follow",

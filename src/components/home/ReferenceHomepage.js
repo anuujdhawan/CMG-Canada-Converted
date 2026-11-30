@@ -101,7 +101,7 @@ export default function ReferenceHomepage({ page, heroData }) {
   const pageDataTitle = heroData?.title || page?.h1;
   const pageDataLead = heroData?.leadBlock?.text || page?.seo?.description;
   const heroTitle = pageDataTitle || "Licensed Immigration Consultant (RCIC) in Brampton, Ontario";
-  const heroLead = pageDataLead || "Commonwealth Migration Group Inc. is a Canadian immigration firm based in Brampton, Ontario. Our licensed RCIC team helps with Express Entry, PNP, work and study permits, Super Visa applications, family sponsorship, refusal responses, and judicial reviews. Online consultations are available to clients across Canada and worldwide.";
+  const heroLead = pageDataLead || "Commonwealth Migration Group is a Canadian immigration firm based in Brampton, Ontario. Our licensed RCIC team helps with Express Entry, PNP, work and study permits, Super Visa applications, family sponsorship, refusal responses, and judicial reviews. Online consultations are available to clients across Canada and worldwide.";
 
   return (
     <div className="cmg-template-home relative overflow-hidden bg-[var(--bg)] text-[var(--ink)] text-base leading-[1.65] [--container:min(1220px,calc(100%-40px))] max-[1120px]:[--container:min(1220px,calc(100%-32px))] max-[620px]:[--container:calc(100%-28px)] max-[620px]:text-[15px]" data-concept="nocturne">

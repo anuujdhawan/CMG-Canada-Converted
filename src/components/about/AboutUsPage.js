@@ -13,7 +13,7 @@ import { whatsappUrl } from "@/config/whatsapp";
 import { serializeJsonLd } from "@/lib/seo";
 import styles from "./AboutUsPage.module.css";
 
-const aboutHeroLead = "Commonwealth Migration Group Inc. is a CICC-regulated Canadian immigration consultancy in Brampton. Licensed RCIC Pankaj Khanna (R711256) supports individuals and families across Canada and worldwide with permanent residence, work and study permits, sponsorship and visitor visas.";
+const aboutHeroLead = "Commonwealth Migration Group is a CICC-regulated Canadian immigration consultancy in Brampton. Licensed RCIC Pankaj Khanna (R711256) supports individuals and families across Canada and worldwide with permanent residence, work and study permits, sponsorship and visitor visas.";
 
 function ActionLinks({ compact = false }) {
   const actionClass = compact ? styles.actionsCompact : "";
@@ -124,7 +124,7 @@ export default function AboutUsPage() {
 
         <section className={styles.section} aria-labelledby="who-we-are-title">
           <SectionHeading eyebrow="Our firm" title="Who we are" id="who-we-are-title">
-            Commonwealth Migration Group Inc. is an Ontario-incorporated Canadian immigration consulting firm.
+            Commonwealth Migration Group is an Ontario-incorporated Canadian immigration consulting firm.
           </SectionHeading>
           <div className={styles.twoColumnText}>
             <p>Our tagline, <strong>“Canada Immigration Simplified”</strong>, describes what we do: we take federal and provincial immigration rules, which change often, and turn them into a clear plan, a complete application and regular updates you can follow.</p>

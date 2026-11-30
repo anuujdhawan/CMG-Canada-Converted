@@ -40,7 +40,7 @@ const DESCRIPTION_LIMIT = 155;
  */
 export function normalizePageTitle(title) {
   let value = String(title || "").replace(/\s+/g, " ").trim();
-  value = value.replace(/\s*\|\s*(?:CMG|Commonwealth Migration(?: Group Inc\.?| Canada)?)\s*$/i, "").trim();
+  value = value.replace(/\s*\|\s*(?:CMG|Commonwealth Migration(?: Group| Canada)?)\s*$/i, "").trim();
   if (value.length <= TITLE_LIMIT) return value;
 
   const withoutYear = value

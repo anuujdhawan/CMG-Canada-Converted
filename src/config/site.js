@@ -5,7 +5,7 @@
  * rather than in environment variables. Keep actual credentials in .env only.
  */
 
-const brandName = "Commonwealth Migration Group Inc.";
+const brandName = "Commonwealth Migration Group";
 const supportEmail = "info@commonwealthmigration.ca";
 const phone = "+1 942 991 3999";
 const phoneDigits = phone.replace(/[^\d]/g, "");
@@ -19,7 +19,7 @@ export const site = {
   shortName: "CMG",
   tagline: "Canadian Immigration Guidance from a Licensed RCIC",
   description:
-    "Commonwealth Migration Group Inc. is a Canadian immigration firm based in Brampton, Ontario. Pankaj Khanna, a licensed RCIC, advises clients on Express Entry, provincial nominations, work and study permits, Super Visa applications, family sponsorship, and refusal responses. Online consultations are available across Canada and worldwide.",
+    "Commonwealth Migration Group is a Canadian immigration firm based in Brampton, Ontario. Pankaj Khanna, a licensed RCIC, advises clients on Express Entry, provincial nominations, work and study permits, Super Visa applications, family sponsorship, and refusal responses. Online consultations are available across Canada and worldwide.",
 
   // ---- Contact -------------------------------------------------------
   url: "https://commonwealthmigration.ca",
