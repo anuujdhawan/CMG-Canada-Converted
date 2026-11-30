@@ -215,7 +215,7 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-        <BramptonOfficeSection showPhotos={false} />
+        <BramptonOfficeSection photosPosition="right" />
 
         <FaqSection
           className={styles.faqs}

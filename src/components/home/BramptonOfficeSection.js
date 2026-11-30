@@ -7,8 +7,13 @@ import styles from "./LocationPage.module.css";
 
 const { address } = site;
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address.full)}`;
-export default function BramptonOfficeSection({ showPhotos = true }) {
-  const officeLayoutClass = styles.officeLayout + (showPhotos ? "" : " " + styles.officeLayoutWide);
+export default function BramptonOfficeSection({ showPhotos = true, photosPosition = "left" }) {
+  const photosOnRight = showPhotos && photosPosition === "right";
+  const officeLayoutClass = [
+    styles.officeLayout,
+    !showPhotos && styles.officeLayoutWide,
+    photosOnRight && styles.officeLayoutPhotoRight,
+  ].filter(Boolean).join(" ");
 
   return (
     <section className={`${styles.section} ${styles.officeSection}`} id="brampton-office" aria-labelledby="brampton-office-title">
@@ -23,7 +28,7 @@ export default function BramptonOfficeSection({ showPhotos = true }) {
         </div>
 
         <div className={officeLayoutClass}>
-          {showPhotos && <BramptonOfficeGallery />}
+          {showPhotos && !photosOnRight && <BramptonOfficeGallery />}
 
           <div className={`${styles.officeInfo} reveal`} style={{ "--delay": "90ms" }}>
             <div className={styles.officeAddress}>
@@ -64,6 +69,8 @@ export default function BramptonOfficeSection({ showPhotos = true }) {
               <Link href={site.ctas.primary.href} className={`${styles.button} ${styles.secondaryButton}`}>Book a consultation</Link>
             </div>
           </div>
+
+          {photosOnRight && <BramptonOfficeGallery />}
         </div>
 
         <div className={`${styles.officeMap} reveal`}>

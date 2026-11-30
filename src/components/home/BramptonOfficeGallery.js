@@ -3,20 +3,20 @@ import styles from "./LocationPage.module.css";
 
 const photos = [
   {
+    file: "building-exterior.webp",
+    alt: "Curved glass façade and beige exterior of the Brampton office building",
+    caption: "Building exterior",
+    width: 452,
+    height: 679,
+    className: "officePhotoMain",
+  },
+  {
     file: "building-entrance.webp",
     alt: "Glass canopy and front doors marked 2250 at Bovaird Drive East",
     caption: "Main entrance",
     width: 679,
     height: 452,
-    className: "officePhotoMain",
-  },
-  {
-    file: "building-exterior.webp",
-    alt: "Office building with a curved glass façade and beige exterior",
-    caption: "Building exterior",
-    width: 452,
-    height: 679,
-    className: "officePhotoExterior",
+    className: "officePhotoSecondary",
   },
   {
     file: "building-lobby.webp",
