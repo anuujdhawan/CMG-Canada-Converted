@@ -86,6 +86,11 @@ import northwestTerritoriesPnp350NominationsNovember2026 from "./northwest-terri
 import canadaTemporaryForeignWorkerReformsNovember2026 from "./canada-temporary-foreign-worker-reforms-november-2026";
 import irccSeptember2026ApplicationInventoryGuide from "./ircc-september-2026-application-inventory-guide";
 import oecdCanadaPermanentMigration2025WhatItMeans from "./oecd-canada-permanent-migration-2025-what-it-means";
+import bramptonIrccRestorationFeesDecember2026 from "./brampton/brampton-ircc-restoration-fees-december-2026";
+import iec2027SeasonPreparation from "./iec-2027-season-preparation";
+import bcPnpNovember262026Invitations from "./bc-pnp-november-26-2026-invitations";
+import albertaAaipNovember2026Update from "./alberta-aaip-november-2026-update";
+import cbsaRabcTelephoneReportingDecember2026 from "./cbsa-rabc-telephone-reporting-december-2026";
 
 /** Article bodies keyed by the slug used in `blog-research.js`. */
 export const BLOG_ARTICLES = {
@@ -107,6 +112,11 @@ export const BLOG_ARTICLES = {
   "canada-temporary-foreign-worker-reforms-november-2026": canadaTemporaryForeignWorkerReformsNovember2026,
   "ircc-september-2026-application-inventory-guide": irccSeptember2026ApplicationInventoryGuide,
   "oecd-canada-permanent-migration-2025-what-it-means": oecdCanadaPermanentMigration2025WhatItMeans,
+  "brampton-ircc-restoration-fees-december-2026": bramptonIrccRestorationFeesDecember2026,
+  "iec-2027-season-preparation": iec2027SeasonPreparation,
+  "bc-pnp-november-26-2026-invitations": bcPnpNovember262026Invitations,
+  "alberta-aaip-november-2026-update": albertaAaipNovember2026Update,
+  "cbsa-rabc-telephone-reporting-december-2026": cbsaRabcTelephoneReportingDecember2026,
   "canada-immigration-levels-plan-2027-2029": canadaImmigrationLevelsPlan2027To2029,
   "express-entry-high-wage-crs-points-november-2026": expressEntryHighWageCrsPointsNovember2026,
   "canada-asylum-process-changes-november-2026": canadaAsylumProcessChangesNovember2026,

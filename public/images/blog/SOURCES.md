@@ -32,3 +32,13 @@ These Pexels photographs were downloaded from their free photo pages and convert
 - `canada-pr-admissions-2025-report.webp` / `.jpg`: Peony Chow, [Toronto cityscape skyline](https://www.pexels.com/photo/toronto-cityscape-skyline-with-modern-buildings-36938538/). Represents a Canadian city; it is not Brampton or an official government photograph.
 - `canada-temporary-resident-arrivals-2025.webp` / `.jpg`: Scientist, [Travellers in an airport terminal](https://www.pexels.com/photo/travelers-walking-through-airport-terminal-corridor-32967902/). Illustrative travel image; it does not depict a specific immigration case.
 - `canada-ebola-immigration-measures-2027.webp` / `.jpg`: AirTeo, [Busy airport building with travellers](https://www.pexels.com/photo/view-of-a-busy-airport-building-with-people-walking-around-with-luggage-12717327/). General travel image; it does not depict an outbreak, affected country or specific traveller.
+
+## Additional covers downloaded December 1, 2026
+
+These Pexels photos were downloaded from their photo pages and converted to local 1600×900 WebP article covers and 1200×630 JPEG social previews. They are illustrative stock images and do not depict CMG clients or immigration applicants. The [Pexels License](https://www.pexels.com/license/) permits free use and modification; attribution is not required, but is recorded here.
+
+- `brampton-ircc-restoration-fees-december-2026.webp` / `.jpg`: Mikhail Nilov, [A person signing a document](https://www.pexels.com/photo/a-person-signing-a-document-8730979/). Illustrates document review; the document is not identified as an immigration form.
+- `iec-2027-season-preparation.webp` / `.jpg`: Abdiel Hernandez Villegas, [Backpack on suitcase at an airport](https://www.pexels.com/photo/backpack-on-suitcase-on-airport-16340997/). Illustrates travel preparation; it does not represent an IEC participant or permit.
+- `bc-pnp-november-2026-round.webp` / `.jpg`: Ekam Juneja, [Vancouver coastline and city skyline](https://www.pexels.com/photo/sea-coast-with-marina-and-city-behind-13606468/). Depicts Vancouver, British Columbia; it is not a BC PNP office or applicant.
+- `alberta-aaip-november-2026-update.webp` / `.jpg`: RUIQING BI, [Calgary skyline at sunrise](https://www.pexels.com/photo/calgary-skyline-at-sunrise-with-clear-skies-28489011/). Depicts Calgary, Alberta; it is not an AAIP office or applicant.
+- `cbsa-rabc-telephone-reporting-december-2026.webp` / `.jpg`: Elvis Fernandez, [Canoe on a lake surrounded by autumn trees](https://www.pexels.com/photo/a-person-with-a-dog-in-a-boat-on-a-body-of-water-surrounded-with-autumnal-trees-16451837/). Illustrates remote water travel; the location is not identified as an RABC crossing or a designated CBSA reporting site.

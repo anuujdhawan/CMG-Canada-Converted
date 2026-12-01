@@ -59,6 +59,7 @@ const OFFICIAL_DOMAINS = [
   "statcan.gc.ca",
   "lso.ca",
   "brampton.ca",
+  "cbsa-asfc.gc.ca",
   "fct-cf.gc.ca",
 ];
 
