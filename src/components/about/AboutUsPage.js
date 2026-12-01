@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Check, MapPin, MessageCircle, Phone } from "lucide-react";
-import BramptonOfficeGallery from "@/components/home/BramptonOfficeGallery";
+// import BramptonOfficeGallery from "@/components/home/BramptonOfficeGallery";
 import BramptonOfficeSection from "@/components/home/BramptonOfficeSection";
 import CmgHero from "@/components/home/CmgHero";
 import ConsultantProfileSection from "@/components/home/ConsultantProfileSection";
@@ -122,17 +122,33 @@ export default function AboutUsPage() {
       <div className={styles.container}>
         <AboutBreadcrumbs />
 
-        <section className={styles.section} aria-labelledby="who-we-are-title">
-          <SectionHeading eyebrow="Our firm" title="Who we are" id="who-we-are-title">
-            Commonwealth Migration Group is an Ontario-incorporated Canadian immigration consulting firm.
-          </SectionHeading>
-          <div className={styles.twoColumnText}>
-            <p>Our tagline, <strong>“Canada Immigration Simplified”</strong>, describes what we do: we take federal and provincial immigration rules, which change often, and turn them into a clear plan, a complete application and regular updates you can follow.</p>
-            <p>We are a regulated practice. Applications we prepare are reviewed, signed and submitted by a licensed RCIC who is a member in good standing of the College of Immigration and Citizenship Consultants (CICC), the federal regulator for immigration consultants in Canada. Clients have a written service agreement and access to the CICC Code of Professional Conduct and its formal complaints process.</p>
+        <section className={styles.aboutIntro} aria-labelledby="who-we-are-title">
+          <div className={styles.aboutStory}>
+            <div className={styles.aboutStoryHeader}>
+              <div>
+                <p className={styles.aboutStoryEyebrow}>Our firm</p>
+                <h2 id="who-we-are-title">Who we are</h2>
+              </div>
+              <p className={styles.aboutStoryLead}>Commonwealth Migration Group is an Ontario-incorporated Canadian immigration consulting firm.</p>
+            </div>
+            <div className={styles.aboutStoryGrid}>
+              <article className={styles.aboutStoryCard}>
+                <p className={styles.aboutStoryLabel}>Our approach</p>
+                <p>Our tagline, <strong>“Canada Immigration Simplified”</strong>, describes what we do: we take federal and provincial immigration rules, which change often, and turn them into a clear plan, a complete application and regular updates you can follow.</p>
+              </article>
+              <article className={styles.aboutStoryCard}>
+                <p className={styles.aboutStoryLabel}><BadgeCheck size={17} aria-hidden="true" /> Regulated representation</p>
+                <p>We are a regulated practice. Applications we prepare are reviewed, signed and submitted by a licensed RCIC who is a member in good standing of the College of Immigration and Citizenship Consultants (CICC), the federal regulator for immigration consultants in Canada. Clients have a written service agreement and access to the CICC Code of Professional Conduct and its formal complaints process.</p>
+              </article>
+            </div>
+            <div className={styles.aboutStoryFooter}>
+              <span className={styles.aboutStorySince}>Supporting clients since 2016</span>
+              <p>Our case processing, client support and regional teams work with clients in Canada, India, the Middle East and the UK.</p>
+            </div>
           </div>
-          <p className={styles.sectionBody}>Our team has supported immigration clients since 2016. Our case processing, client support and regional teams work with clients in Canada, India, the Middle East and the UK.</p>
         </section>
 
+        {/* Temporarily hidden at the client's request; keep this block for easy restoration.
         <section className={styles.gallerySection} aria-labelledby="about-office-gallery-title">
           <div className={styles.container}>
             <div className={styles.sectionHeading}>
@@ -143,6 +159,7 @@ export default function AboutUsPage() {
             <BramptonOfficeGallery className={styles.galleryPhotos} />
           </div>
         </section>
+        */}
 
         <section className={styles.missionValues} aria-labelledby="mission-title">
           <div className={styles.missionCard}>
