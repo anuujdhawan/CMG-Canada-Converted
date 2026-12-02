@@ -170,8 +170,9 @@ export default function ReferenceHomepage({ page, heroData }) {
 
       {/* Directly under the hero: this is the first thing a visitor meets after
           scrolling, so the licensed consultant leads the page rather than
-          appearing eight sections further down. */}
-      <ConsultantProfileSection />
+          appearing eight sections further down. The directory listing is only
+          requested here, not on the other pages using the shared card. */}
+      <ConsultantProfileSection showLicensedImmigrationListing />
 
       <section className="section relative z-[1] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16" id="pathways">
         <div className="section-inner mx-auto w-[var(--container)]" id="services">

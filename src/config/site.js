@@ -79,6 +79,14 @@ export const site = {
     },
   },
 
+  // ---- Third-party listings -------------------------------------------
+  // A commercial directory listing for the practice, not a regulator record.
+  // Keep it visibly distinct from `rcic.profileUrl` wherever both appear.
+  listings: {
+    licensedImmigration:
+      "https://licensedimmigration.ca/listing/commonwealth-migration-group-brampton/",
+  },
+
   // ---- Assets ---------------------------------------------------------
   logos: {
     large: "/images/cmg-brand-red-transparent.png",
