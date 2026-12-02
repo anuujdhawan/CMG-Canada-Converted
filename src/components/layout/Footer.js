@@ -247,6 +247,10 @@ export default function Footer() {
               <span className="site-footer__dot mx-[.45rem] text-line" aria-hidden>
                 ·
               </span>
+              <span className="site-footer__corp text-muted font-semibold">Ontario Corporation No. 1001703121</span>
+              <span className="site-footer__dot mx-[.45rem] text-line" aria-hidden>
+                ·
+              </span>
               <span className="site-footer__regulator text-muted italic font-semibold">Licensed by the {site.rcic.regulator}</span>
             </p>
             <nav className="site-footer__legal flex flex-wrap items-center gap-[.55rem] text-muted text-[.76rem] font-bold [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-180 [&_a]:ease-in-out [&_a:hover]:text-primary-dark [&_a:hover]:underline [&_a:hover]:underline-offset-[3px]" aria-label="Legal">

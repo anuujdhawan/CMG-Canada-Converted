@@ -1,4 +1,4 @@
-# Licensed Immigration Consultant (RCIC) in Brampton, Ontario
+# Licensed Immigration Consultant in Brampton, Ontario
 
 > **Source URL:** https://commonwealthmigration.ca
 > **Last modified:** 2026-12-02
@@ -7,17 +7,17 @@
 
 ## SEO Metadata
 
-- **Title tag:** Licensed Immigration Consultant in Brampton, Ontario
-- **Meta description:** Meet Pankaj Khanna, RCIC, in Brampton or online for help with Canadian permanent residence, permits, family sponsorship, visitor visas and refusals.
+- **Title tag:** Immigration Consultant Brampton | Licensed RCIC | Commonwealth Migration
+- **Meta description:** Licensed RCIC immigration consultant in Brampton, ON. PR, Express Entry, PNP, work & study permits, sponsorship and refusals. Serving all of Canada online.
 - **Meta keywords:** immigration consultant in Brampton, immigration consultants in Brampton, licensed immigration consultant in Brampton, RCIC Brampton, Brampton immigration firm, Express Entry consultant Brampton, PNP consultant Brampton, online immigration consultant Canada, verify an RCIC licence in Canada, immigration help for Brampton families
 - **Canonical URL:** https://commonwealthmigration.ca
-- **OG title:** Licensed Immigration Consultant in Brampton, Ontario
-- **OG description:** Meet Pankaj Khanna, RCIC, in Brampton or online for help with Canadian permanent residence, permits, family sponsorship, visitor visas and refusals.
+- **OG title:** Immigration Consultant Brampton | Licensed RCIC | Commonwealth Migration
+- **OG description:** Licensed RCIC immigration consultant in Brampton, ON. PR, Express Entry, PNP, work & study permits, sponsorship and refusals. Serving all of Canada online.
 - **Robots:** index, follow
 
 ## Heading Outline
 
-- # Licensed Immigration Consultant (RCIC) in Brampton, Ontario
+- # Licensed Immigration Consultant in Brampton, Ontario
 - ## Pankaj Khanna, RCIC
 - ## Canadian immigration services
 - ## What to bring to your consultation
@@ -33,9 +33,9 @@
 
 ## Hero Section
 
-# Licensed Immigration Consultant (RCIC) in Brampton, Ontario
+# Licensed Immigration Consultant in Brampton, Ontario
 
-Meet with Pankaj Khanna, a Regulated Canadian Immigration Consultant (R711256), at our Brampton office or online. Commonwealth Migration Group helps with permanent residence, work and study permits, family sponsorship, visitor visas and refusals.
+Commonwealth Migration is an RCIC-led Canadian immigration firm in Brampton.
 
 - Express Entry, PNP and temporary-resident options
 - Family sponsorship, citizenship and employer support

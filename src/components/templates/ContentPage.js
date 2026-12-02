@@ -212,7 +212,11 @@ export default function ContentPage({ page, children }) {
     return (
       <>
         <ReferenceHomepage page={page} heroData={getHeroContent(page)} />
-        {pageStructuredData(page, { includeFaq: false }).map((obj, i) => (
+        {/* FAQPage is emitted here because the homepage renders the matching
+            <details> accordions server-side — the same ten questions and the
+            same answer text. Anything else would be schema without a visible
+            counterpart, which is exactly what Google penalises. */}
+        {pageStructuredData(page).map((obj, i) => (
           <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: rebrand(serializeJsonLd(obj)) }} />
         ))}
       </>

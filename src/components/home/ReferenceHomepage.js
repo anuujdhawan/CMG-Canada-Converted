@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -22,8 +21,6 @@ import {
   Zap} from "lucide-react";
 import { site } from "@/config/site";
 import { currentPagePath } from "@/config/pageRoutes";
-// import { HERO_SLIDES } from "@/lib/heroSlides";
-// import HeroCarousel from "./HeroCarousel";
 import CmgHero from "./CmgHero";
 import ConsultantProfileSection from "./ConsultantProfileSection";
 import PaymentTrustSection from "./PaymentTrustSection";
@@ -35,35 +32,60 @@ import LatestBlogsCarousel from "./LatestBlogsCarousel";
 import TemplateMotion from "./TemplateMotion";
 import FaqSection from "@/components/sections/FaqSection";
 import { getPageFaqs } from "@/lib/faqs";
+import HomeSectionHeading from "./HomeSectionHeading";
+import HomepageBenefits from "./HomepageBenefits";
+import HomepageReviews from "./HomepageReviews";
+import HomepageDraws from "./HomepageDraws";
+import HomepageServiceDetails from "./HomepageServiceDetails";
+import HomepageOffice from "./HomepageOffice";
+import HomepageCanada from "./HomepageCanada";
 
 const href = (path) => currentPagePath(path);
 
+/**
+ * Service grid.
+ *
+ * Eight cards from the client brief, plus business immigration — the ninth card
+ * keeps the 3×3 grid balanced and the service page already exists and is linked
+ * from the main navigation, so dropping it from the homepage would only cost an
+ * internal link.
+ */
 const SERVICES = [
-  ["Permanent residence", "Express Entry & PR", "Review eligibility, CRS factors, profile preparation and the permanent residence application after an invitation.", "/immigrate/express-entry", BadgeCheck],
-  ["Provincial programs", "Provincial nominees", "Compare streams in participating provinces and territories and check their current requirements.", "/immigrate/provincial-nominee-program-all-provinces-consolidated", MapPin],
-  ["Work in Canada", "Work permits", "Review employer-specific and open work permits, LMIA requirements and extensions.", "/work-and-study/canada-work-permit-overview", BriefcaseBusiness],
-  ["Study in Canada", "Study permits", "Check permit requirements, any applicable attestation letter and post-graduation work options.", "/work-and-study/canada-study-permit", GraduationCap],
-  ["Bring family to Canada", "Family sponsorship", "Prepare a sponsorship application for a spouse, partner, child or other eligible relative.", "/sponsor/family-sponsorship-overview-all-categories", HeartHandshake],
-  ["Visit Canada", "Visitor visas & Super Visa", "Review visitor documents and the Super Visa requirements for parents and grandparents.", "/visit/visitor-visa-trv-and-super-visa-combined", MapPin],
-  ["Complex cases", "Refusals & fairness letters", "Review the reasons for a refusal, evidence gaps and deadlines for a possible response.", "/inadmissibility-and-appeals/refusal-and-pfl-response", BookOpenCheck],
-  ["Canadian status", "PR cards & citizenship", "Review citizenship applications, permanent resident card renewals and travel documents.", "/citizenship/pr-card-renewal-and-citizenship-combined-overview", FileCheck2],
+  ["Permanent residence", "Express Entry & PR", "CRS review, profile creation and the full PR application after an Invitation to Apply.", "/immigrate/express-entry", BadgeCheck],
+  ["Provincial programs", "Provincial Nominee Programs", "OINP and every province's streams, from Expression of Interest to nomination and PR.", "/immigrate/provincial-nominee-program-all-provinces-consolidated", MapPin],
+  ["Work in Canada", "Work permits & LMIA", "Employer LMIAs, LMIA-based and open work permits, extensions, spousal permits and PGWP.", "/work-and-study/canada-work-permit-overview", BriefcaseBusiness],
+  ["Study in Canada", "Study permits", "Admission, provincial attestation letter, study permits, extensions and post-graduation work permits.", "/work-and-study/canada-study-permit", GraduationCap],
+  ["Bring family to Canada", "Family sponsorship", "Spouse, common-law and conjugal sponsorship, inland and outland.", "/sponsor/family-sponsorship-overview-all-categories", HeartHandshake],
+  ["Visit Canada", "Visitor visa & Super Visa", "Visitor visas, visitor records, visa stickers and the Parents & Grandparents Super Visa.", "/visit/visitor-visa-trv-and-super-visa-combined", MapPin],
+  ["Complex cases", "Refusals & complex cases", "Reapplications, procedural fairness letters, restoration of status, TRPs and H&C applications.", "/inadmissibility-and-appeals/refusal-and-pfl-response", BookOpenCheck],
+  ["Canadian status", "Citizenship & PR cards", "Citizenship applications, PR card renewals and travel documents.", "/citizenship/pr-card-renewal-and-citizenship-combined-overview", FileCheck2],
   ["Entrepreneurs", "Business immigration", "Check the current intake status and requirements for federal and provincial business programs.", "/immigrate/business-immigration-and-start-up-visa", BadgeDollarSign],
 ];
 
-const GUIDE_ITEMS = [
-  ["Brampton office details", "Find our address, hours, parking and consultation options.", "/locations/brampton"],
-  ["Immigration guides", "Browse guides to permanent residence, temporary permits, family sponsorship and other Canadian pathways.", "/blog"],
-  ["Processing times", "Find the official processing time checker and learn what the estimates cover.", "/blog/canada-immigration-processing-times"],
-  ["Calculators and checklists", "Estimate your CRS score, review broad PNP options and organize application documents.", "/tools/canada-immigration-calculators"],
-  ["Employer services", "Explore LMIA requirements, the Global Talent Stream and employer compliance.", "/work-and-study/lmia-and-employer-services-overview"],
+/** Consultation-to-decision path. Five steps, matching the client brief. */
+const CONSULTATION_STEPS = [
+  ["Consultation", "Your RCIC reviews your profile, goals and deadlines, in person or by video."],
+  ["Agreement and day-one strategy report", "You sign online and receive your pathway, backup options, document checklist and timeline in writing."],
+  ["Documents through your portal", "You upload, and we check every item and flag corrections."],
+  ["RCIC review and submission", "Your RCIC finalises, signs and submits your application."],
+  ["Updates to decision", "We track your file, answer IRCC requests and keep you informed until a decision is made."],
 ];
 
-const CONSULTATION_STEPS = [
-  ["Request a consultation", "Choose a meeting at the Brampton office or online and tell us what you need help with."],
-  ["Bring the key details", "Have your current status, relevant documents and any decision letters or deadlines ready."],
-  ["Review your options", "Discuss your goal, the routes that may fit and what evidence you would need."],
-  ["Agree on scope and fees", "If you choose to proceed, review the proposed work and a written quote showing professional and government fees separately before signing."],
+const WHAT_TO_BRING = [
+  "Passport and current immigration status",
+  "Permit expiry dates and response deadlines",
+  "Work and education history",
+  "Language tests and education assessments",
+  "Relevant family or employer details",
+  "Previous applications and decision letters",
 ];
+
+const UPDATED_FORMAT = new Intl.DateTimeFormat("en-CA", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 function TemplateLink({ children, path, className = "", ...props }) {
   const buttonSurface = className.includes("btn-primary")
@@ -75,18 +97,6 @@ function TemplateLink({ children, path, className = "", ...props }) {
   return <Link href={href(path)} className={classes.trim()} {...props}>{children}</Link>;
 }
 
-function SectionHeading({ eyebrow, title, lead, className = "" }) {
-  return (
-    <header className={`section-head grid grid-cols-[.72fr_.42fr] max-[880px]:grid-cols-1 items-end gap-[50px] max-[880px]:gap-[17px] mb-[42px] reveal ${className}`.trim()}>
-      <div>
-        {eyebrow && <p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-['']">{eyebrow}</p>}
-        <h2 className={`max-w-[760px] ${className.includes("pathways-section-head") ? "!text-[var(--template-on-primary)] !text-[clamp(34px,1.9rem+3.2vw,56px)] !leading-[1.04] [text-shadow:0_2px_18px_color-mix(in_srgb,var(--cmg-template-deep-surface)_36%,transparent)] max-[880px]:!text-[clamp(32px,5.2vw,40px)] max-[620px]:!text-[clamp(31px,8.6vw,36px)]" : ""}`.trim()}>{title}</h2>
-      </div>
-      {lead && <p className="!text-[16px] !leading-[1.65]">{lead}</p>}
-    </header>
-  );
-}
-
 function IconBox({ icon: Icon, className = "" }) {
   return <span className={`icon-box inline-flex h-[46px] w-[46px] items-center justify-center rounded-[14px] m-0 bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] text-[var(--primary)] ${className}`.trim()}><Icon width={22} height={22} aria-hidden="true" /></span>;
 }
@@ -94,29 +104,63 @@ function IconBox({ icon: Icon, className = "" }) {
 export default function ReferenceHomepage({ page, heroData }) {
   const pageDataTitle = heroData?.title || page?.h1;
   const pageDataLead = heroData?.leadBlock?.text || page?.seo?.description;
-  const heroTitle = pageDataTitle || "Licensed Immigration Consultant (RCIC) in Brampton, Ontario";
+  const heroTitle = pageDataTitle || "Licensed Immigration Consultant in Brampton, Ontario";
   const heroLead = pageDataLead || `Meet with ${site.rcic.consultant.nameWithCredential} (licence ${site.rcic.number}) at our Brampton office or online. ${site.name} helps with Canadian immigration applications and refusals.`;
+  const lastModified = page?.meta?.lastModified;
+  const updatedLabel = lastModified ? UPDATED_FORMAT.format(new Date(`${lastModified}T12:00:00Z`)) : null;
 
   return (
     <div className="cmg-template-home relative overflow-hidden bg-[var(--bg)] text-[var(--ink)] text-base leading-[1.65] [--container:min(1220px,calc(100%-40px))] max-[1120px]:[--container:min(1220px,calc(100%-32px))] max-[620px]:[--container:calc(100%-28px)] max-[620px]:text-[15px]" data-concept="nocturne">
       <TemplateMotion />
       <CmgHero
         id="hero-title"
-        eyebrow="Brampton-based · Online consultations worldwide"
+        eyebrow="Brampton office · Online consultations across Canada and worldwide"
         title={heroTitle}
         lead={heroLead}
+        leadSecondary={`Every application is represented and submitted by Regulated Canadian Immigration Consultant ${site.rcic.consultant.name} (licence ${site.rcic.number}). We help with permanent residence, Express Entry, provincial nominee programs, work and study permits, family sponsorship, visitor visas and refused applications.`}
+        backgroundImage={{
+          src: "/images/hero/canadian-flag-modern-office.webp",
+          alt: "Canadian flag on a modern office tower",
+          objectPosition: "center 46%",
+        }}
         primaryAction={{
           href: href(site.ctas.primary.href),
-          label: "Book a Consultation",
+          label: "Book a consultation",
           icon: <ArrowRight width={18} height={18} aria-hidden="true" />,
           className: "max-[768px]:!w-full max-[768px]:!min-h-[52px] max-[768px]:!px-[22px] max-[768px]:!py-[14px] max-[768px]:!rounded-[14px] max-[768px]:!text-[14px] max-[640px]:!p-[15px]",
         }}
         secondaryAction={{
           href: href("/tools/crs-calculator-canada"),
-          label: "Check your CRS",
+          label: "Check your CRS score",
           icon: <Calculator className="max-[768px]:!h-[14px] max-[768px]:!w-[14px]" width={18} height={18} aria-hidden="true" />,
           className: "max-[768px]:!w-auto max-[768px]:!min-h-10 max-[768px]:!px-[18px] max-[768px]:!py-[9px] max-[768px]:!rounded-full max-[768px]:!text-[12.5px] max-[768px]:!bg-[color-mix(in_srgb,var(--template-on-primary)_8%,transparent)] max-[768px]:!border-[color-mix(in_srgb,var(--template-on-primary)_22%,transparent)] max-[768px]:!shadow-none max-[768px]:[&:hover]:!bg-[color-mix(in_srgb,var(--template-on-primary)_14%,transparent)] max-[768px]:[&:hover]:!border-[color-mix(in_srgb,var(--template-on-primary)_34%,transparent)] max-[768px]:[&:hover]:!transform-none max-[768px]:[&:focus-visible]:!bg-[color-mix(in_srgb,var(--template-on-primary)_14%,transparent)] max-[768px]:[&:focus-visible]:!border-[color-mix(in_srgb,var(--template-on-primary)_34%,transparent)] max-[768px]:[&:focus-visible]:!transform-none",
         }}
+        textAction={{
+          href: `https://wa.me/${site.phone.replace(/\D/g, "")}`,
+          label: `WhatsApp ${site.phone}`,
+          external: true,
+        }}
+        trustContent={
+          <ul className="cmg-hero-trust">
+            <li>
+              <span className="cmg-hero-trust__stars" aria-hidden="true">★★★★★</span>
+              <a href="https://share.google/4DeQWAYWxrL9LlXHk" target="_blank" rel="noopener noreferrer">5-star rated on Google</a>
+            </li>
+            <li>
+              <ShieldCheck width={15} height={15} aria-hidden="true" />
+              <a href={site.rcic.profileUrl} target="_blank" rel="noopener noreferrer">RCIC {site.rcic.number} — verify on the CICC public register</a>
+            </li>
+            <li>
+              <CheckCircle2 width={15} height={15} aria-hidden="true" />
+              <span>Advice in English, Punjabi, Hindi, Gujarati, Marathi, French and Arabic</span>
+            </li>
+            <li>
+              <BadgeCheck width={15} height={15} aria-hidden="true" />
+              <span>Same professional fee across Canada, with instalments available</span>
+            </li>
+          </ul>
+        }
+        trustClassName="cmg-hero-trust-wrap"
       />
 
       {/* Directly under the hero: this is the first thing a visitor meets after
@@ -126,7 +170,7 @@ export default function ReferenceHomepage({ page, heroData }) {
 
       <section className="section relative z-[1] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16" id="pathways">
         <div className="section-inner mx-auto w-[var(--container)]" id="services">
-          <SectionHeading className="pathways-section-head" title="Canadian immigration services" lead="Find the service that fits your goal and see what to prepare before you apply." />
+          <HomeSectionHeading className="pathways-section-head" title="Canadian immigration services" lead="Choose your goal. Each page explains eligibility, documents, timelines and fees." />
           <div className="path-grid grid grid-cols-3 gap-[18px] max-[1120px]:grid-cols-2 max-[620px]:grid-cols-1">
             {SERVICES.map(([overline, title, description, path, Icon], index) => (
               <TemplateLink key={title} path={path} className="path-card relative flex min-h-[330px] flex-col overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-7 reveal shadow-[var(--shadow-soft)] [transition:transform_.35s_cubic-bezier(.2,.8,.2,1),border-color_.35s,box-shadow_.35s] before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-[var(--primary)] before:origin-left before:scale-x-[.28] before:transition-transform before:duration-[400ms] before:ease-[cubic-bezier(.2,.8,.2,1)] before:content-[''] hover:before:scale-x-100 after:absolute after:right-[-80px] after:top-[-80px] after:size-[160px] after:rounded-full after:border after:border-[color-mix(in_srgb,var(--primary)_25%,transparent)] after:content-[''] after:transition-[right,bottom,border-color] after:duration-500 after:ease-[ease] hover:-translate-y-[5px] hover:border-[color-mix(in_srgb,var(--primary)_45%,var(--border))] hover:shadow-[var(--shadow-soft)] hover:after:top-[-55px] hover:after:right-[-55px] hover:after:bottom-auto hover:after:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]" style={{ "--delay": `${index * 45}ms` }}>
@@ -142,38 +186,67 @@ export default function ReferenceHomepage({ page, heroData }) {
         </div>
       </section>
 
-      <section className="section relative z-[1] bg-[var(--surface-alt)] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16 alt" id="consultant">
-        <div className="section-inner mx-auto w-[var(--container)] consultant-layout grid grid-cols-[1.22fr_.78fr] max-[880px]:grid-cols-1 items-stretch gap-7">
-          <article className="consultant-panel relative min-h-[340px] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-[38px] max-[620px]:p-[25px] shadow-[var(--shadow-soft)] before:absolute before:left-0 before:top-9 before:h-[58px] before:w-[5px] before:rounded-[0_5px_5px_0] before:bg-[var(--primary)] before:content-[''] reveal">
-            <p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-[''] [text-shadow:0_1px_8px_color-mix(in_srgb,var(--cmg-template-deep-surface)_28%,transparent)]">Prepare for your appointment</p>
-            <h2 className="!text-[34px] !leading-none">What to bring to your consultation</h2>
-            <p className="role !m-0 !mt-3 !mb-7 text-[var(--muted)] !text-[16px] !leading-[1.65]">Start with your goal and have the relevant records ready.</p>
-            <ul className="expertise !m-0 grid grid-cols-2 gap-[10px] max-[620px]:grid-cols-1 !p-0 list-none">
-              {["Passport and current immigration status", "Permit expiry dates and response deadlines", "Work and education history", "Language tests and education assessments", "Relevant family or employer details", "Previous applications and decision letters"].map((item) => <li className="flex items-start gap-[9px] rounded-[13px] p-3 text-[var(--muted)] text-[13px] bg-[color-mix(in_srgb,var(--primary)_5%,var(--surface))]" key={item}><CheckCircle2 className="mt-0.5 flex-none text-[var(--primary)]" width={17} height={17} aria-hidden="true" />{item}</li>)}
-            </ul>
-          </article>
-          <aside className="quick-panel relative min-h-[340px] rounded-[var(--radius)] border border-[var(--border)] bg-[linear-gradient(145deg,var(--accent),var(--cmg-dark-secondary))] text-[var(--template-on-primary)] p-[38px] max-[620px]:p-[25px] reveal">
-            <p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 whitespace-nowrap text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-['']">In Brampton or online</p>
-            <h3 className="!m-0 text-[var(--template-on-primary)] !text-[26px] font-semibold !leading-[1.15] tracking-normal">Plan your first appointment</h3>
-            <p className="!m-0 !mt-[10px] !text-[color-mix(in_srgb,var(--template-on-primary)_77%,transparent)] !text-[16px] !leading-[1.65]">Meet by appointment at the Brampton office or request an online consultation.</p>
-            <div className="quick-links grid gap-[11px] mt-6">
-              {[["Request a consultation", site.ctas.primary.href], ["See Brampton office details", "/locations/brampton"]].map(([label, path]) => <TemplateLink key={label} path={path} className="flex items-center justify-between border-b border-[color-mix(in_srgb,var(--template-on-primary)_18%,transparent)] pb-[9px] text-[color-mix(in_srgb,var(--template-on-primary)_86%,transparent)] text-[13px] font-bold leading-[1.65]">{label}<ArrowUpRight width={17} height={17} aria-hidden="true" /></TemplateLink>)}
-            </div>
-          </aside>
-        </div>
+      <HomepageBenefits />
+
+      <HomepageReviews />
+
+      <section className="section relative z-[1] bg-[var(--secondary)] py-[104px] max-[620px]:py-[75px] dark" id="refusals">
+        <div className="section-inner mx-auto w-[var(--container)] refusal-layout grid !grid-cols-[.54fr_1fr] max-[880px]:!grid-cols-1 items-center gap-[55px] max-[880px]:gap-8"><div className="refusal-copy reveal"><p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-['']">When an application is refused</p><h2 className="max-w-[690px] !text-[clamp(32px,1.8rem+2.4vw,50px)] max-[880px]:!text-[clamp(30px,5.2vw,40px)] max-[620px]:!text-[clamp(29px,8.6vw,35px)] !leading-[1.02]">Understand the refusal and review possible next steps</h2><p className="!mt-5 !max-w-[570px] !text-[15px] !leading-[1.8]">Bring the decision letter and the documents you submitted so we can review the reasons, deadlines and possible next steps. We refer Federal Court judicial review matters to immigration lawyers.</p><div className="quote mt-7 border-l-0 border-t p-[20px_0_0] text-[24px] font-semibold italic leading-[1.25]"><TemplateLink path="/blog/restore-status-canada-worker-student" className="underline underline-offset-4">Read the guide to restoring status</TemplateLink></div></div><div className="refusal-grid grid grid-cols-2 max-[620px]:!grid-cols-1 gap-[15px]">{[["Visitor visa refusals", "Review the refusal reasons, travel plans, funding and supporting records.", MapPin], ["Study permit refusals", "Check the study plan, funding evidence and how the program fits your history.", BookOpenCheck], ["Sponsorship refusals", "Review the relationship evidence and eligibility requirements raised in the decision.", HeartHandshake], ["Procedural fairness letters", "Identify the concerns and deadline, then organize a response to each point.", Timer]].map(([title, description, Icon], index) => <article className="refusal-card min-h-0 p-6 rounded-[18px] reveal bg-[color-mix(in_srgb,var(--template-on-primary)_7%,transparent)] border-[color-mix(in_srgb,var(--template-on-primary)_14%,transparent)]" key={title} style={{ "--delay": `${index * 60}ms` }}><IconBox icon={Icon} /><h3 className="!m-[9px_0_8px] !text-[19px] text-[var(--ink)] !font-extrabold !leading-[1.25] tracking-normal">{title}</h3><p className="!m-0 !text-[14px] !leading-[1.65]">{description}</p></article>)}</div></div>
       </section>
 
-      <section className="section relative z-[1] bg-[var(--surface-alt)] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16 alt" id="brampton-office">
-        <div className="section-inner mx-auto w-[var(--container)] guide-layout grid grid-cols-[.82fr_1.18fr] max-[880px]:grid-cols-1 items-stretch gap-[46px]">
-        <div className="guide-image group relative min-h-[610px] max-[880px]:!min-h-[400px] max-[620px]:!min-h-[350px] overflow-hidden border-0 rounded-[var(--radius)] shadow-[var(--shadow-soft)] after:absolute after:z-[2] after:right-6 after:bottom-6 after:left-6 after:p-[18px_20px] after:rounded-2xl after:bg-[color-mix(in_srgb,var(--cmg-template-deep-surface)_67%,transparent)] after:content-['Brampton_office_building'] after:backdrop-blur-[12px] after:text-[var(--template-on-primary)] after:text-[20px] after:leading-[1.2] after:pointer-events-none reveal"><Image className="object-cover transition-transform duration-[800ms] ease-in-out group-hover:scale-[1.04]" src="/images/locations/brampton/building-exterior.webp" alt="Exterior of the building at 2250 Bovaird Drive East in Brampton" fill unoptimized style={{ objectPosition: "center 63%" }} /></div>
-          <div className="guide-copy">
-            <SectionHeading eyebrow="Visit us or explore online" title="Brampton office and immigration resources" lead={`Visit by appointment at ${site.address.line1}, Brampton. We also offer online consultations across Canada and worldwide.`} />
-            <ol className="guide-list block m-0 p-0 list-none border-t border-[var(--border)]">
-              {GUIDE_ITEMS.map(([title, description, path], index) => <li key={title} className="reveal grid grid-cols-[46px_1fr_24px] items-center gap-4 border-b border-[var(--border)] py-[18px]" style={{ "--delay": `${index * 45}ms` }}><span className="text-[var(--primary)] text-[11px] font-extrabold leading-none">0{index + 1}</span><div><strong className="text-[var(--ink)] text-[15px] font-bold leading-normal">{title}</strong><p className="!m-[3px_0_0] !text-[var(--muted)] !text-[13px] !leading-[1.65]">{description}</p></div><TemplateLink path={path} className="text-[var(--primary)]" aria-label={`Open ${title}`}><ArrowUpRight width={18} height={18} aria-hidden="true" /></TemplateLink></li>)}
-            </ol>
+      <section className="section relative z-[1] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16" id="how-it-works" aria-labelledby="how-it-works-title">
+        <div className="section-inner mx-auto w-[var(--container)]">
+          <HomeSectionHeading
+            eyebrow="How it works"
+            title="From consultation to decision"
+            lead="Book a consultation in Brampton or online, and get a written plan before you spend money on an application."
+          />
+
+          <div className="process-grid relative grid grid-cols-5 max-[1120px]:grid-cols-3 max-[880px]:grid-cols-2 max-[620px]:grid-cols-1 gap-0 mt-[42px]">
+            {CONSULTATION_STEPS.map(([title, description], index) => (
+              <article
+                key={title}
+                className="process-step relative z-[1] border-t border-t-[var(--border)] px-5 py-6 max-[620px]:px-4 reveal before:absolute before:left-0 before:top-[-6px] before:size-[11px] before:rounded-full before:bg-[var(--primary)] before:content-[''] before:shadow-[0_0_0_7px_color-mix(in_srgb,var(--primary)_13%,transparent)] after:absolute after:top-[-1px] after:right-0 after:left-[11px] after:h-px after:bg-[linear-gradient(90deg,var(--primary),var(--border))] after:content-[''] [&:last-child]:after:hidden max-[880px]:[&:nth-child(2n)]:after:hidden max-[620px]:after:hidden"
+                style={{ "--delay": `${index * 55}ms` }}
+              >
+                <span className="block w-auto h-auto m-0 border-0 rounded-none bg-transparent text-[var(--primary)] font-extrabold text-[11px] leading-none">0{index + 1}</span>
+                <h3 className="!m-[10px_0_6px] text-[var(--ink)] !text-[17px] !font-extrabold !leading-[1.25] tracking-normal">{title}</h3>
+                <p className="!m-0 !text-[13px] !leading-[1.65]">{description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="cmg-bring reveal mt-[46px]">
+            <div className="cmg-bring__intro">
+              <h3 className="!m-0 !text-[21px] !leading-[1.2]">What should I bring to my consultation?</h3>
+              <p className="!mb-0 !mt-[10px] !text-[14px] !leading-[1.7] !text-[var(--muted)]">
+                Your passport, current Canadian permit (if in Canada), language test results, education documents, work history, and any IRCC letters or refusals.
+              </p>
+              <TemplateLink path={site.ctas.primary.href} className="btn btn-primary mt-6 w-fit">
+                Start with a consultation <ArrowUpRight width={17} height={17} aria-hidden="true" />
+              </TemplateLink>
+            </div>
+            <ul className="cmg-bring__list">
+              {WHAT_TO_BRING.map((item) => (
+                <li key={item}>
+                  <CheckCircle2 className="mt-0.5 flex-none text-[var(--primary)]" width={16} height={16} aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
+
+      <HomepageDraws />
+
+      <section className="section relative z-[1] bg-[var(--secondary)] py-[104px] max-[880px]:py-[76px] max-[620px]:py-16 dark" id="employers"><div className="section-inner mx-auto w-[var(--container)] employer-layout grid grid-cols-[.82fr_1.18fr] max-[880px]:grid-cols-1 items-start gap-[54px]"><div className="employer-copy reveal"><p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-['']">For employers hiring in Canada</p><h2 className="max-w-[690px] !text-[clamp(32px,1.8rem+2.4vw,50px)] max-[880px]:!text-[clamp(30px,5.2vw,40px)] max-[620px]:!text-[clamp(29px,8.6vw,35px)] !leading-[1.02]">Canadian immigration support for employers</h2><p className="!mt-5 !max-w-[570px] !text-[15px] !leading-[1.8]">We help employers review LMIA requirements, the Global Talent Stream, ESDC compliance and relevant provincial programs. Recommendations depend on the role, workplace, evidence and current program rules.</p><TemplateLink path="/work-and-study/lmia-and-employer-services-overview" className="btn btn-primary mt-7 w-fit">Explore employer services <ArrowUpRight width={18} height={18} aria-hidden="true" /></TemplateLink></div><div className="employer-grid grid grid-cols-2 max-[620px]:grid-cols-1 gap-[15px]">{[["High- and low-wage LMIA", "Prepare the job details, recruitment record and supporting documents for the applicable LMIA stream.", BadgeDollarSign], ["Global Talent Stream", "Review whether an eligible technology role may fit the Global Talent Stream and its requirements.", Zap], ["Agricultural LMIA", "Organize seasonal or year-round agricultural hiring evidence for the relevant LMIA stream.", Wheat], ["ESDC compliance", "Review employer obligations and prepare records for possible Temporary Foreign Worker Program inspections.", ShieldCheck]].map(([title, description, Icon], index) => <article className="employer-card min-h-0 p-6 rounded-[18px] reveal bg-[color-mix(in_srgb,var(--template-on-primary)_7%,transparent)] border-[color-mix(in_srgb,var(--template-on-primary)_14%,transparent)]" key={title} style={{ "--delay": `${index * 60}ms` }}><IconBox icon={Icon} /><h3 className="!m-[9px_0_8px] !text-[19px] text-[var(--ink)] !font-extrabold !leading-[1.25] tracking-normal">{title}</h3><p className="!m-0 !text-[14px] !leading-[1.65]">{description}</p></article>)}</div></div></section>
+
+      <HomepageServiceDetails />
+
+      {/* The payment and document-handling section follows the fee table, before
+          visitors reach the assessment, tools and final CTA. */}
+      <PaymentTrustSection />
 
       <section className="section relative z-[1] bg-[var(--secondary)] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16 dark">
         <div className="section-inner mx-auto w-[var(--container)] eligibility-layout grid grid-cols-[1fr_.92fr] max-[880px]:grid-cols-1 items-center gap-[60px]">
@@ -204,31 +277,23 @@ export default function ReferenceHomepage({ page, heroData }) {
         </div>
       </section>
 
-      <section className="section relative z-[1] bg-[var(--secondary)] py-[104px] max-[620px]:py-[75px] dark" id="refusals">
-        <div className="section-inner mx-auto w-[var(--container)] refusal-layout grid !grid-cols-[.54fr_1fr] max-[880px]:!grid-cols-1 items-center gap-[55px] max-[880px]:gap-8"><div className="refusal-copy reveal"><p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-['']">When an application is refused</p><h2 className="max-w-[690px] !text-[clamp(32px,1.8rem+2.4vw,50px)] max-[880px]:!text-[clamp(30px,5.2vw,40px)] max-[620px]:!text-[clamp(29px,8.6vw,35px)] !leading-[1.02]">Understand the refusal and review possible next steps</h2><p className="!mt-5 !max-w-[570px] !text-[15px] !leading-[1.8]">Bring the decision letter and the documents you submitted so we can review the reasons, deadlines and possible next steps. We refer Federal Court judicial review matters to immigration lawyers.</p><div className="quote mt-7 border-l-0 border-t p-[20px_0_0] text-[24px] font-semibold italic leading-[1.25]"><TemplateLink path="/blog/restore-status-canada-worker-student" className="underline underline-offset-4">Read the guide to restoring status</TemplateLink></div></div><div className="refusal-grid grid grid-cols-2 max-[620px]:!grid-cols-1 gap-[15px]">{[["Visitor visa refusals", "Review the refusal reasons, travel plans, funding and supporting records.", MapPin], ["Study permit refusals", "Check the study plan, funding evidence and how the program fits your history.", BookOpenCheck], ["Sponsorship refusals", "Review the relationship evidence and eligibility requirements raised in the decision.", HeartHandshake], ["Procedural fairness letters", "Identify the concerns and deadline, then organize a response to each point.", Timer]].map(([title, description, Icon], index) => <article className="refusal-card min-h-0 p-6 rounded-[18px] reveal bg-[color-mix(in_srgb,var(--template-on-primary)_7%,transparent)] border-[color-mix(in_srgb,var(--template-on-primary)_14%,transparent)]" key={title} style={{ "--delay": `${index * 60}ms` }}><IconBox icon={Icon} /><h3 className="!m-[9px_0_8px] !text-[19px] text-[var(--ink)] !font-extrabold !leading-[1.25] tracking-normal">{title}</h3><p className="!m-0 !text-[14px] !leading-[1.65]">{description}</p></article>)}</div></div>
-      </section>
+      <section className="section relative z-[1] py-[104px] max-[880px]:py-[76px] max-[620px]:py-16" id="tools"><div className="section-inner mx-auto w-[var(--container)]"><HomeSectionHeading eyebrow="Free tools for the next decision" title="Free immigration tools" lead="Estimate before you book. Results are estimates, not an eligibility decision." /><div className="tool-grid grid grid-cols-1 gap-[10px]">{[["CRS score calculator", "Estimate your Express Entry CRS score before you book.", "/tools/crs-calculator-canada", Calculator], ["FSW 67-point calculator", "Check your Federal Skilled Worker selection points.", "/tools/fsw-67-point-calculator", Calculator], ["Language test to CLB converter", "Compare approved language test results with their Canadian benchmarks.", "/tools/clb-calculator", GraduationCap], ["Which PNP fits me?", "Find provincial streams to research; confirm each stream's current rules.", "/tools/pnp-eligibility-canada", Map], ["NOC code finder", "Search all NOC 2021 unit groups, then verify duties in the official occupation profile.", "/tools/noc-finder-canada", Search], ["Document checklists by program", "Organize the documents requested for the pathway you are considering.", "/tools/document-checklist-canada", ListChecks]].map(([title, description, path, Icon], index) => <TemplateLink path={path} key={title} className="homepage-tool-card group grid grid-cols-[44px_48px_1fr_24px] items-center gap-[15px] rounded-[16px] border border-[var(--border)] bg-[var(--surface)] p-[16px_18px] transition-[transform,border-color,background] duration-[300ms] ease-[ease] hover:translate-x-[5px] hover:border-[var(--primary)] reveal" style={{ "--delay": `${index * 45}ms` }}><span className="tool-index text-[var(--muted)] text-[11px] font-extrabold leading-none">0{index + 1}</span><IconBox icon={Icon} /><span className="grid gap-1"><strong className="text-[13px] transition-[color] duration-[200ms] ease-[ease] group-hover:text-[var(--primary)]">{title}</strong><small className="text-[var(--muted)] text-[11px]">{description}</small></span><ArrowUpRight className="text-[var(--muted)] transition-[color] duration-[200ms] ease-[ease] group-hover:text-[var(--primary)]" width={18} height={18} aria-hidden="true" /></TemplateLink>)}</div></div></section>
+
+      <HomepageOffice />
+
+      <HomepageCanada />
 
       {/* Client Success Gallery — temporarily disabled. Restore with: <LiveSuccessVideos /> */}
       <LatestBlogsCarousel />
 
-      <section className="section relative z-[1] bg-[var(--secondary)] py-[104px] max-[880px]:py-[76px] max-[620px]:py-16 dark" id="employers"><div className="section-inner mx-auto w-[var(--container)] employer-layout grid grid-cols-[.82fr_1.18fr] max-[880px]:grid-cols-1 items-start gap-[54px]"><div className="employer-copy reveal"><p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-['']">For employers hiring in Canada</p><h2 className="max-w-[690px] !text-[clamp(32px,1.8rem+2.4vw,50px)] max-[880px]:!text-[clamp(30px,5.2vw,40px)] max-[620px]:!text-[clamp(29px,8.6vw,35px)] !leading-[1.02]">Canadian immigration support for employers</h2><p className="!mt-5 !max-w-[570px] !text-[15px] !leading-[1.8]">We help employers review LMIA requirements, the Global Talent Stream, ESDC compliance and relevant provincial programs. Recommendations depend on the role, workplace, evidence and current program rules.</p><TemplateLink path="/work-and-study/lmia-and-employer-services-overview" className="btn btn-primary mt-7 w-fit">Explore employer services <ArrowUpRight width={18} height={18} aria-hidden="true" /></TemplateLink></div><div className="employer-grid grid grid-cols-2 max-[620px]:grid-cols-1 gap-[15px]">{[["High- and low-wage LMIA", "Prepare the job details, recruitment record and supporting documents for the applicable LMIA stream.", BadgeDollarSign], ["Global Talent Stream", "Review whether an eligible technology role may fit the Global Talent Stream and its requirements.", Zap], ["Agricultural LMIA", "Organize seasonal or year-round agricultural hiring evidence for the relevant LMIA stream.", Wheat], ["ESDC compliance", "Review employer obligations and prepare records for possible Temporary Foreign Worker Program inspections.", ShieldCheck]].map(([title, description, Icon], index) => <article className="employer-card min-h-0 p-6 rounded-[18px] reveal bg-[color-mix(in_srgb,var(--template-on-primary)_7%,transparent)] border-[color-mix(in_srgb,var(--template-on-primary)_14%,transparent)]" key={title} style={{ "--delay": `${index * 60}ms` }}><IconBox icon={Icon} /><h3 className="!m-[9px_0_8px] !text-[19px] text-[var(--ink)] !font-extrabold !leading-[1.25] tracking-normal">{title}</h3><p className="!m-0 !text-[14px] !leading-[1.65]">{description}</p></article>)}</div></div></section>
-
-      <section className="section relative z-[1] bg-[var(--surface-alt)] py-[104px] max-[880px]:py-[76px] max-[620px]:py-16 alt"><div className="section-inner mx-auto w-[var(--container)]"><SectionHeading eyebrow="How it works" title="From consultation to next steps" lead="Discuss your situation with a licensed consultant and understand the proposed work before deciding whether to proceed." /><div className="process-grid relative grid grid-cols-4 max-[880px]:grid-cols-2 max-[880px]:gap-[18px] max-[620px]:grid-cols-1 gap-0 mt-[42px]">{CONSULTATION_STEPS.map(([title, description], index) => <article className="process-step max-[880px]:[&:nth-child(2)]:after:hidden max-[620px]:after:hidden relative z-[1] border-t border-t-[var(--border)] px-6 py-7 reveal before:absolute before:left-0 before:top-[-6px] before:size-[11px] before:rounded-full before:bg-[var(--primary)] before:content-[''] before:shadow-[0_0_0_7px_color-mix(in_srgb,var(--primary)_13%,transparent)] after:absolute after:top-[-1px] after:right-0 after:left-[11px] after:h-px after:bg-[linear-gradient(90deg,var(--primary),var(--border))] after:content-['']" key={title}><span className="block w-auto h-auto m-0 border-0 rounded-none bg-transparent text-[var(--primary)] font-extrabold text-[11px] leading-none">0{index + 1}</span><h3 className="!m-[10px_0_6px] max-[620px]:!text-[20px] text-[var(--ink)] !text-[19px] !font-extrabold !leading-[1.25] tracking-normal">{title}</h3><p className="!m-0 !text-[13px] !leading-[1.65]">{description}</p></article>)}</div></div></section>
-
-      {/* The payment and document-handling section follows the process section
-          shown above, before visitors reach the tools and final CTA. */}
-      <PaymentTrustSection />
-
-      <section className="section relative z-[1] py-[104px] max-[880px]:py-[76px] max-[620px]:py-16" id="tools"><div className="section-inner mx-auto w-[var(--container)]"><SectionHeading eyebrow="Free tools for the next decision" title="Use free tools to plan your next step" lead="Use an estimate or checklist to organize your questions, then verify important details against the current official instructions." /><div className="tool-grid grid grid-cols-1 gap-[10px]">{[["CRS Calculator", "Estimate your Express Entry CRS score from the information you enter.", "/tools/crs-calculator-canada", Calculator], ["FSW 67-point calculator", "Check your Federal Skilled Worker selection points.", "/tools/fsw-67-point-calculator", Calculator], ["Language score converter", "Compare approved language test results with their Canadian benchmarks.", "/tools/clb-calculator", GraduationCap], ["PNP Eligibility", "Find provincial streams to research; confirm each stream’s current rules.", "/tools/pnp-eligibility-canada", Map], ["NOC Finder", "Search all 516 NOC 2021 unit groups, then verify actual duties in the official occupation profile.", "/tools/noc-finder-canada", Search], ["Document Checklist", "Organize the documents requested for the pathway you are considering.", "/tools/document-checklist-canada", ListChecks], ["Free Assessment", "Share your goal, status and timeline to identify questions for further review.", "/assessment/free-canada-immigration-assessment", FileCheck2]].map(([title, description, path, Icon], index) => <TemplateLink path={path} key={title} className="homepage-tool-card group grid grid-cols-[44px_48px_1fr_24px] items-center gap-[15px] rounded-[16px] border border-[var(--border)] bg-[var(--surface)] p-[16px_18px] transition-[transform,border-color,background] duration-[300ms] ease-[ease] hover:translate-x-[5px] hover:border-[var(--primary)] reveal" style={{ "--delay": `${index * 45}ms` }}><span className="tool-index text-[var(--muted)] text-[11px] font-extrabold leading-none">0{index + 1}</span><IconBox icon={Icon} /><span className="grid gap-1"><strong className="text-[13px] transition-[color] duration-[200ms] ease-[ease] group-hover:text-[var(--primary)]">{title}</strong><small className="text-[var(--muted)] text-[11px]">{description}</small></span><ArrowUpRight className="text-[var(--muted)] transition-[color] duration-[200ms] ease-[ease] group-hover:text-[var(--primary)]" width={18} height={18} aria-hidden="true" /></TemplateLink>)}</div></div></section>
-
-      <section className="cta-section bg-[linear-gradient(125deg,var(--primary),color-mix(in_srgb,var(--primary)_38%,var(--cmg-dark-secondary)))] text-[var(--template-on-primary)] py-[72px] max-[620px]:!py-[12px_0_75px]" id="consultation"><div className="cta-shell flex items-center justify-between w-[var(--container)] gap-10 mx-auto p-0 rounded-none bg-transparent max-[620px]:!flex-col max-[620px]:!items-stretch max-[620px]:!gap-6 max-[620px]:!p-[31px_25px]"><div className="reveal"><h2 className="!text-[clamp(30px,1.8rem+2.2vw,46px)] max-[880px]:!text-[clamp(30px,5.2vw,40px)] max-[620px]:!text-[clamp(29px,8.6vw,35px)] !leading-none !text-[var(--template-on-primary)]">Talk to a licensed immigration consultant</h2><p className="!mt-[12px] max-w-[650px] !text-[16px] !text-[color-mix(in_srgb,var(--template-on-primary)_80%,transparent)]">Meet with Pankaj Khanna, RCIC, in Brampton or online to discuss your situation and possible next steps.</p></div><TemplateLink path={site.ctas.primary.href} className="btn reveal !flex-none !px-6 !py-[17px] max-[620px]:!w-full bg-[var(--template-on-primary)] text-[var(--cmg-dark-secondary)] hover:bg-[var(--cmg-dark-secondary)] hover:text-[var(--template-on-primary)]">Book a Consultation <ArrowUpRight width="19" height="19" aria-hidden="true" /></TemplateLink></div></section>
-
       <FaqSection
         eyebrow="Immigration guidance in Brampton"
-        title="Common questions about immigration consultants in Brampton"
+        title="Frequently asked questions"
         description="Answers about CICC licensing, services, fees and consultations in Brampton or online across Canada and worldwide."
         faqs={getPageFaqs(page)}
       />
+
+      <section className="cta-section bg-[linear-gradient(125deg,var(--primary),color-mix(in_srgb,var(--primary)_38%,var(--cmg-dark-secondary)))] text-[var(--template-on-primary)] py-[72px] max-[620px]:!py-[12px_0_75px]" id="consultation"><div className="cta-shell flex items-center justify-between w-[var(--container)] gap-10 mx-auto p-0 rounded-none bg-transparent max-[620px]:!flex-col max-[620px]:!items-stretch max-[620px]:!gap-6 max-[620px]:!p-[31px_25px]"><div className="reveal"><h2 className="!text-[clamp(30px,1.8rem+2.2vw,46px)] max-[880px]:!text-[clamp(30px,5.2vw,40px)] max-[620px]:!text-[clamp(29px,8.6vw,35px)] !leading-none !text-[var(--template-on-primary)]">Talk to a licensed immigration consultant</h2><p className="!mt-[12px] max-w-[650px] !text-[16px] !text-[color-mix(in_srgb,var(--template-on-primary)_80%,transparent)]">Meet with Pankaj Khanna, RCIC, in Brampton or online to discuss your situation and possible next steps.</p></div><TemplateLink path={site.ctas.primary.href} className="btn reveal !flex-none !px-6 !py-[17px] max-[620px]:!w-full bg-[var(--template-on-primary)] text-[var(--cmg-dark-secondary)] hover:bg-[var(--cmg-dark-secondary)] hover:text-[var(--template-on-primary)]">Book a Consultation <ArrowUpRight width="19" height="19" aria-hidden="true" /></TemplateLink></div><p className="cmg-cta-fineprint !mt-[22px] !mb-0 !max-w-[1000px] !text-[12px] !leading-[1.7] !text-[color-mix(in_srgb,var(--template-on-primary)_78%,transparent)]">Information on this site is general and is not legal advice. {site.name.replace(/\.$/, "")} does not guarantee any visa, permit or PR approval; all decisions are made by IRCC and other government authorities. Page reviewed by {site.rcic.consultant.name}, RCIC ({site.rcic.number}){updatedLabel ? ` · Updated ${updatedLabel}` : ""}.</p></section>
     </div>
   );
 }

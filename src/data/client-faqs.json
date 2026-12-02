@@ -763,8 +763,8 @@
   ],
   "/": [
     {
-      "question": "Where can I find a licensed immigration consultant in Brampton, Ontario?",
-      "answer": "Meet with Pankaj Khanna (CICC licence R711256) at Commonwealth Migration Group’s Brampton office or online. Confirm the name, licence number and current status in the CICC Public Register before hiring a consultant.",
+      "question": "Who is a licensed immigration consultant in Brampton?",
+      "answer": "A licensed immigration consultant is a Regulated Canadian Immigration Consultant (RCIC) in good standing with the CICC. At Commonwealth Migration, files are represented by RCIC Pankaj Khanna (R711256), whose licence you can verify on the CICC public register.",
       "sourceLinks": [
         {
           "label": "Pankaj Khanna’s CICC register record",
@@ -773,38 +773,50 @@
       ]
     },
     {
-      "question": "Who can charge for Canadian immigration advice?",
-      "answer": "Paid representatives must be authorized. IRCC lists licensed immigration consultants, eligible lawyers and Ontario paralegals, and Québec notaries. Confirm the representative’s current standing with their regulator.",
+      "question": "How do I check if an immigration consultant is licensed?",
+      "answer": "Search the consultant’s name or licence number on the CICC public register. Only RCICs, lawyers and Québec notaries can charge for Canadian immigration advice. Our RCIC’s licence number is R711256.",
       "sourceLinks": [
         {
-          "label": "IRCC guidance on authorized representatives",
+          "label": "Pankaj Khanna’s CICC register record",
+          "url": "https://register.college-ic.ca/Public-Register-EN/Licensee/Profile.aspx?ID=14725"
+        },
+        {
+          "label": "IRCC: authorized representatives",
           "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigration-citizenship-representative/choose/authorized.html"
         }
       ]
     },
     {
-      "question": "Does CMG serve clients outside Brampton?",
-      "answer": "Yes. CMG offers online consultations across Canada and worldwide. In-person consultations take place by appointment at the Brampton office."
+      "question": "How much does an immigration consultant cost in Canada?",
+      "answer": "Fees depend on the program and complexity. Our maximum professional fees are published on this page, government fees are separate, and every client gets a written agreement before paying. Instalments are available for many services."
     },
     {
-      "question": "How much does an immigration consultant cost in Brampton?",
-      "answer": "CMG’s professional fees depend on the service and complexity of your matter. If you choose to proceed, you receive a written quote that shows professional fees separately from government fees before you sign an agreement."
+      "question": "Do you meet clients in person in Brampton?",
+      "answer": "Yes. Our office is at 2250 Bovaird Dr E, Unit 615, Brampton, with free parking in front of the building. Visits are by appointment, Monday to Saturday, 9:30 a.m. to 6:30 p.m."
     },
     {
-      "question": "Can CMG help if my application was refused?",
-      "answer": "CMG can review the decision letter, any deadline and the evidence you submitted to discuss your options. CMG refers Federal Court judicial review matters to immigration lawyers."
+      "question": "Can you help if I live outside Brampton or outside Canada?",
+      "answer": "Yes. We serve clients in every province and abroad through online consultations. The same RCIC represents your file wherever you live, at the same professional fee; only sales tax changes by province."
     },
     {
-      "question": "Can an immigration consultant in Brampton guarantee my visa or permanent residence?",
-      "answer": "The relevant government or tribunal decides the application, nomination or appeal. An immigration representative can assess your situation and advise on your options. Approval cannot be guaranteed."
+      "question": "Do you speak Punjabi, Hindi or other languages?",
+      "answer": "Yes. Our team advises clients in English, Punjabi, Hindi, Gujarati, Marathi, French and Arabic."
     },
     {
-      "question": "What should I bring to an immigration consultation in Brampton?",
-      "answer": "Bring your passport, current Canadian status documents, relevant work and education history, language results where available, family details and any previous applications or refusal letters. Note key dates and deadlines so the consultation can focus on your situation."
+      "question": "What is the day-one strategy report?",
+      "answer": "The day you sign with us, you receive a written report with your recommended pathway, backup options, document checklist and expected timeline, so you know exactly what happens next."
     },
     {
-      "question": "How do I book an immigration consultation with CMG in Brampton?",
-      "answer": "Request an appointment through the booking page or contact the Brampton office. Share your location, current status and the issue you want to discuss. CMG confirms availability before the appointment is booked."
+      "question": "My application was refused. Can you help?",
+      "answer": "Yes. We review your refusal letter and, where useful, your GCMS notes, identify the officer’s reasons, and advise whether to reapply with stronger evidence or take another route. Federal Court judicial reviews are referred to an immigration lawyer."
+    },
+    {
+      "question": "Can you guarantee my visa or PR approval?",
+      "answer": "No licensed consultant or lawyer can guarantee approval, because IRCC makes every decision. We guarantee honest advice, a complete and accurate application, and professional representation from start to decision."
+    },
+    {
+      "question": "How do I book a consultation?",
+      "answer": "Book online, call or WhatsApp +1 942 991 3999, or email info@commonwealthmigration.ca. Consultations are available at our Brampton office or online."
     }
   ],
   "/immigrate/federal-skilled-worker": [
