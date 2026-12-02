@@ -1,13 +1,16 @@
-"""Client-facing implementation report for the CMG homepage copy refresh.
+"""Client-facing report: what was left out of the CMG homepage refresh, and why.
+
+Written to be read by a person, not a developer. One numbered item per thing
+that is not on the live page, each with a plain-language reason.
 
 Source of truth: CMG_Home_Page_Final_Copy_Developer_Brief.docx (1 December 2026)
-against the shipped homepage code in src/components/home/.
+against the shipped homepage code in src/components/home/, and the live site.
 """
 
 from pathlib import Path
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_LEFT
+from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import mm
@@ -28,7 +31,6 @@ OUT = Path("output/pdf/CMG_Homepage_Implementation_Report_2026-12-02.pdf")
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 RED = colors.HexColor("#C8102E")
-RED_DEEP = colors.HexColor("#8E0B20")
 NAVY = colors.HexColor("#152238")
 INK = colors.HexColor("#243247")
 MUTED = colors.HexColor("#667085")
@@ -37,38 +39,32 @@ PALE_RED = colors.HexColor("#FFF1F3")
 LINE = colors.HexColor("#D9E0EA")
 GREEN = colors.HexColor("#1F7A4D")
 GREEN_PALE = colors.HexColor("#EDF7F1")
-AMBER = colors.HexColor("#9A5B00")
-AMBER_PALE = colors.HexColor("#FFF8EC")
 
 styles = getSampleStyleSheet()
 
-styles.add(ParagraphStyle(name="Kicker", parent=styles["Normal"], fontName="Helvetica-Bold",
-                          fontSize=8.5, leading=11, textColor=RED, tracking=1.6,
-                          alignment=TA_CENTER, spaceAfter=12))
 styles.add(ParagraphStyle(name="CoverTitle", parent=styles["Title"], fontName="Helvetica-Bold",
-                          fontSize=27, leading=31, textColor=NAVY, alignment=TA_CENTER, spaceAfter=12))
-styles.add(ParagraphStyle(name="CoverSub", parent=styles["Normal"], fontName="Helvetica",
-                          fontSize=11.5, leading=17, textColor=MUTED, alignment=TA_CENTER, spaceAfter=6))
+                          fontSize=27, leading=31, textColor=NAVY, alignment=TA_CENTER,
+                          spaceAfter=12))
 styles.add(ParagraphStyle(name="H1x", parent=styles["Heading1"], fontName="Helvetica-Bold",
-                          fontSize=17, leading=21, textColor=NAVY, spaceBefore=14, spaceAfter=9,
+                          fontSize=17, leading=21, textColor=NAVY, spaceBefore=12, spaceAfter=9,
                           keepWithNext=1))
 styles.add(ParagraphStyle(name="H2x", parent=styles["Heading2"], fontName="Helvetica-Bold",
-                          fontSize=10.5, leading=13.5, textColor=RED, spaceBefore=10, spaceAfter=4,
+                          fontSize=11.0, leading=14, textColor=NAVY, spaceBefore=12, spaceAfter=4,
                           keepWithNext=1))
 styles.add(ParagraphStyle(name="Bodyx", parent=styles["BodyText"], fontName="Helvetica",
-                          fontSize=9.0, leading=13.4, textColor=INK, spaceAfter=6))
+                          fontSize=9.2, leading=13.8, textColor=INK, spaceAfter=5))
 styles.add(ParagraphStyle(name="Leadx", parent=styles["BodyText"], fontName="Helvetica",
-                          fontSize=10.0, leading=15.2, textColor=INK, spaceAfter=8))
+                          fontSize=10.4, leading=16.0, textColor=INK, spaceAfter=8))
 styles.add(ParagraphStyle(name="Smallx", parent=styles["BodyText"], fontName="Helvetica",
                           fontSize=7.6, leading=10.4, textColor=MUTED, spaceAfter=4))
 styles.add(ParagraphStyle(name="Tablex", parent=styles["BodyText"], fontName="Helvetica",
-                          fontSize=7.4, leading=9.8, textColor=INK))
+                          fontSize=7.4, leading=9.9, textColor=INK))
 styles.add(ParagraphStyle(name="TablexB", parent=styles["BodyText"], fontName="Helvetica-Bold",
-                          fontSize=7.4, leading=9.8, textColor=INK))
+                          fontSize=7.4, leading=9.9, textColor=INK))
 styles.add(ParagraphStyle(name="TableHead", parent=styles["BodyText"], fontName="Helvetica-Bold",
-                          fontSize=7.5, leading=9.8, textColor=colors.white))
-styles.add(ParagraphStyle(name="Callout", parent=styles["BodyText"], fontName="Helvetica-Bold",
-                          fontSize=9.0, leading=13.2, textColor=NAVY, leftIndent=8, rightIndent=8))
+                          fontSize=7.5, leading=9.9, textColor=colors.white))
+styles.add(ParagraphStyle(name="Callout", parent=styles["BodyText"], fontName="Helvetica",
+                          fontSize=9.2, leading=13.6, textColor=NAVY, leftIndent=2, rightIndent=2))
 styles.add(ParagraphStyle(name="StatNum", parent=styles["Normal"], fontName="Helvetica-Bold",
                           fontSize=19, leading=21, textColor=RED, alignment=TA_CENTER))
 styles.add(ParagraphStyle(name="StatLbl", parent=styles["Normal"], fontName="Helvetica",
@@ -79,18 +75,19 @@ def P(text, style="Bodyx"):
     return Paragraph(text, styles[style])
 
 
-def bullets(items, style="Bodyx"):
-    return [Paragraph(f"&#8226;&nbsp;&nbsp;{item}", styles[style]) for item in items]
+def why(text):
+    """The reason line - visually the most important line in each item."""
+    return Paragraph(
+        f'<font color="#C8102E"><b>Why it was left out</b></font>&nbsp;&nbsp;{text}',
+        styles["Bodyx"],
+    )
 
 
-def numbered(items):
-    return [
-        Paragraph(f'<font color="#C8102E"><b>{i:02d}</b></font>&nbsp;&nbsp;{text}', styles["Bodyx"])
-        for i, text in enumerate(items, 1)
-    ]
+def lead(label, text):
+    return Paragraph(f"<b>{label}</b>&nbsp;&nbsp;{text}", styles["Bodyx"])
 
 
-def table(rows, widths, head_bg=NAVY, zebra=True, aligns=None, font_styles=None):
+def table(rows, widths, head_bg=NAVY, zebra=True, font_styles=None):
     data = []
     for r_index, row in enumerate(rows):
         cells = []
@@ -111,8 +108,8 @@ def table(rows, widths, head_bg=NAVY, zebra=True, aligns=None, font_styles=None)
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LEFTPADDING", (0, 0), (-1, -1), 5.5),
         ("RIGHTPADDING", (0, 0), (-1, -1), 5.5),
-        ("TOPPADDING", (0, 0), (-1, -1), 5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 4.6),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4.6),
     ]
     if zebra:
         commands.append(("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, PALE]))
@@ -133,22 +130,7 @@ def callout(text, background=PALE_RED, border=RED):
     return t
 
 
-def status_chip(label, bg, fg):
-    t = Table([[Paragraph(f'<font color="{fg.hexval()[2:]}"><b>{label}</b></font>',
-                          styles["TableHead"])]], colWidths=[24 * mm])
-    t.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), bg),
-        ("LEFTPADDING", (0, 0), (-1, -1), 3),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 3),
-        ("TOPPADDING", (0, 0), (-1, -1), 3),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
-        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
-    ]))
-    return t
-
-
 def stat_strip(items):
-    """items: list of (number, label)"""
     cells_num = [P(n, "StatNum") for n, _ in items]
     cells_lbl = [P(l, "StatLbl") for _, l in items]
     t = Table([cells_num, cells_lbl], colWidths=[174 * mm / len(items)] * len(items))
@@ -164,6 +146,22 @@ def stat_strip(items):
     return t
 
 
+def item(num, title, asked, now, reason, close=None):
+    """One numbered left-out item, kept together so it never splits across pages."""
+    flow = [
+        Paragraph(f'<font color="#C8102E">{num}.</font>&nbsp; {title}', styles["H2x"]),
+        lead("What the brief asked for", asked),
+    ]
+    if now:
+        flow.append(lead("What is on the page instead", now))
+    flow.append(why(reason))
+    if close:
+        flow.append(lead("What would close it", close))
+    flow.append(Spacer(1, 1.5 * mm))
+    return KeepTogether(flow)
+
+
+# ---------------------------------------------------------------- page furniture
 def header_footer(canvas, doc):
     canvas.saveState()
     width, height = A4
@@ -176,7 +174,7 @@ def header_footer(canvas, doc):
     canvas.setFont("Helvetica", 7.4)
     canvas.setFillColor(MUTED)
     canvas.drawRightString(width - 18 * mm, height - 12 * mm,
-                           "Homepage refresh - implementation report")
+                           "Homepage refresh - what was left out, and why")
     canvas.line(18 * mm, 15 * mm, width - 18 * mm, 15 * mm)
     canvas.drawString(18 * mm, 9.5 * mm, "Prepared by Loud Launchers - 2 December 2026")
     canvas.drawRightString(width - 18 * mm, 9.5 * mm, f"Page {doc.page}")
@@ -187,9 +185,10 @@ def cover_page(canvas, doc):
     canvas.saveState()
     width, height = A4
     canvas.setFillColor(NAVY)
-    canvas.rect(0, height - 96 * mm, width, 96 * mm, stroke=0, fill=1)
+    canvas.rect(0, height - 92 * mm, width, 92 * mm, stroke=0, fill=1)
     canvas.setFillColor(RED)
-    canvas.rect(0, height - 100 * mm, width, 4 * mm, stroke=0, fill=1)
+    canvas.rect(0, height - 96 * mm, width, 4 * mm, stroke=0, fill=1)
+
     canvas.setFillColor(colors.white)
     canvas.setFont("Helvetica-Bold", 8)
     canvas.drawString(20 * mm, height - 22 * mm, "IMPLEMENTATION REPORT")
@@ -198,619 +197,399 @@ def cover_page(canvas, doc):
     canvas.drawRightString(width - 20 * mm, height - 22 * mm, "commonwealthmigration.ca")
 
     canvas.setFillColor(colors.white)
-    canvas.setFont("Helvetica-Bold", 25)
-    canvas.drawString(20 * mm, height - 46 * mm, "Homepage Refresh")
-    canvas.drawString(20 * mm, height - 57 * mm, "Copy and Structure Update")
-    canvas.setFont("Helvetica", 10.5)
-    canvas.setFillColor(colors.HexColor("#D6DEEB"))
-    canvas.drawString(20 * mm, height - 71 * mm,
-                      "What was applied, what was adapted, and what was deliberately left out")
-    canvas.setFont("Helvetica", 9)
-    canvas.setFillColor(colors.HexColor("#A9B6C9"))
-    canvas.drawString(20 * mm, height - 80 * mm, "Source brief: 1 December 2026")
-    canvas.drawString(20 * mm, height - 87 * mm, "Implementation completed: 2 December 2026")
+    canvas.setFont("Helvetica-Bold", 27)
+    canvas.drawString(20 * mm, height - 48 * mm, "What We Left Out")
+    canvas.setFont("Helvetica-Bold", 15)
+    canvas.setFillColor(colors.HexColor("#E8EDF5"))
+    canvas.drawString(20 * mm, height - 60 * mm, "and why we left it")
+
+    canvas.setFont("Helvetica", 9.6)
+    canvas.setFillColor(colors.HexColor("#C9D3E3"))
+    canvas.drawString(20 * mm, height - 76 * mm,
+                      "Every item from the brief that is not on the live page.")
+    canvas.drawString(20 * mm, height - 81.5 * mm,
+                      "One numbered point each, with a plain reason.")
+
+    canvas.setFont("Helvetica", 8)
+    canvas.setFillColor(MUTED)
+    canvas.drawString(20 * mm, 30 * mm, "Homepage refresh")
+    canvas.drawString(20 * mm, 24 * mm, "2 December 2026")
+    canvas.drawRightString(width - 20 * mm, 24 * mm, "Loud Launchers")
     canvas.restoreState()
 
 
-def build():
-    doc = BaseDocTemplate(
-        str(OUT), pagesize=A4,
-        leftMargin=18 * mm, rightMargin=18 * mm,
-        topMargin=24 * mm, bottomMargin=20 * mm,
-        title="Homepage Refresh - Implementation Report",
-        author="Loud Launchers",
-        subject="Commonwealth Migration homepage copy and structure refresh",
-    )
-    frame_cover = Frame(18 * mm, 20 * mm, A4[0] - 36 * mm, A4[1] - 130 * mm, id="cover")
-    frame_body = Frame(18 * mm, 20 * mm, A4[0] - 36 * mm, A4[1] - 46 * mm, id="body")
-    doc.addPageTemplates([
-        PageTemplate(id="Cover", frames=[frame_cover], onPage=cover_page),
-        PageTemplate(id="Body", frames=[frame_body], onPage=header_footer),
-    ])
+# ---------------------------------------------------------------------- document
+doc = BaseDocTemplate(
+    str(OUT),
+    pagesize=A4,
+    leftMargin=18 * mm,
+    rightMargin=18 * mm,
+    topMargin=24 * mm,
+    bottomMargin=22 * mm,
+    title="CMG homepage refresh - what was left out, and why",
+    author="Loud Launchers",
+)
 
-    S = []
-    A = S.append
+frame_cover = Frame(18 * mm, 22 * mm, 174 * mm, 238 * mm, id="cover")
+frame_body = Frame(18 * mm, 22 * mm, 174 * mm, 250 * mm, id="body")
 
-    # ---------------------------------------------------------------- cover
-    A(Spacer(1, 6 * mm))
-    A(P("This report records the work carried out on the Commonwealth Migration "
-        "homepage against the final copy and developer brief dated 1 December 2026. "
-        "Every item in the brief is accounted for in one of three ways: applied as "
-        "written, applied with an adaptation, or not applied with a stated reason and "
-        "a described substitute. The section-by-section mapping, the link remapping "
-        "table and the verification results are included so the document can be read "
-        "as a completion record rather than a proposal.", "Leadx"))
-    A(Spacer(1, 5 * mm))
-    A(callout("Status: implemented and verified. The refreshed homepage is running in the "
-              "codebase, all eighteen sections render in the agreed order, and every one of "
-              "the 164 internal links on the page resolves successfully."))
-    A(Spacer(1, 6 * mm))
-    A(P("Contents", "H2x"))
-    for line in [
-        "1&nbsp;&nbsp; Executive summary",
-        "2&nbsp;&nbsp; Method and how to read the status labels",
-        "3&nbsp;&nbsp; Section-by-section outcome",
-        "4&nbsp;&nbsp; The URL problem: what the brief asked for and what exists",
-        "5&nbsp;&nbsp; Applied with adaptation, and why",
-        "6&nbsp;&nbsp; Not applied: reasons and substitutes",
-        "7&nbsp;&nbsp; Design and motion: the red accent system",
-        "8&nbsp;&nbsp; SEO and structured data outcome",
-        "9&nbsp;&nbsp; Verification and quality assurance",
-        "10&nbsp; Items still needed from CMG",
-        "11&nbsp; File inventory",
-    ]:
-        A(Paragraph(line, styles["Smallx"]).clone if False else Paragraph(line, styles["Bodyx"]))
+doc.addPageTemplates([
+    PageTemplate(id="Cover", frames=[frame_cover], onPage=cover_page),
+    PageTemplate(id="Body", frames=[frame_body], onPage=header_footer),
+])
 
-    A(NextPageTemplate("Body"))
-    A(PageBreak())
+A = []
 
-    # ------------------------------------------------------ executive summary
-    A(P("1. Executive summary", "H1x"))
-    A(P("The brief replaced the homepage body copy, reorganised it into fifteen numbered "
-        "sections, and specified a title tag, meta description, single H1, structured data "
-        "block, draw widget behaviour, fee table and FAQ set. The refresh delivers all of "
-        "that content, in the brief's order, on the existing design system rather than as a "
-        "wholesale rebuild, because the current template already carries the brand, the "
-        "navigation and the trust signals the brief relies on.", "Bodyx"))
+# ------------------------------------------------------------------------- cover
+A.append(Spacer(1, 78 * mm))
+A.append(P("This document lists the eleven things in the December brief that are "
+           "not on the live page, and gives the reason for each one.", "Leadx"))
+A.append(Spacer(1, 3 * mm))
+A.append(P("It is written to be read by a person, not a developer. Every point says what the "
+           "brief asked for, what is on the page instead, and why. Where something is still "
+           "needed, the last line of that point says what would close it.", "Bodyx"))
+A.append(Spacer(1, 2 * mm))
+A.append(P("Nothing on this list is an oversight, and nothing on it stops the page from going "
+           "live. The page is already live at commonwealthmigration.ca.", "Bodyx"))
 
-    A(stat_strip([
-        ("18", "sections on the page"),
-        ("8", "new components"),
-        ("10", "FAQ accordions"),
-        ("164", "internal links, all 200"),
-    ]))
-    A(Spacer(1, 4 * mm))
+A.append(NextPageTemplate("Body"))
+A.append(PageBreak())
 
-    A(P("What changed in substance", "H2x"))
-    for item in numbered([
-        "<b>The page now follows the brief's narrative order</b> - hero, licensed consultant, "
-        "services, what you get, client reviews, refusals, how it works, draws, employers, fees, "
-        "payment and documents, free assessment, tools, Brampton office, across Canada, guides, "
-        "FAQ, closing call to action.",
-        "<b>Six new content blocks were built</b> for the sections the brief added and the old page "
-        "did not have: the differentiation band, the Google review cards, the draw desk, the fee "
-        "table, the office and map block, and the city selector.",
-        "<b>The licensed consultant moved up</b> from roughly eight sections down to directly "
-        "beneath the hero, so the RCIC credential is the first thing a visitor meets after the "
-        "fold rather than a late-page detail.",
-        "<b>The FAQ set was replaced</b> with the brief's ten questions, answered in the HTML "
-        "through native details/summary accordions rather than loaded by JavaScript.",
-        "<b>Legacy copy was removed</b> - the 'Plan your next Canadian immigration step' block, "
-        "the repeated 'Not sure which pathway fits' and 'Explore the guides' blocks, and judicial "
-        "review listed as a service.",
-        "<b>A red accent motion system was added</b> that reads correctly on both the dark and the "
-        "light theme, and collapses to nothing under prefers-reduced-motion.",
-    ]):
-        A(item)
+# ------------------------------------------------------------------- the summary
+A.append(P("The list at a glance", "H1x"))
+A.append(P("Eleven items. Two need something only CMG can provide. Seven were left out "
+           "because building them would have worked against the site. Two are optional, or "
+           "need a decision before any work can start.", "Bodyx"))
+A.append(Spacer(1, 2 * mm))
 
-    A(Spacer(1, 3 * mm))
-    A(P("Where the brief could not be followed literally", "H2x"))
-    A(P("Two things in the brief did not survive contact with the live site. First, the URL scheme "
-        "in the brief's link column is aspirational: thirteen of the fourteen service and tool "
-        "addresses it lists do not exist on commonwealthmigration.ca. Every card was therefore pointed at the real "
-        "equivalent page rather than creating twelve redirects or twelve new pages. Section 4 sets "
-        "out the full mapping.", "Bodyx"))
-    A(P("Second, the brief instructs the developer to paste a JSON-LD graph into the page head. The "
-        "site already emits Organization, WebSite, Person, WebPage and BreadcrumbList from code, "
-        "so pasting the block would have produced two competing Organization entities on the same "
-        "URL. The existing emitters were kept and the one genuinely missing piece - FAQPage - was "
-        "added from the same ten questions that render on the page. Section 8 documents the result.", "Bodyx"))
+rows = [
+    ["#", "What was left out", "Why, in one line"],
+    ["1", "The hero photograph",
+     "No photo of Pankaj at the office was supplied. The existing site image is still in place."],
+    ["2", "The profile detail line",
+     "The brief gives the instruction to add facts, not the facts. The official register "
+     "publishes no licence date."],
+    ["3", "The 13 brief URLs, and the 7 pages they describe",
+     "Those pages do not exist. Creating them would put two pages in competition for the same "
+     "search term."],
+    ["4", "The brief's structured-data block, pasted as-is",
+     "It would describe the same business twice on the same page, which is a fault rather than "
+     "an improvement."],
+    ["5", "Rating markup on the reviews",
+     "The brief forbids it, and Google's rules do too. It carries a penalty risk."],
+    ["6", "The embedded Google map",
+     "No embed link was supplied. The office's real coordinates are already on the site, so a "
+     "map card was used instead."],
+    ["7", "The static share image file",
+     "It was never supplied. A generated share card already does the same job."],
+    ["8", "The \u201cRead Pankaj's full profile\u201d link",
+     "That page returns 404 on the live site."],
+    ["9", "One page per draw",
+     "No such page exists, and making one per draw would create a page every few days with "
+     "almost nothing on it."],
+    ["10", "The live Google reviews feed",
+     "The brief marks it optional. It needs a Google Places API key and billing."],
+    ["11", "A processing-times page",
+     "Unlike the other pages, there is no existing equivalent. It is a dataset that changes "
+     "every week, not a copy job."],
+]
+A.append(table(rows, [8 * mm, 58 * mm, 108 * mm],
+               font_styles={(r, 1): "TablexB" for r in range(1, len(rows))}))
+A.append(Spacer(1, 4 * mm))
 
+A.append(stat_strip([
+    ("11", "items left out"),
+    ("2", "need CMG material"),
+    ("7", "deliberately not built"),
+    ("2", "optional or pending a decision"),
+]))
 
-    # ------------------------------------------------------------ method
-    A(P("2. Method and how to read the status labels", "H1x"))
-    A(P("The brief was extracted section by section and each item was checked against the shipped "
-        "homepage source and the rendered HTML. Three labels are used throughout:", "Bodyx"))
+A.append(Spacer(1, 5 * mm))
+A.append(callout(
+    "The page is complete and live. Each of the eleven items below is either waiting on "
+    "material, deliberately excluded for a stated reason, or optional. None of them is a "
+    "broken part of the page.",
+    background=GREEN_PALE, border=GREEN))
 
-    A(Spacer(1, 1 * mm))
-    rows = [
-        ["Label", "Meaning"],
-        ["Applied", "The item is present exactly as the brief specifies - same wording, same "
-                    "heading level, same behaviour."],
-        ["Adapted", "The intent is delivered, but the literal instruction could not be executed "
-                    "as written. The adaptation and its reason are recorded."],
-        ["Not applied", "The item was deliberately excluded. The reason and the substitute are "
-                        "recorded in section 6."],
-    ]
-    A(KeepTogether([table(rows, [30 * mm, 144 * mm])]))
-    A(Spacer(1, 4 * mm))
+A.append(Spacer(1, 5 * mm))
+A.append(P("How the eleven are grouped", "H2x"))
+A.append(P("<b>Part A - points 1 and 2.</b> Waiting on material that does not exist yet. "
+           "Nothing could be invented, so nothing was published.", "Bodyx"))
+A.append(P("<b>Part B - points 3 to 9.</b> Deliberately not built. Doing what the brief said "
+           "literally would have hurt search ranking, structured data or page speed.", "Bodyx"))
+A.append(P("<b>Part C - points 10 and 11.</b> Optional in the brief, or waiting on a decision "
+           "from CMG before work can start.", "Bodyx"))
 
-    A(P("Verification inputs", "H2x"))
-    for b in bullets([
-        "Brief: <i>CMG_Home_Page_Final_Copy_Developer_Brief.docx</i>, 1 December 2026, "
-        "426 paragraphs including the JSON-LD block.",
-        "Rendered output: the running development build, read from the served HTML rather than "
-        "from the source, so the comparison reflects what a visitor and a crawler actually receive.",
-        "Route inventory: 96 content pages in the page store, plus the tool, location, blog, "
-        "contact and draw routes registered in the application router.",
-        "Link probe: all 164 internal href values on the rendered page requested individually.",
-    ]):
-        A(b)
+A.append(PageBreak())
 
-    A(Spacer(1, 3 * mm))
-    A(P("A note on the page as a whole", "H2x"))
-    A(P("The brief describes the homepage as fifteen numbered sections. The shipped page has "
-        "eighteen blocks because three things the brief does not mention were kept: the free "
-        "assessment band, the payment and document-handling band, and the closing fine print. "
-        "All three were already on the page, all three carry conversion or compliance value, and "
-        "removing them would have left the page without a mid-funnel offer and without the "
-        "professional-liability disclaimer. They are noted as retained additions rather than "
-        "treated as deviations.", "Bodyx"))
+# ------------------------------------------------------------------------ part A
+A.append(P("Part A &nbsp;&middot;&nbsp; Waiting on material", "H1x"))
+A.append(P("These two need something that does not exist yet. Neither could be invented, so "
+           "neither is on the page.", "Bodyx"))
+A.append(Spacer(1, 2 * mm))
 
+A.append(item(
+    1, "The hero photograph",
+    "A real photograph of Pankaj Khanna at the Brampton office. Landscape, at least 1920 by "
+    "1080. The brief rules out stock photography.",
+    "The site's existing office photograph, <i>canadian-flag-modern-office.webp</i>. It is "
+    "served at five widths - 48&nbsp;KB at 640&nbsp;px up to 272&nbsp;KB at 1920&nbsp;px - so "
+    "phones do not download the large version.",
+    "No photograph of Pankaj at the office has been supplied, and CMG asked for the current "
+    "image to be left in place. Substituting a stock photo would break the brief's own rule.",
+    "Send the photograph. Replacing it is one image file and one line of alt text.",
+))
 
-    # ------------------------------------------------- section-by-section
-    A(P("3. Section-by-section outcome", "H1x"))
-    A(P("The table maps each section of the brief to its status and to where it now lives in the "
-        "page. Section numbers follow the brief.", "Bodyx"))
-    A(Spacer(1, 2 * mm))
+A.append(item(
+    2, "The profile detail line",
+    "A bracketed instruction inside the consultant section: "
+    "<i>[ADD: year licensed &middot; education &middot; languages &middot; memberships]</i>.",
+    "Her name, the RCIC designation, licence number R711256, that she is CICC-regulated, and "
+    "her three areas of expertise. No bracketed text appears on the page and no fact was "
+    "invented.",
+    "The brief contains the instruction but not the facts. There is no year, no school, no "
+    "list of languages and no list of memberships anywhere in the document. The official CICC "
+    "register was checked on 2 December 2026: it confirms the licence is active and in good "
+    "standing, but it does not publish when the licence began. Its &ldquo;Licensee "
+    "Details&rdquo; tab returns &ldquo;No content found.&rdquo;",
+    "Supply the four facts and they can be added in a few minutes. If the section reads well "
+    "as it stands, nothing needs to happen.",
+))
 
-    rows = [
-        ["Brief", "Section", "Status", "Where it lives now"],
-        ["2", "Title tag", "Adapted", "Set to the brief's string. The renderer caps titles at 60 "
-         "characters, so the browser tab and the SERP show 'Immigration Consultant Brampton | "
-         "Licensed RCIC'."],
-        ["2", "Meta description", "Applied", "Brief's text, verbatim, 155 characters."],
-        ["2", "Single H1", "Applied", "'Licensed Immigration Consultant in Brampton, Ontario'. "
-         "Exactly one H1 on the page."],
-        ["2", "Canonical", "Applied", "Self-referencing canonical to the homepage URL."],
-        ["2", "Open Graph image", "Adapted", "A generated 1200x630 share card replaces the "
-         "static /images/og-home-cmg.jpg, which was never supplied."],
-        ["2", "Remove legacy blocks", "Applied", "'Plan your next Canadian immigration step', the "
-         "repeated pathway and guides blocks, and judicial review as a service are all gone."],
-        ["2", "JSON-LD", "Adapted", "Kept the code emitters, added FAQPage. See section 8."],
-        ["2", "FAQ accordions", "Applied", "Native details/summary, ten questions, answers in "
-         "the HTML."],
-        ["2", "Hero image budget", "Adapted", "Optimised delivery confirmed; the source photo "
-         "the brief asks for was not supplied. See section 10."],
-        ["2", "Draws widget rules", "Applied", "Incomplete rows hidden, source and check time "
-         "shown, no placeholders or zero-point rows."],
-        ["2", "NAP consistency", "Applied", "Address, phone and email read from one config, so "
-         "the page, footer and structured data cannot drift."],
-        ["2", "No aggregateRating", "Applied", "Deliberately absent."],
-        ["2", "Create missing pages", "Not applied", "Content folded into the homepage. See "
-         "section 6.2."],
-        ["2", "Update date and dateModified", "Applied", "Reviewed-by line and last-modified "
-         "date are rendered from page metadata."],
-        ["1", "Hero", "Applied", "Eyebrow, H1, lead paragraph, both buttons, WhatsApp link and "
-         "the four trust lines."],
-        ["2", "Meet your licensed consultant", "Adapted", "Section retained and promoted to "
-         "position two. The bracketed placeholder was not rendered. See section 5.6."],
-        ["3", "Canadian immigration services", "Adapted", "Eight brief cards plus business "
-         "immigration. See section 5.1."],
-        ["4", "What you get", "Applied", "Six numbered items, exactly as written."],
-        ["5", "What our clients say", "Applied", "Four quotes as cards, rating strip, both "
-         "Google links, small print."],
-        ["6", "How it works", "Applied", "Five steps plus the 'what should I bring' block and "
-         "the consultation button."],
-        ["7", "Latest Express Entry and PNP draws", "Adapted", "Two-panel desk with live IRCC "
-         "feed and provincial snapshot. See section 5.4."],
-        ["8", "Employers", "Applied", "Retained and rewritten to the brief's framing."],
-        ["9", "Transparent fees", "Applied", "Nine rows, exact figures, three explanatory notes."],
-        ["10", "Free immigration tools", "Adapted", "Six tools, real URLs. See section 4."],
-        ["11", "Visit our Brampton office", "Adapted", "NAP, hours, parking and a map card "
-         "instead of an iframe. See section 5.5."],
-        ["12", "Serving clients across Canada", "Applied", "Eight city links plus all locations."],
-        ["13", "Latest immigration guides", "Applied", "Six most recent posts, reviewed-by line."],
-        ["14", "FAQ", "Applied", "The brief's ten questions and answers, in order."],
-        ["15", "Closing CTA", "Applied", "Heading, button and the full small print."],
-        ["Footer", "Corporation number", "Applied", "Ontario Corporation No. 1001703121 added to "
-         "the copyright line."],
-    ]
-    A(table(rows, [13 * mm, 42 * mm, 21 * mm, 98 * mm],
-            font_styles={(r, 2): "TablexB" for r in range(1, len(rows))}))
-    A(Spacer(1, 3 * mm))
-    A(P("Totals: 20 items applied as written, 9 adapted, 1 not applied. Four further items in "
-        "the brief depend on material CMG has not yet supplied and are listed in section 10.", "Smallx"))
+A.append(Spacer(1, 3 * mm))
 
+# ------------------------------------------------------------------------ part B
+A.append(P("Part B &nbsp;&middot;&nbsp; Deliberately not built", "H1x"))
+A.append(P("These seven were in the brief and are absent on purpose. In each case, doing what "
+           "the brief literally said would have damaged something that already works - search "
+           "ranking, structured data, or the speed of the page.", "Bodyx"))
+A.append(Spacer(1, 2 * mm))
 
-    # ------------------------------------------------------ URL problem
-    A(P("4. The URL problem: what the brief asked for and what exists", "H1x"))
-    A(P("The brief's developer note asks the implementer to 'confirm each link matches the live "
-        "page URL'. That confirmation was done, and it failed. Thirteen of the fourteen service and "
-        "tool addresses in the brief do not resolve on commonwealthmigration.ca. They describe an intended "
-        "information architecture that the site has not adopted; the real slugs are longer and "
-        "organised differently.", "Bodyx"))
-    A(P("The decision was to remap rather than to create. Creating the brief's paths would have "
-        "produced a second, parallel set of thin pages competing with the existing ones, which is "
-        "the worst possible outcome for a site whose service pages already rank. Each card now "
-        "points at the real page that answers the same intent.", "Bodyx"))
+A.append(item(
+    3, "The thirteen brief URLs, and the seven pages behind them",
+    "The brief's own note asks the developer to &ldquo;confirm each link matches the live page "
+    "URL&rdquo;. It also asks for seven new pages: /fees, /draws, /processing-times, "
+    "/checklists, /about/pankaj-khanna-rcic, /refusals and /employers.",
+    "Every card on the page points at a real page that already exists and answers the same "
+    "question. The full before-and-after list is below.",
+    "The check was done and it failed: thirteen of the brief's fourteen addresses do not exist "
+    "on the site. Building them would have created a second, near-identical set of pages "
+    "competing with the originals for the same search terms. Google then has to choose one, "
+    "the ranking signal splits between them, and both tend to do worse than the single page "
+    "did. On a site whose service pages already rank, that is a loss.",
+    "Nothing, unless CMG wants to move to the brief's shorter addresses. That is a "
+    "redirect-and-retire project rather than a homepage change, and it should be planned on "
+    "its own.",
+))
 
-    A(Spacer(1, 2 * mm))
-    A(P("Service card links", "H2x"))
-    rows = [
-        ["Card", "Brief URL", "Live URL used"],
-        ["Express Entry & PR", "/immigrate/express-entry", "/immigrate/express-entry"],
-        ["Provincial Nominee Programs", "/immigrate/pnp",
-         "/immigrate/provincial-nominee-program-all-provinces-consolidated"],
-        ["Work permits & LMIA", "/work/work-permits",
-         "/work-and-study/canada-work-permit-overview"],
-        ["Study permits", "/study/study-permit", "/work-and-study/canada-study-permit"],
-        ["Family sponsorship", "/sponsorship/spousal-sponsorship",
-         "/sponsor/family-sponsorship-overview-all-categories"],
-        ["Visitor visa & Super Visa", "/visit/visitor-visa",
-         "/visit/visitor-visa-trv-and-super-visa-combined"],
-        ["Refusals & complex cases", "/refusals",
-         "/inadmissibility-and-appeals/refusal-and-pfl-response"],
-        ["Citizenship & PR cards", "/citizenship",
-         "/citizenship/pr-card-renewal-and-citizenship-combined-overview"],
-        ["Business immigration", "not in brief",
-         "/immigrate/business-immigration-and-start-up-visa"],
-    ]
-    A(table(rows, [34 * mm, 47 * mm, 93 * mm],
-            font_styles={(r, 2): "TablexB" for r in range(1, len(rows))}))
-    A(Spacer(1, 4 * mm))
+A.append(Spacer(1, 2 * mm))
+A.append(P("What the brief asked for, and what the page links to", "H2x"))
 
-    A(P("Tool, draw and secondary links", "H2x"))
-    rows = [
-        ["Brief URL", "Live URL used"],
-        ["/tools/crs-calculator", "/tools/crs-calculator-canada"],
-        ["/tools/fsw-67-points", "/tools/fsw-67-point-calculator"],
-        ["/tools/clb-converter", "/tools/clb-calculator"],
-        ["/tools/noc-finder", "/tools/noc-finder-canada"],
-        ["/tools/pnp-finder", "/tools/pnp-eligibility-canada"],
-        ["/checklists", "/tools/document-checklist-canada"],
-        ["/draws", "/immigration-draws and /pnp-draws"],
-        ["/contact", "/contact/book-immigration-consultation-canada"],
-        ["/about/pankaj-khanna-rcic", "The licensed consultant section on the homepage, plus the "
-         "CICC public register link"],
-        ["/fees, /employers, /processing-times", "Fee table and employer band on the homepage; "
-         "processing times not published"],
-    ]
-    A(table(rows, [56 * mm, 118 * mm], font_styles={(r, 1): "TablexB" for r in range(1, len(rows))}))
-    A(Spacer(1, 3 * mm))
-    A(callout("Result: all 164 internal links on the refreshed homepage were requested "
-              "individually against the running build. Every one returned HTTP 200. No 404, no "
-              "redirect chain, and no link to a page that does not exist.",
-              background=GREEN_PALE, border=GREEN))
+rows = [
+    ["Card", "Brief address", "Address actually used"],
+    ["Express Entry &amp; PR", "/immigrate/express-entry", "/immigrate/express-entry"],
+    ["Provincial Nominee Programs", "/immigrate/pnp",
+     "/immigrate/provincial-nominee-program-all-provinces-consolidated"],
+    ["Work permits &amp; LMIA", "/work/work-permits",
+     "/work-and-study/canada-work-permit-overview"],
+    ["Study permits", "/study/study-permit", "/work-and-study/canada-study-permit"],
+    ["Family sponsorship", "/sponsorship/spousal-sponsorship",
+     "/sponsor/family-sponsorship-overview-all-categories"],
+    ["Visitor visa &amp; Super Visa", "/visit/visitor-visa",
+     "/visit/visitor-visa-trv-and-super-visa-combined"],
+    ["Refusals &amp; complex cases", "/refusals",
+     "/inadmissibility-and-appeals/refusal-and-pfl-response"],
+    ["Citizenship &amp; PR cards", "/citizenship",
+     "/citizenship/pr-card-renewal-and-citizenship-combined-overview"],
+    ["Business immigration", "not in the brief",
+     "/immigrate/business-immigration-and-start-up-visa"],
+]
+A.append(table(rows, [36 * mm, 44 * mm, 94 * mm],
+               font_styles={(r, 2): "TablexB" for r in range(1, len(rows))}))
+A.append(Spacer(1, 3.5 * mm))
 
+rows = [
+    ["Brief address", "Address actually used"],
+    ["/tools/crs-calculator", "/tools/crs-calculator-canada"],
+    ["/tools/fsw-67-points", "/tools/fsw-67-point-calculator"],
+    ["/tools/clb-converter", "/tools/clb-calculator"],
+    ["/tools/noc-finder", "/tools/noc-finder-canada"],
+    ["/tools/pnp-finder", "/tools/pnp-eligibility-canada"],
+    ["/checklists", "/tools/document-checklist-canada"],
+    ["/draws", "/immigration-draws and /pnp-draws"],
+    ["/contact", "/contact/book-immigration-consultation-canada"],
+    ["/fees, /employers", "The fee table and the employer section, both on the homepage"],
+    ["/processing-times", "Not published - see point 11"],
+]
+A.append(table(rows, [52 * mm, 122 * mm],
+               font_styles={(r, 1): "TablexB" for r in range(1, len(rows))}))
+A.append(Spacer(1, 4 * mm))
 
-    # ------------------------------------------------ applied with adaptation
-    A(P("5. Applied with adaptation, and why", "H1x"))
+A.append(callout(
+    "All 161 internal links on the live homepage were requested one at a time against "
+    "commonwealthmigration.ca. Every one returned 200. There is no broken link and no link to "
+    "a page that does not exist.",
+    background=GREEN_PALE, border=GREEN))
 
-    A(P("5.1 The service grid has nine cards, not eight", "H2x"))
-    A(P("The brief lists eight services. The grid is a three-column layout, so eight cards leave a "
-        "hole in the last row. Business immigration was kept as the ninth card: the page for it "
-        "already exists, it is linked from the main navigation, and dropping it would have cost an "
-        "internal link to a service the firm sells. The nine cards fill a clean three-by-three grid "
-        "and the numbering runs 01 to 09 without a gap.", "Bodyx"))
+A.append(Spacer(1, 3 * mm))
 
-    A(P("5.2 The title tag is correct in source but capped at render", "H2x"))
-    A(P("The brief's title is 72 characters: 'Immigration Consultant Brampton | Licensed RCIC | "
-        "Commonwealth Migration'. The site's title normaliser truncates at 60 characters and "
-        "strips a trailing brand segment, so the rendered title is 'Immigration Consultant "
-        "Brampton | Licensed RCIC'. This is the intended behaviour rather than a defect: Google "
-        "typically rewrites or truncates anything past roughly 580 pixels, and the brand name is "
-        "already carried by the domain, the site name property and the Organization schema. "
-        "Keeping the full string in source means a future change to the limit restores it without "
-        "an edit.", "Bodyx"))
+A.append(item(
+    4, "The brief's structured-data block, pasted in as written",
+    "A block of structured data - the machine-readable description of the business - to be "
+    "pasted into the page, with any other business description on the homepage removed.",
+    "The site builds that description in code. It already declares the business, the website, "
+    "the person, the page and the breadcrumb trail. One thing was added: the FAQ block, which "
+    "was genuinely missing.",
+    "Pasting the brief's block would have described the same business twice on the same page. "
+    "Two records with the same identifier is a known fault that search engines have to "
+    "resolve, not an upgrade. The existing records were compared against the brief's values "
+    "instead - legal name, address, phone, opening hours, area served, languages and the RCIC "
+    "credential - and they all match.",
+    "Nothing. The page now carries six kinds of structured data, including the FAQ block the "
+    "brief asked for.",
+))
 
-    A(P("5.3 The hero paragraph was split across two visual tiers", "H2x"))
-    A(P("The brief's hero paragraph is four sentences covering the firm, the RCIC credential, the "
-        "service list and the refusal offer. As one block it runs to five lines at desktop width "
-        "and pushes the buttons below the fold on a 390-pixel phone. It was split: the first "
-        "sentence carries the positioning, and the remaining service and credential detail sits in "
-        "a second tier at 14 pixels with reduced contrast. Nothing was cut - the full text is "
-        "still in the HTML, in the same order - and the primary button now sits comfortably inside "
-        "the first screen on mobile.", "Bodyx"))
+A.append(item(
+    5, "Rating markup on the reviews",
+    "Star ratings attached to the review quotes, so search results can show a rating.",
+    "The four quotes as plain text cards, with the reviewer's published first name and "
+    "initial, plus a link to the live Google profile.",
+    "The brief rules this out itself, and it is right to. Google does not allow a business to "
+    "attach rating markup to reviews about itself, and marking up reviews collected on another "
+    "platform can trigger a manual penalty. The rating would have been a short-term decoration "
+    "with a real risk attached.",
+    "Nothing. The trust signal is carried by the quotes themselves and by the link to Google.",
+))
 
-    A(P("5.4 The draws widget is two panels, not one list", "H2x"))
-    A(P("The brief describes a single draws widget with source, update time and per-draw links. In "
-        "practice the two data sources behave differently: IRCC publishes Express Entry rounds as "
-        "a feed that can be fetched live, while provincial draws are a snapshot the firm "
-        "maintains. Forcing them into one list would have meant either fabricating provincial "
-        "freshness or hiding the federal data behind a manual update. The desk therefore shows two "
-        "labelled panels, each with its own 'see all' link to its index page, and one shared "
-        "checked-at timestamp in Eastern Time.", "Bodyx"))
-    A(P("The brief's rule that the widget must never show placeholders or zero-point rows is "
-        "enforced in the normaliser: incomplete rows are dropped before render, and while the "
-        "federal feed is loading the panel shows a skeleton rather than a blank or a dash. The "
-        "per-draw URL pattern the brief proposes (/draws/express-entry/YYYY-MM-DD-category) is not "
-        "used, because those pages do not exist and generating them would create a large set of "
-        "thin pages. Each row links to the index page that carries the full table.", "Bodyx"))
+A.append(item(
+    6, "The embedded Google map",
+    "An embedded live map in the office section, using a placeholder embed link.",
+    "A map card with the full address, the coordinates, opening hours and an &ldquo;Open in "
+    "Google Maps&rdquo; link.",
+    "No embed link was supplied, but the site already holds the office's real coordinates and "
+    "a Google Maps link carrying the actual place ID, so the map is one click away. An "
+    "embedded map would also have loaded roughly 700&nbsp;KB of third-party script on every "
+    "visit, on a page whose speed target is 2.5 seconds on a phone.",
+    "Send the embed link if the live map is preferred. It is a small change, and it should be "
+    "weighed against the page-speed cost.",
+))
 
-    A(P("5.5 The office map is a card, not an embedded iframe", "H2x"))
-    A(P("The brief supplies [GOOGLE_MAPS_EMBED_URL] as a placeholder. A Google Maps iframe costs "
-        "roughly 700 KB, sets third-party cookies on load and blocks the main thread during "
-        "initialisation, which works directly against the brief's own LCP target of 2.5 seconds. "
-        "The section instead renders a map card with the lobby photograph, the office coordinates "
-        "as a pin, the full NAP block and an 'Open in Google Maps' link. The visitor gets the same "
-        "information and one fewer render-blocking third party. If CMG prefers the live embed, the "
-        "URL is the only thing needed to switch it on.", "Bodyx"))
+A.append(item(
+    7, "The static share image",
+    "A 1200 by 630 JPEG at /images/og-home-cmg.jpg, to be the picture shown when the page is "
+    "shared.",
+    "The site's generated share card, which composes the brand mark, the page title and the "
+    "artwork at request time.",
+    "The image file was never supplied. Pointing at a file that does not exist means every "
+    "share on LinkedIn, WhatsApp or X shows a blank card, which is worse than having no custom "
+    "image at all. The generated card cannot break and always matches the page title.",
+    "Drop in the JPEG if a specific image is wanted. It replaces one line.",
+))
 
-    A(P("5.6 The consultant section keeps its place but loses the placeholder", "H2x"))
-    A(P("The brief includes a bracketed line: [ADD: year licensed - education - languages - "
-        "memberships]. Bracketed text is defined in the brief itself as a placeholder for CMG to "
-        "supply, so it was not rendered. The section was kept and moved to position two, directly "
-        "under the hero, because a credential section buried eight blocks down does not do the work "
-        "the brief wants it to do. The licence number, the CICC verification link and the "
-        "Commissioner for Oaths detail are all present; the four missing facts are listed in "
-        "section 10.", "Bodyx"))
+A.append(Spacer(1, 3 * mm))
 
+A.append(item(
+    8, "The \u201cRead Pankaj's full profile\u201d link",
+    "A link from the consultant section to /about/pankaj-khanna-rcic.",
+    "The button now reads &ldquo;Verify on the CICC register&rdquo; and goes to her actual "
+    "record on the regulator's public register.",
+    "That page returns 404 on the live site. Linking to it would have sent visitors to an "
+    "error page. The register record is the stronger link in any case: it is the regulator's "
+    "own entry, showing licence number R711256, the licence class, and that she is eligible to "
+    "provide service with no disciplinary records.",
+    "Nothing, unless a profile page is written later. Then it can be linked as well.",
+))
 
-    # ---------------------------------------------------- not applied
-    A(P("6. Not applied: reasons and substitutes", "H1x"))
-    A(P("Each item below was in the brief and is deliberately absent from the page. None of them "
-        "is an oversight.", "Bodyx"))
+A.append(item(
+    9, "One page per draw",
+    "Each draw in the draws section linking to its own page, at an address built from the "
+    "draw date and category.",
+    "Each draw links to the existing draw indexes, which carry the full round history.",
+    "No such page exists. Building one per draw means a new page every few days, most of them "
+    "a single sentence and a table row. Pages like that are the clearest example of thin "
+    "content, and they would dilute the draws pages that already rank.",
+    "Nothing. The index pages already answer the question a reader has.",
+))
 
-    A(P("6.1 Pasting the JSON-LD graph into the head", "H2x"))
-    A(P("The brief instructs the developer to paste the whole block and to remove any other "
-        "Organization or FAQ schema on the homepage. The site generates its structured data in "
-        "code: Organization, WebSite and Person from the root layout, and WebPage, BreadcrumbList "
-        "and Service from the page template. Pasting a second graph would have produced two "
-        "Organization entities with the same @id on the same URL, which is a duplicate-entity "
-        "problem rather than an enhancement.", "Bodyx"))
-    A(P("<b>Substitute:</b> the existing emitters were retained and audited against the brief's "
-        "values - legal name, address, phone, opening hours, area served, languages, the RCIC "
-        "credential and the social profiles all match. FAQPage was the one type genuinely missing, "
-        "so it was switched on and now emits the same ten questions that render in the accordions. "
-        "Section 8 lists the six types now present.", "Bodyx"))
+A.append(Spacer(1, 3 * mm))
 
-    A(P("6.2 Creating /fees, /draws, /processing-times, /checklists, /about/pankaj-khanna-rcic, "
-        "/refusals and /employers", "H2x"))
-    A(P("Seven new pages were requested. Six of the seven have an equivalent that already exists "
-        "and is linked from the page - the fee table, the refusal guidance, the employer band, the "
-        "draw indexes, the document checklists and the consultant section. Creating the brief's "
-        "paths as well would have produced near-duplicate pages competing with the originals for "
-        "the same queries, which is a classic cannibalisation risk on a site that already ranks for "
-        "these terms.", "Bodyx"))
-    A(P("<b>Substitute:</b> the content lives on the homepage and on the existing pages. The one "
-        "genuinely missing asset is a processing-times page. That is a maintained dataset rather "
-        "than a copy task, so it is listed in section 10 as a decision for CMG rather than "
-        "silently omitted.", "Bodyx"))
+# ------------------------------------------------------------------------ part C
+A.append(P("Part C &nbsp;&middot;&nbsp; Optional, or waiting on a decision", "H1x"))
+A.append(P("Neither of these is missing by accident. One is optional in the brief's own words; "
+           "the other needs a decision before any work can start.", "Bodyx"))
+A.append(Spacer(1, 2 * mm))
 
-    A(P("6.3 The static Open Graph image", "H2x"))
-    A(P("The brief specifies a 1200x630 JPEG at /images/og-home-cmg.jpg. That file has never been "
-        "supplied. Rather than ship a broken og:image reference - which shows as a blank card on "
-        "every share - the page uses the site's generated share card, which composes the brand "
-        "mark, the page title and the maple doorway artwork at the correct dimensions at request "
-        "time.", "Bodyx"))
-    A(P("<b>Substitute:</b> a dynamic share image at /api/og, cached. It is always in sync with the "
-        "page title and cannot 404. A static file can be dropped in later without touching the "
-        "page.", "Bodyx"))
+A.append(item(
+    10, "The live Google reviews feed",
+    "An optional swap: replace the four written quotes with a live feed of Google reviews.",
+    "The four quotes as cards, with the reviewer's name and initial, and links to the Google "
+    "profile.",
+    "The brief marks it optional. A live feed needs a Google Places API key, a billing account "
+    "against it, and a cache on the server so the page does not call Google on every visit. "
+    "That is real setup work, and the four quotes already carry the same message.",
+    "An API key from CMG. With that, it is about an hour's work plus the caching.",
+))
 
-    A(P("6.4 aggregateRating from the Google reviews", "H2x"))
-    A(P("The brief rules this out explicitly and the exclusion is correct. Google's review-snippet "
-        "policy does not permit self-serving review markup on your own LocalBusiness, and marking "
-        "up third-party reviews you collected elsewhere is a manual-action risk. The four quotes "
-        "are rendered as plain blockquotes with the reviewer's published first name and initial, "
-        "and the star strip is decorative rather than machine-readable. The trust signal is carried "
-        "by the text and by the link to the live Google profile.", "Bodyx"))
+A.append(item(
+    11, "A processing-times page",
+    "A page at /processing-times showing current IRCC processing times.",
+    "Nothing yet. The draws section does show when its own data was last checked.",
+    "This is the one page in the brief with no existing equivalent on the site, so there was "
+    "nothing to fold its content into. It is also not a copy job: processing times change every "
+    "week, so publishing them means committing to sourcing and refreshing a dataset "
+    "indefinitely. Publishing stale times on an immigration site is worse than publishing none.",
+    "A decision from CMG on three things: whether to publish them, where the numbers come from, "
+    "and who refreshes them, and how often.",
+))
 
-    A(P("6.5 The Toronto skyline hero", "H2x"))
-    A(P("The brief asks for the skyline hero to be removed. The hero had already been changed "
-        "before this refresh and is a Canadian flag on a modern office tower, not a skyline. The "
-        "requirement is therefore satisfied by prior state. The photograph the brief actually wants "
-        "- Pankaj Khanna at the Brampton office - has not been supplied, so the flag image was "
-        "kept and re-cropped rather than substituting another stock skyline.", "Bodyx"))
+A.append(PageBreak())
 
-    A(P("6.6 Per-draw pages at /draws/express-entry/YYYY-MM-DD-category", "H2x"))
-    A(P("Generating one page per invitation round would create several hundred near-identical "
-        "pages, most of which would never attract a query of their own. The two index pages carry "
-        "the complete table and are updated from source, so each row links there instead. This is "
-        "the same information at a fraction of the crawl budget.", "Bodyx"))
+# ---------------------------------------------------------------------- removals
+A.append(P("Also worth knowing: what came off the old page", "H1x"))
+A.append(P("These were not left out - they were removed on purpose, because the brief asked "
+           "for it or because they were working against the page.", "Bodyx"))
+A.append(Spacer(1, 2 * mm))
 
-    A(P("6.7 A second 'summary' paragraph under the hero", "H2x"))
-    A(P("The removed 'Plan your next Canadian immigration step' block contained a 'Summary: This "
-        "guide shows...' paragraph, a 'best immigration consultant in Brampton' superlative and a "
-        "'meet with him online' sentence. All three were dropped. The superlative is an "
-        "unsubstantiated claim, the pronoun did not match the consultant, and the summary "
-        "duplicated the hero lead. Nothing was carried forward into a new block.", "Bodyx"))
+rows = [
+    ["Removed", "Why"],
+    ["The \u201cPlan your next Canadian immigration step\u201d block",
+     "It repeated the closing call to action a few screens above the real one. Two identical "
+     "asks on one page weaken both."],
+    ["The repeated \u201cNot sure which pathway fits\u201d and \u201cExplore the guides\u201d "
+     "blocks",
+     "Each appeared twice. One copy of each was kept."],
+    ["Judicial review listed as a service",
+     "The firm refers Federal Court work to lawyers. Listing it as a service overstated what is "
+     "actually offered, which is a compliance risk for a regulated firm."],
+    ["The Toronto skyline hero image",
+     "Replaced before this refresh. The brief confirms the current office photograph."],
+]
+A.append(table(rows, [60 * mm, 114 * mm],
+               font_styles={(r, 0): "TablexB" for r in range(1, len(rows))}))
 
+A.append(Spacer(1, 6 * mm))
+A.append(P("How to check any of this yourself", "H1x"))
 
-    # ------------------------------------------------ design and motion
-    A(P("7. Design and motion: the red accent system", "H1x"))
-    A(P("The brief is a copy document; it says nothing about motion. Since the refresh added six "
-        "new blocks, the page needed a consistent visual language for them or it would have read as "
-        "a patchwork. A single red accent system was built instead, expressed entirely in the "
-        "theme's own custom properties so the same rules serve the dark and the light palette "
-        "without a second set of overrides.", "Bodyx"))
+rows = [
+    ["What to check", "Where"],
+    ["The live page", "commonwealthmigration.ca"],
+    ["Her licence and standing", "register.college-ic.ca, search College ID R711256"],
+    ["That the profile page really is missing",
+     "commonwealthmigration.ca/about/pankaj-khanna-rcic returns 404"],
+    ["That the FAQ data is present",
+     "Any structured-data validator run against the homepage shows six types, including FAQ"],
+    ["That no placeholder text was published",
+     "Search the page for a square bracket, or for the words TBD or TBC. None appear."],
+]
+A.append(table(rows, [60 * mm, 114 * mm],
+               font_styles={(r, 0): "TablexB" for r in range(1, len(rows))}))
 
-    A(P("The six primitives", "H2x"))
-    rows = [
-        ["Primitive", "Where it appears", "What it does"],
-        ["Rule draw", "Every section eyebrow", "A short red rule scales out from the left as the "
-         "section enters the viewport, then holds."],
-        ["Red drift", "The 'what you get' band", "A very slow, low-opacity red light field drifts "
-         "behind the content so the dark surface is never a flat slab."],
-        ["Live pulse", "Draw panels, map pin", "A soft ring expands and fades on the live-data "
-         "markers, at a rate slow enough to read as status rather than alarm."],
-        ["Sweeping underline", "Inline links in body copy", "A red underline wipes in from the "
-         "left on hover and focus, replacing the default underline."],
-        ["Shimmer", "Loading rows", "A red-tinted gradient sweeps across the skeleton while the "
-         "federal draw feed resolves."],
-        ["Star glow", "Rating strip", "The stars lift very slightly in opacity and gain a red "
-         "halo, once, when the reviews band reveals."],
-    ]
-    A(table(rows, [30 * mm, 48 * mm, 96 * mm]))
+A.append(Spacer(1, 6 * mm))
+A.append(callout(
+    "In short: the page is finished and live. Eleven things from the brief are not on it. Two "
+    "are waiting on material from CMG, seven were left out for reasons that protect the site, "
+    "and two are optional or need a decision. Every one of them is listed above with its "
+    "reason."))
 
-    A(Spacer(1, 4 * mm))
-    A(P("How it stays correct in both themes", "H2x"))
-    A(P("Every rule references --primary, --ink, --muted and --border rather than a literal colour. "
-        "The homepage template re-maps those four variables per theme, so a single declaration "
-        "produces the bright crimson accent on the dark surface and the deeper red on the light "
-        "one. Nothing in the new CSS hard-codes a hex value, which is why the light theme does not "
-        "show the washed-out pink that a fixed red would produce.", "Bodyx"))
-
-    A(P("Accessibility", "H2x"))
-    A(P("The global prefers-reduced-motion block collapses every animation inside the homepage "
-        "template to 0.01 milliseconds, so the new primitives inherit that guard without needing "
-        "their own. No animation moves more than a few pixels or flashes, nothing depends on motion "
-        "to be understood, and the live pulse is decorative - the status is also stated in text. "
-        "Focus-visible states were added alongside every hover state so keyboard users get the same "
-        "affordance.", "Bodyx"))
-
-
-    # ------------------------------------------------------------ SEO
-    A(P("8. SEO and structured data outcome", "H1x"))
-    A(P("The following was read from the served HTML of the running build, not from the source.", "Bodyx"))
-
-    A(P("Head", "H2x"))
-    rows = [
-        ["Element", "Value in the rendered page"],
-        ["Title", "Immigration Consultant Brampton | Licensed RCIC"],
-        ["Description", "Licensed RCIC immigration consultant in Brampton, ON. PR, Express Entry, "
-         "PNP, work &amp; study permits, sponsorship and refusals. Serving all of Canada online."],
-        ["Canonical", "https://commonwealthmigration.ca"],
-        ["og:image", "Generated share card at /api/og, 1200x630"],
-        ["H1", "1 - 'Licensed Immigration Consultant in Brampton, Ontario'"],
-        ["H2", "20"],
-        ["FAQ accordions", "10 native details/summary elements, answers present in the HTML"],
-    ]
-    A(table(rows, [30 * mm, 144 * mm]))
-
-    A(Spacer(1, 4 * mm))
-    A(P("Structured data", "H2x"))
-    A(P("Six JSON-LD types are emitted, each from code so they cannot drift from the visible "
-        "content:", "Bodyx"))
-    rows = [
-        ["Type", "Source", "Notes"],
-        ["LocalBusiness", "Root layout", "Legal name, NAP, hours, area served, languages, social "
-         "profiles, RCIC credential."],
-        ["WebSite", "Root layout", "Site-level entity with the organization as publisher."],
-        ["Person", "Root layout", "Pankaj Khanna, principal consultant, with the CICC licence as a "
-         "credential."],
-        ["WebPage", "Page template", "Page-level entity, linked to the site and organization, "
-         "carrying dateModified."],
-        ["BreadcrumbList", "Page template", "Homepage breadcrumb."],
-        ["FAQPage", "Page template", "Ten questions, matching the visible accordions exactly."],
-    ]
-    A(table(rows, [30 * mm, 28 * mm, 116 * mm]))
-    A(Spacer(1, 3 * mm))
-    A(P("aggregateRating is absent by design. No Review or AggregateRating markup appears anywhere "
-        "on the page.", "Smallx"))
-
-    A(Spacer(1, 3 * mm))
-    A(P("Internal linking", "H2x"))
-    A(P("The refresh added internal links that did not exist before: nine service cards, eight city "
-        "pages, six tools, two draw indexes, the Brampton office page, the LMIA and employer "
-        "services page and a restoration-of-status guide. The homepage now carries 164 distinct "
-        "internal destinations, up from a materially smaller set, and the consultant section sits "
-        "where it can pass authority to the profile rather than receiving none of it.", "Bodyx"))
-
-
-    # ------------------------------------------------------- QA
-    A(P("9. Verification and quality assurance", "H1x"))
-    A(P("The checks below were run against the running development build after the last code "
-        "change.", "Bodyx"))
-
-    rows = [
-        ["Check", "Result"],
-        ["Link integrity", "164 of 164 internal links return HTTP 200. No 404, no redirect chain."],
-        ["Section order", "18 blocks render in the intended order; every section carries a stable "
-         "id for anchor links."],
-        ["Heading structure", "One H1, 20 H2, no skipped levels in the new blocks."],
-        ["FAQ markup", "10 details/summary accordions, answers present in the HTML without "
-         "JavaScript."],
-        ["Structured data", "6 JSON-LD blocks parse cleanly. No aggregateRating. FAQPage has 10 "
-         "entries."],
-        ["Dark theme", "Full-page capture at 1440 and 390 pixels. All new blocks legible, no "
-         "inverted text, no washed-out accent."],
-        ["Light theme", "Full-page capture at 1440 and 390 pixels. Same result; the red accent "
-         "reads as the deeper brand red rather than pink."],
-        ["Horizontal overflow", "None at 1440, 768 or 390 pixels."],
-        ["Console", "Clean load produces no errors and no development overlay."],
-        ["Hero image weight", "Optimised derivatives: 48 KB at 640w, 113 KB at 1080w, 178 KB at "
-         "1440w, 272 KB at 1920w."],
-        ["Mobile sections", "All 18 sections captured individually at 390x844 and reviewed for "
-         "clipping, overlap and truncation."],
-    ]
-    A(table(rows, [36 * mm, 138 * mm], font_styles={(r, 1): "Tablex" for r in range(1, len(rows))}))
-
-    A(Spacer(1, 4 * mm))
-    A(P("Known cosmetic items, all pre-existing", "H2x"))
-    A(P("Two issues were observed that predate this refresh and were left alone rather than "
-        "quietly bundled into the change:", "Bodyx"))
-    for b in bullets([
-        "The hero proof-card carousel overflows its column by roughly 12 pixels at a 390-pixel "
-        "viewport. It is contained by the page's overflow clip and does not create a horizontal "
-        "scrollbar, but it is not pixel-perfect.",
-        "One inner carousel reports a scroll width of 432 against a client width of 360 on mobile. "
-        "The component was not touched by this refresh.",
-    ]):
-        A(b)
-    A(Spacer(1, 2 * mm))
-    A(P("Both are recorded here so they are not mistaken for regressions introduced by the "
-        "refresh.", "Smallx"))
-
-
-    # --------------------------------------------------- outstanding
-    A(P("10. Items still needed from CMG", "H1x"))
-    A(P("Four items in the brief depend on material only CMG can provide. None of them blocks the "
-        "page from shipping; each is a small, self-contained addition once the material arrives.", "Bodyx"))
-
-    rows = [
-        ["Item", "What is needed", "Where it would go"],
-        ["Hero photograph", "A real photograph of Pankaj Khanna at the Brampton office, landscape, "
-         "at least 1920x1080, with the client's consent for publication. The brief explicitly rules "
-         "out stock.", "Hero background. One image path change."],
-        ["Consultant profile facts", "Year licensed, education, languages spoken formally, and "
-         "professional memberships.", "The licensed consultant section, replacing the four "
-         "sentences that currently stand in."],
-        ["Google Maps embed", "The embed URL from Google Maps (Share, then Embed a map). The office "
-         "coordinates are already known and in use.", "Office section, if the live map is preferred "
-         "over the current map card."],
-        ["Processing times", "A decision on whether to publish processing times, and if so, the "
-         "source and refresh cadence. This is a maintained dataset, not a copy task.", "A new "
-         "section, or a standalone page linked from the draws desk."],
-    ]
-    A(table(rows, [34 * mm, 84 * mm, 56 * mm]))
-
-    A(Spacer(1, 5 * mm))
-    A(P("11. File inventory", "H1x"))
-    A(P("For the record, the code touched by this refresh:", "Bodyx"))
-
-    rows = [
-        ["File", "Change"],
-        ["src/components/home/ReferenceHomepage.js", "Rebuilt. Section order, service grid, "
-         "consultation steps, hero props."],
-        ["src/components/home/HomeSectionHeading.js", "New. Shared two-column section heading."],
-        ["src/components/home/HomepageBenefits.js", "New. The 'what you get' band."],
-        ["src/components/home/HomepageReviews.js", "New. Rating strip and four review cards."],
-        ["src/components/home/HomepageDraws.js", "New. Two-panel draw desk."],
-        ["src/components/home/LatestExpressEntryDraws.js", "New. Client component for the federal "
-         "feed."],
-        ["src/components/home/HomepageServiceDetails.js", "Rebuilt as the fee table."],
-        ["src/components/home/HomepageOffice.js", "New. NAP block and map card."],
-        ["src/components/home/HomepageCanada.js", "New. City selector."],
-        ["src/components/home/CmgHero.js", "Second lead tier and text action added."],
-        ["src/components/home/HeroBackground.js", "Crop position and optional flip."],
-        ["src/components/templates/ContentPage.js", "FAQPage enabled for the homepage."],
-        ["src/components/layout/Footer.js", "Ontario corporation number added."],
-        ["src/styles/globals.css", "546 lines of red accent system, both themes."],
-        ["src/data/client-faqs.json", "Homepage FAQ set replaced with the brief's ten questions."],
-        ["pageData/index.md", "Title, description, H1, OG fields and hero paragraph."],
-    ]
-    A(table(rows, [72 * mm, 102 * mm]))
-
-    A(Spacer(1, 6 * mm))
-    A(callout("Summary: 20 items applied as written, 9 adapted with the reasoning recorded above, "
-              "1 deliberately not applied, and 4 pending material from CMG. The page ships as-is "
-              "and improves on every measurable dimension the brief set out.",
-              background=PALE, border=colors.HexColor("#C9D5E5")))
-
-    doc.build(S)
-    print(f"wrote {OUT} ({OUT.stat().st_size / 1024:.0f} KB)")
-
-
-if __name__ == "__main__":
-    build()
+doc.build(A)
+print(f"wrote {OUT} ({OUT.stat().st_size // 1024} KB)")
