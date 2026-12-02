@@ -1,7 +1,7 @@
-import { getPnpDrawFeed } from "@/lib/pnpDraws";
+import { getPnpDrawHighlights } from "@/lib/pnpDraws";
 import HeroProofCardCarouselClient from "./HeroProofCardCarouselClient";
 
 export default function HeroProofCardCarousel(props) {
-  const initialPnpDraws = getPnpDrawFeed().draws.slice(0, 3);
+  const initialPnpDraws = getPnpDrawHighlights();
   return <HeroProofCardCarouselClient {...props} initialPnpDraws={initialPnpDraws} />;
 }

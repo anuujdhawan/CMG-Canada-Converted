@@ -3,6 +3,21 @@
 export const PNP_DRAW_HISTORY = [
   {
     "province": "bc",
+    "date": "2026-11-26",
+    "stream": "bc-economic-impact",
+    "score": 128,
+    "invited": 419,
+    "notes": "The points-based selection within the Innovate: High Economic Impact invitation round."
+  },
+  {
+    "province": "ab",
+    "date": "2026-11-13",
+    "stream": "ab-opportunity",
+    "score": 55,
+    "invited": 241
+  },
+  {
+    "province": "bc",
     "date": "2026-09-24",
     "stream": "bc-skills-worker",
     "score": 0,

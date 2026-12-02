@@ -764,31 +764,39 @@
   "/": [
     {
       "question": "Where can I find a licensed immigration consultant in Brampton, Ontario?",
-      "answer": "Commonwealth Migration Group is based in Brampton, Ontario. Its licensed RCIC is Pankaj Khanna (CICC licence R711256). Check his current status in the CICC Public Register before retaining a paid representative."
+      "answer": "Meet with Pankaj Khanna (CICC licence R711256) at Commonwealth Migration Group’s Brampton office or online. Confirm the name, licence number and current status in the CICC Public Register before hiring a consultant.",
+      "sourceLinks": [
+        {
+          "label": "Pankaj Khanna’s CICC register record",
+          "url": "https://register.college-ic.ca/Public-Register-EN/Licensee/Profile.aspx?ID=14725"
+        }
+      ]
     },
     {
-      "question": "Which Canadian immigration services can CMG help with?",
-      "answer": "The practice advises on Express Entry and permanent residence, provincial nominee programs, work and study permits, Super Visa applications, family sponsorship, citizenship and refusal responses. Federal Court judicial reviews require a lawyer. The right service depends on your status, history, evidence and deadline."
-    },
-    {
-      "question": "How do I verify that an immigration consultant in Brampton is licensed?",
-      "answer": "Search the College of Immigration and Citizenship Consultants (CICC) Public Register by the representative’s name or licence number. Match the person you speak with to the register entry and check the current status before paying for immigration advice."
-    },
-    {
-      "question": "How should I compare immigration consultants in Brampton?",
-      "answer": "Compare current licence status, experience with your type of matter, the written service scope and fees, and how clearly the representative explains risks and next steps. Reviews can add context, but no ranking can prove that one consultant is best for every case."
+      "question": "Who can charge for Canadian immigration advice?",
+      "answer": "Paid representatives must be authorized. IRCC lists licensed immigration consultants, eligible lawyers and Ontario paralegals, and Québec notaries. Confirm the representative’s current standing with their regulator.",
+      "sourceLinks": [
+        {
+          "label": "IRCC guidance on authorized representatives",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigration-citizenship-representative/choose/authorized.html"
+        }
+      ]
     },
     {
       "question": "Does CMG serve clients outside Brampton?",
-      "answer": "Yes. The practice is based in Brampton and offers online consultations to clients across Canada and worldwide. Contact the office to confirm the format and service scope for your location and matter."
+      "answer": "Yes. CMG offers online consultations across Canada and worldwide. In-person consultations take place by appointment at the Brampton office."
     },
     {
       "question": "How much does an immigration consultant cost in Brampton?",
-      "answer": "Professional fees depend on the service and the complexity of your matter. Ask for a written service agreement that sets out the work and fees before work begins; government application fees are separate and paid to the relevant authority."
+      "answer": "CMG’s professional fees depend on the service and complexity of your matter. If you choose to proceed, you receive a written quote that shows professional fees separately from government fees before you sign an agreement."
+    },
+    {
+      "question": "Can CMG help if my application was refused?",
+      "answer": "CMG can review the decision letter, any deadline and the evidence you submitted to discuss your options. CMG refers Federal Court judicial review matters to immigration lawyers."
     },
     {
       "question": "Can an immigration consultant in Brampton guarantee my visa or permanent residence?",
-      "answer": "No. IRCC or another authorized decision-maker decides the application, nomination or appeal. A licensed consultant can assess a matter and provide authorized services, but cannot guarantee an outcome."
+      "answer": "The relevant government or tribunal decides the application, nomination or appeal. An immigration representative can assess your situation and advise on your options. Approval cannot be guaranteed."
     },
     {
       "question": "What should I bring to an immigration consultation in Brampton?",
@@ -796,7 +804,7 @@
     },
     {
       "question": "How do I book an immigration consultation with CMG in Brampton?",
-      "answer": "Use the booking page on this website to request a consultation, or contact the Brampton office. Share your location, current status and the program or issue you want to discuss so the licensed RCIC can prepare for the meeting."
+      "answer": "Request an appointment through the booking page or contact the Brampton office. Share your location, current status and the issue you want to discuss. CMG confirms availability before the appointment is booked."
     }
   ],
   "/immigrate/federal-skilled-worker": [

@@ -1,44 +1,41 @@
 # Licensed Immigration Consultant (RCIC) in Brampton, Ontario
 
 > **Source URL:** https://commonwealthmigration.ca
-> **Last modified:** 2026-11-11
+> **Last modified:** 2026-12-02
 > **Sitemap priority:** 1
 > **Status:** ✅ Homepage SEO/GEO/AEO revision
 
 ## SEO Metadata
 
 - **Title tag:** Licensed Immigration Consultant in Brampton, Ontario
-- **Meta description:** Need a licensed immigration consultant in Brampton? Pankaj Khanna, RCIC, advises on Express Entry, PNP, permits, family sponsorship and refusals. Book online.
+- **Meta description:** Meet Pankaj Khanna, RCIC, in Brampton or online for help with Canadian permanent residence, permits, family sponsorship, visitor visas and refusals.
 - **Meta keywords:** immigration consultant in Brampton, immigration consultants in Brampton, licensed immigration consultant in Brampton, RCIC Brampton, Brampton immigration firm, Express Entry consultant Brampton, PNP consultant Brampton, online immigration consultant Canada, verify an RCIC licence in Canada, immigration help for Brampton families
 - **Canonical URL:** https://commonwealthmigration.ca
 - **OG title:** Licensed Immigration Consultant in Brampton, Ontario
-- **OG description:** Need a licensed immigration consultant in Brampton? Pankaj Khanna, RCIC, advises on Express Entry, PNP, permits, family sponsorship and refusals. Book online.
+- **OG description:** Meet Pankaj Khanna, RCIC, in Brampton or online for help with Canadian permanent residence, permits, family sponsorship, visitor visas and refusals.
 - **Robots:** index, follow
 
 ## Heading Outline
 
 - # Licensed Immigration Consultant (RCIC) in Brampton, Ontario
 - ## Pankaj Khanna, RCIC
-- ## Immigration pathways from Brampton, Ontario
-- ## How an immigration case review works
-- ## Canadian immigration services for individuals, families and employers
-- ## Compare Canadian immigration pathways
-- ## Get help with a refusal or procedural fairness letter
-- ## Read current Canadian immigration guides
-- ## Immigration support for Canadian employers
-- ## What to prepare before a consultation
-- ## Use immigration calculators as planning tools
-- ## Questions about hiring an immigration consultant in Brampton
-- ## How do I verify a Canadian immigration consultant?
-- ## Can an immigration calculator predict an application decision?
-- ## When should I get advice about a refusal or deadline?
-- ## Prepare for a focused immigration consultation
+- ## Canadian immigration services
+- ## What to bring to your consultation
+- ## Brampton office and immigration resources
+- ## See which Canadian pathways may be worth exploring
+- ## Understand the refusal and review possible next steps
+- ## Canadian immigration support for employers
+- ## From consultation to next steps
+- ## Payments, signatures and case records
+- ## Use free tools to plan your next step
+- ## Talk to a licensed immigration consultant
+- ## Common questions about immigration consultants in Brampton
 
 ## Hero Section
 
 # Licensed Immigration Consultant (RCIC) in Brampton, Ontario
 
-Commonwealth Migration Group is a Canadian immigration firm based in Brampton, Ontario. Our licensed RCIC team helps with Express Entry, PNP, work and study permits, Super Visa applications, family sponsorship, refusal responses, and judicial reviews. Online consultations are available to clients across Canada and worldwide.
+Meet with Pankaj Khanna, a Regulated Canadian Immigration Consultant (R711256), at our Brampton office or online. Commonwealth Migration Group helps with permanent residence, work and study permits, family sponsorship, visitor visas and refusals.
 
 - Express Entry, PNP and temporary-resident options
 - Family sponsorship, citizenship and employer support
@@ -50,7 +47,7 @@ Commonwealth Migration Group is a Canadian immigration firm based in Brampton, O
 
 
 
-Commonwealth Migration Group is based in Brampton and provides online immigration consultations across Canada and internationally. The team helps individuals, families and employers understand the process that may fit their circumstances, what evidence is needed and which official instructions control the next step. Federal Court judicial reviews must be handled by a lawyer.
+Commonwealth Migration Group is based in Brampton and provides online immigration consultations across Canada and internationally. The team helps individuals, families and employers understand the process that may fit their circumstances, what evidence is needed and which official instructions control the next step. CMG refers Federal Court judicial review matters to immigration lawyers.
 
 
 
@@ -86,7 +83,7 @@ Express Entry, provincial nominee programs, work permits, study permits and fami
 
 
 
-If you receive a refusal, procedural fairness letter or request to respond, read the notice closely and record the date it was received. The response period and available options depend on the type of decision. Bring the full notice and application record for a focused review; Federal Court judicial review requires a lawyer.
+If you receive a refusal, procedural fairness letter or request to respond, read the notice closely and record the date it was received. The response period and available options depend on the type of decision. Bring the full notice and application record for a focused review. CMG refers Federal Court judicial review matters to immigration lawyers.
 
 
 
@@ -167,4 +164,4 @@ To discuss a specific case, [book an immigration consultation](https://commonwea
 
 ## Structured Data (JSON-LD)
 
-The root layout and page component generate the live ProfessionalService, Person, WebSite, WebPage, BreadcrumbList and FAQPage data. The FAQPage answers are generated from the visible homepage FAQ set, so the schema stays aligned with what visitors can read.
+The root layout and page component generate the live LocalBusiness, Person, WebSite, WebPage and BreadcrumbList data. The homepage FAQs are available to visitors in the page HTML.

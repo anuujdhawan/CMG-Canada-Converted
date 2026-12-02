@@ -5,6 +5,8 @@ export const PNP_DRAWS_SOURCE_URL = "https://www.canada.ca/en/immigration-refuge
 export { PNP_REFRESH_INTERVAL_SECONDS };
 
 const ALL_FILTER = "all";
+const HIGHLIGHT_DATE_FORMAT = new Intl.DateTimeFormat("en-CA", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const UNSCORED_HIGHLIGHT_LABELS = { targeted: "Targeted", priority: "Priority", intake: "Intake" };
 
 const HISTORY_PROGRAM_KEYS = {
   ab: "alberta",
@@ -19,6 +21,7 @@ const HISTORY_STREAM_LABELS = {
   "ab-opportunity": "Opportunity Stream",
   "ab-rural": "Rural Renewal Stream",
   "ab-tech": "Accelerated Tech",
+  "bc-economic-impact": "Innovate: High Economic Impact",
   "bc-ee": "Express Entry BC",
   "bc-health-authority": "Health Authority",
   "bc-intl-graduate": "Intl. Graduate",
@@ -51,7 +54,7 @@ const HISTORY_SELECTION_TYPES = {
 
 function dateValue(value) {
   const dateText = String(value || "").replace(/(\w+\s+\d{1,2})\s*[–-]\s*\d{1,2}/, "$1");
-  const timestamp = Date.parse(dateText);
+  const timestamp = dateText ? Date.parse(`${dateText} UTC`) : NaN;
   return Number.isFinite(timestamp) ? timestamp : 0;
 }
 
@@ -160,4 +163,36 @@ export function getPnpDrawFeed({ province = ALL_FILTER, stream = ALL_FILTER } = 
     refreshedAt: new Date().toISOString(),
     refreshInterval: PNP_REFRESH_INTERVAL_SECONDS,
   };
+}
+
+export function getPnpDrawHighlights() {
+  const highlights = new Map();
+  for (const draw of getPnpDrawFeed().draws) {
+    if (highlights.has(draw.province)) continue;
+
+    const timestamp = dateValue(draw.date);
+    const invitations = String(draw.invitations ?? "").trim();
+    const invitationCount = Number(invitations.replaceAll(",", ""));
+    if (!timestamp || !/^\d+(?:,\d{3})*$/.test(invitations) || !Number.isSafeInteger(invitationCount) || invitationCount <= 0) continue;
+
+    const minimum = String(draw.minimum ?? "").trim();
+    const signal = /^\d+(?:\.\d+)?$/.test(minimum) && Number(minimum) > 0
+      ? `${minimum} pts`
+      : /^not published$/i.test(minimum) && UNSCORED_HIGHLIGHT_LABELS[draw.selectionType];
+    if (!signal) continue;
+
+    const program = PNP_PROGRAMS[draw.province];
+    highlights.set(draw.province, {
+      id: draw.id,
+      province: draw.province,
+      abbreviation: draw.abbreviation,
+      date: HIGHLIGHT_DATE_FORMAT.format(timestamp),
+      stream: draw.stream,
+      sourceUrl: program.drawSourceUrl || program.source.url,
+      signal,
+      invitationCount,
+    });
+    if (highlights.size === 3) break;
+  }
+  return [...highlights.values()];
 }

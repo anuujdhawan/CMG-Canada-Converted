@@ -212,7 +212,7 @@ export default function ContentPage({ page, children }) {
     return (
       <>
         <ReferenceHomepage page={page} heroData={getHeroContent(page)} />
-        {pageStructuredData(page).map((obj, i) => (
+        {pageStructuredData(page, { includeFaq: false }).map((obj, i) => (
           <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: rebrand(serializeJsonLd(obj)) }} />
         ))}
       </>
