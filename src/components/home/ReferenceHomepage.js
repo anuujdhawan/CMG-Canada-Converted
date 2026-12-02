@@ -112,17 +112,22 @@ export default function ReferenceHomepage({ page, heroData }) {
   return (
     <div className="cmg-template-home relative overflow-hidden bg-[var(--bg)] text-[var(--ink)] text-base leading-[1.65] [--container:min(1220px,calc(100%-40px))] max-[1120px]:[--container:min(1220px,calc(100%-32px))] max-[620px]:[--container:calc(100%-28px)] max-[620px]:text-[15px]" data-concept="nocturne">
       <TemplateMotion />
+      {/* The December refresh overrode the hero wallpaper with the Canadian flag
+          office tower. Reverted to the shared toronto-skyline-autumn-park.webp
+          in HeroBackground.js. To restore the override, add this prop back to
+          CmgHero:
+          backgroundImage={{
+            src: "/images/hero/canadian-flag-modern-office.webp",
+            alt: "Canadian flag on a modern office tower",
+            objectPosition: "center 46%",
+          }}
+      */}
       <CmgHero
         id="hero-title"
         eyebrow="Brampton office · Online consultations across Canada and worldwide"
         title={heroTitle}
         lead={heroLead}
         leadSecondary={`Every application is represented and submitted by Regulated Canadian Immigration Consultant ${site.rcic.consultant.name} (licence ${site.rcic.number}). We help with permanent residence, Express Entry, provincial nominee programs, work and study permits, family sponsorship, visitor visas and refused applications.`}
-        backgroundImage={{
-          src: "/images/hero/canadian-flag-modern-office.webp",
-          alt: "Canadian flag on a modern office tower",
-          objectPosition: "center 46%",
-        }}
         primaryAction={{
           href: href(site.ctas.primary.href),
           label: "Book a consultation",
