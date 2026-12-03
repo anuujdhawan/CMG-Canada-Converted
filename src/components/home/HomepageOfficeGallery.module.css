@@ -57,15 +57,15 @@
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: clamp(230px, 27vw, 320px) clamp(172px, 18vw, 212px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, clamp(240px, 26vw, 340px));
   gap: 14px;
 }
 
 .photo {
   position: relative;
   isolation: isolate;
-  grid-column: span 3;
+  grid-column: span 1;
   min-width: 0;
   min-height: 0;
   margin: 0;
@@ -76,30 +76,46 @@
   box-shadow: var(--shadow-soft);
 }
 
-.featured {
-  grid-column: span 6;
-  grid-row: 1;
-}
-
-.photo::after {
+.photoButton::after {
   position: absolute;
-  z-index: 0;
+  z-index: 1;
   inset: 0;
   background: linear-gradient(180deg, transparent 36%, color-mix(in srgb, #07101d 12%, transparent) 54%, rgba(7, 12, 20, 0.82) 100%);
   content: "";
   pointer-events: none;
 }
 
+.photoButton {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.photoButton:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -4px;
+}
+
 .photoImage {
-  z-index: -1;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
-.photo:nth-child(2) .photoImage,
-.photo:nth-child(4) .photoImage {
+.photo:nth-child(2) .photoImage {
   object-position: center 44%;
 }
 
@@ -123,6 +139,28 @@
   backdrop-filter: blur(10px);
 }
 
+.photoAction {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(10, 16, 25, 0.54);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
 .caption {
   position: absolute;
   z-index: 1;
@@ -133,6 +171,7 @@
   gap: 5px;
   padding: 30px 19px 18px;
   color: #fff;
+  pointer-events: none;
 }
 
 .captionEyebrow {
@@ -153,19 +192,199 @@
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
 }
 
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: min(96vw, 1500px);
+  max-width: none;
+  height: min(94vh, 1100px);
+  height: min(94dvh, 1100px);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border) 88%, transparent);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox::backdrop {
+  background: rgba(4, 8, 14, 0.82);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+
+.lightbox[open] {
+  animation: viewerEnter 180ms ease-out both;
+}
+
+.lightboxPanel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--surface);
+}
+
+.lightboxToolbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 13px 16px 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.lightboxTitle {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lightboxEyebrow {
+  overflow: hidden;
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 850;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lightboxTitle h2 {
+  max-width: min(62vw, 720px);
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: clamp(15px, 1.4vw, 20px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lightboxControls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.lightboxControl {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.lightboxControl:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.lightboxControl:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.lightboxControl:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.closeControl {
+  border-color: color-mix(in srgb, var(--primary) 36%, var(--border));
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  color: var(--primary);
+}
+
+.zoomLevel {
+  min-width: 42px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-align: center;
+}
+
+.controlDivider {
+  width: 1px;
+  height: 26px;
+  margin: 0 3px;
+  background: var(--border);
+}
+
+.lightboxViewport {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--surface-alt) 70%, #070b12);
+  scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
+}
+
+.lightboxViewportZoomed {
+  display: block;
+}
+
+.lightboxStage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 auto;
+}
+
+.lightboxImage {
+  object-fit: contain;
+}
+
+.lightboxHint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  margin: 0;
+  padding: 7px 16px 9px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.4;
+  text-align: center;
+}
+
+@keyframes viewerEnter {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 @media (max-width: 1040px) {
   .gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(2, clamp(190px, 23vw, 236px));
-  }
-
-  .photo {
-    grid-column: span 1;
-    grid-row: auto;
-  }
-
-  .featured {
-    grid-column: span 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, clamp(200px, 27vw, 280px));
   }
 }
 
@@ -186,7 +405,7 @@
 
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(3, clamp(185px, 27vw, 226px));
+    grid-template-rows: repeat(2, clamp(185px, 28vw, 226px));
   }
 }
 
@@ -227,11 +446,6 @@
     border-radius: 17px;
   }
 
-  .featured {
-    grid-column: 1 / -1;
-    aspect-ratio: 1.78;
-  }
-
   .caption {
     gap: 4px;
     padding: 24px 12px 12px;
@@ -254,6 +468,57 @@
     height: 29px;
     font-size: 9px;
   }
+
+  .photoAction {
+    top: 9px;
+    left: 9px;
+    min-height: 29px;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .lightboxToolbar {
+    gap: 8px;
+    padding: max(10px, env(safe-area-inset-top)) 10px 10px;
+  }
+
+  .lightboxTitle h2 {
+    max-width: 35vw;
+    font-size: 14px;
+  }
+
+  .lightboxControls {
+    gap: 4px;
+  }
+
+  .lightboxControl {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .zoomLevel {
+    min-width: 34px;
+    font-size: 10px;
+  }
+
+  .controlDivider {
+    height: 22px;
+    margin: 0 1px;
+  }
+
+  .lightboxHint {
+    padding: 7px 12px max(9px, env(safe-area-inset-bottom));
+    font-size: 10px;
+  }
 }
 
 @media (max-width: 360px) {
@@ -267,6 +532,20 @@
 
   .caption strong {
     font-size: 11px;
+  }
+
+  .lightboxTitle h2 {
+    max-width: 31vw;
+    font-size: 13px;
+  }
+
+  .lightboxControl {
+    width: 33px;
+    height: 34px;
+  }
+
+  .zoomLevel {
+    min-width: 28px;
   }
 }
 
