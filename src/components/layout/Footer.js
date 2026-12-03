@@ -235,7 +235,32 @@ export default function Footer() {
             {linkColumns.map((col) => (
               <LinkColumn key={col.title} title={col.title} links={col.links} />
             ))}
-
+            {site.listings?.length > 0 && (
+              <section className={styles.directoryProfiles} aria-labelledby="footer-directory-profiles-title">
+                <p id="footer-directory-profiles-title" className={styles.directoryProfilesTitle}>Find us online</p>
+                <div className={styles.directoryBadgeGrid}>
+                  {site.listings.map((listing) => (
+                    <a
+                      key={listing.id}
+                      href={listing.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${listing.name} profile (opens in a new tab)`}
+                      className={styles.directoryBadgeLink}
+                    >
+                      <Image
+                        src={listing.image}
+                        alt={`${listing.name} badge`}
+                        width={listing.imageWidth || 900}
+                        height={listing.imageHeight || 300}
+                        sizes="(max-width: 520px) 100vw, (max-width: 1100px) 42vw, 27vw"
+                        className={styles.directoryBadgeImage}
+                      />
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         </div>
 

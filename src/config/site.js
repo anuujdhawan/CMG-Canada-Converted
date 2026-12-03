@@ -79,29 +79,24 @@ export const site = {
     },
   },
 
-  // ---- Third-party directory listings --------------------------------
-  // Keep directory profiles separate from the CICC public-register record.
-  // Add future directory profiles here; the homepage section renders this list.
+  // ---- Directory profiles ----------------------------------------------
+  // Keep profile links data-driven so more can be added to the footer later.
   listings: [
     {
       id: "licensed-immigration",
       name: "LicensedImmigration.ca",
-      category: "Independent immigration directory",
-      detail: "Our Brampton business profile",
       href: "https://licensedimmigration.ca/listing/commonwealth-migration-group-brampton/",
-      image: "/images/listings/licensedimmigration.png",
-      imagePosition: "center",
+      image: "/images/listings/licensedimmigration-badge.png",
+      imageWidth: 2109,
+      imageHeight: 745,
     },
     {
       id: "best-rated-company",
       name: "Best Rated Company",
-      category: "Business directory profile",
-      detail: "Our profile on BestRated.company",
       href: "https://bestrated.company/ca/immigration-consultants/online/#co-commonwealth-migration-group",
-      image: "/images/listings/best-rated-company.png",
-      // This supplied artwork carries an old .co.uk footer. Keep the brand
-      // mark and tagline visible while cropping that footer from the card.
-      imagePosition: "top",
+      image: "/images/listings/best-rated-badge.png",
+      imageWidth: 2172,
+      imageHeight: 724,
     },
   ],
 

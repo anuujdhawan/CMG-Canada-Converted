@@ -46,6 +46,62 @@
   row-gap: 1.5rem;
 }
 
+.directoryProfiles {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 0.15rem;
+}
+
+.directoryProfilesTitle {
+  margin: 0 0 0.7rem;
+  color: var(--brand-navy-dark);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.directoryBadgeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.directoryBadgeLink {
+  display: flex;
+  width: 100%;
+  max-width: 390px;
+  min-height: 6.6rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--brand-border) 80%, #fff);
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--brand-navy-dark) 8%, transparent);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.directoryBadgeLink:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--brand-primary) 30%, var(--brand-border));
+  box-shadow: 0 9px 20px color-mix(in srgb, var(--brand-navy-dark) 12%, transparent);
+}
+
+.directoryBadgeLink:focus-visible {
+  outline: 3px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+.directoryBadgeImage {
+  display: block;
+  width: 100%;
+  height: 6.35rem;
+  object-fit: contain;
+}
+
 @media (min-width: 1101px) {
   .officeCard,
   .contactCard {
@@ -94,5 +150,27 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.25rem;
+  }
+
+  .directoryBadgeGrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  }
+
+  .directoryBadgeLink {
+    min-height: 6.1rem;
+  }
+
+  .directoryBadgeImage {
+    height: 5.85rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .directoryBadgeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .directoryBadgeLink {
+    max-width: 360px;
   }
 }
