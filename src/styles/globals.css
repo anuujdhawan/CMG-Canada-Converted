@@ -4078,6 +4078,59 @@ html[data-theme="light"] .cmg-red-field {
 }
 .cmg-template-home a.cmg-map-card__cta:hover { transform: translateY(-2px); background: var(--primary); color: #fff; }
 
+/* Live Google map embed. Kept separate from the retired photo card above so
+   the card styles can be restored without touching the iframe. */
+.cmg-map-embed {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.cmg-map-embed__frame {
+  display: block;
+  width: 100%;
+  min-height: 340px;
+  flex: 1 1 auto;
+  border: 0;
+  background: var(--surface-alt);
+}
+.cmg-map-embed__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.cmg-map-embed__coords {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.cmg-template-home a.cmg-map-embed__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .25s ease, filter .25s ease;
+}
+.cmg-template-home a.cmg-map-embed__cta:hover { transform: translateY(-2px); filter: brightness(1.08); color: #fff; }
+
 /* ---- Across Canada ------------------------------------------------------ */
 .cmg-city-wrap {
   display: flex;

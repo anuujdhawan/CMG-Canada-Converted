@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
 import HomeSectionHeading from "./HomeSectionHeading";
 
@@ -5,13 +8,11 @@ const GOOGLE_REVIEWS_URL = "https://share.google/4DeQWAYWxrL9LlXHk";
 const GOOGLE_WRITE_REVIEW_URL = "https://g.page/r/CeGD63pCyi0sEAE/review";
 
 /**
- * Public Google reviews, reproduced with first name + initial as published.
- *
- * Deliberately no aggregateRating schema: Google's review-snippet guidance does
- * not allow self-serving review markup on your own LocalBusiness, and the brief
- * rules it out explicitly. The quotes carry the same trust signal as text.
+ * The four published quotes, used as the initial render and as a fallback if
+ * the live Google feed is unavailable. Keeping them means the section is never
+ * blank and never shows a loading state to a visitor.
  */
-const REVIEWS = [
+const FALLBACK_REVIEWS = [
   {
     quote:
       "I had a rejection but she reapplied and got me my visa. She was very well versed and knowledgeable. The best consultant in town.",
@@ -37,6 +38,15 @@ const REVIEWS = [
   },
 ];
 
+/** Google returns full display names; the page convention is first name + initial. */
+function shortName(value) {
+  const parts = String(value || "Google reviewer").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "Google reviewer";
+  if (parts.length === 1) return parts[0];
+  const first = parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
+  return `${first} ${parts[parts.length - 1].charAt(0).toUpperCase()}.`;
+}
+
 function Stars({ size = 15, className = "" }) {
   return (
     <span className={`inline-flex items-center gap-[3px] ${className}`.trim()} aria-hidden="true">
@@ -48,6 +58,39 @@ function Stars({ size = 15, className = "" }) {
 }
 
 export default function HomepageReviews() {
+  const [reviews, setReviews] = useState(FALLBACK_REVIEWS);
+  const [rating, setRating] = useState(null);
+  const [count, setCount] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/google-reviews")
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then((data) => {
+        if (!active || !Array.isArray(data.reviews) || data.reviews.length === 0) return;
+        setReviews(
+          data.reviews.slice(0, 4).map((review) => ({
+            quote: review.quote,
+            name: shortName(review.name),
+            context: review.time || "Google review",
+          }))
+        );
+        setRating(data.rating ?? null);
+        setCount(data.userRatingCount ?? null);
+      })
+      .catch(() => {
+        // Static quotes stay on screen. A failed feed is invisible to the visitor.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const ratingLabel =
+    rating !== null && count !== null
+      ? `${Number(rating).toFixed(1)} rated on Google · ${count} reviews`
+      : "5-star rated on Google";
+
   return (
     <section
       className="section relative z-[1] bg-[var(--surface-alt)] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16 alt"
@@ -65,7 +108,7 @@ export default function HomepageReviews() {
           <span className="cmg-rating-strip__stars inline-flex items-center gap-3 text-[var(--primary)]">
             <Stars size={17} />
             <strong className="text-[13px] font-extrabold uppercase tracking-[.13em] !text-[var(--ink)]">
-              5-star rated on Google
+              {ratingLabel}
             </strong>
           </span>
           <span className="h-5 w-px bg-[var(--border)] max-[620px]:hidden" aria-hidden="true" />
@@ -88,9 +131,9 @@ export default function HomepageReviews() {
         </div>
 
         <div className="cmg-review-grid grid grid-cols-2 gap-[18px] max-[880px]:grid-cols-1">
-          {REVIEWS.map((review, index) => (
+          {reviews.map((review, index) => (
             <blockquote
-              key={review.name}
+              key={`${review.name}-${index}`}
               className="cmg-review reveal m-0"
               style={{ "--delay": `${index * 60}ms` }}
             >

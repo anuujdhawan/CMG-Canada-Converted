@@ -1,22 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/config/site";
 import { currentPagePath } from "@/config/pageRoutes";
 import HomeSectionHeading from "./HomeSectionHeading";
+import HomepageMapEmbed from "./HomepageMapEmbed";
 
 const href = (path) => currentPagePath(path);
-
-const { latitude, longitude } = site.address.coordinates;
 
 /**
  * Brampton office — the NAP block.
  *
  * Every value comes from `site.address` / `site.phone` so it cannot drift from
  * the footer, the Google Business Profile or the Apple Business Connect record.
- * The map is a link-out rather than an embedded iframe: an iframe would add a
- * third-party main-thread cost above the fold for a section most visitors scroll
- * past, and the coordinates + address are what local search actually reads.
+ * The map is now a live Google embed (HomepageMapEmbed). The former photo card
+ * is kept below as a commented-out block in case it needs restoring.
  */
 export default function HomepageOffice() {
   const details = [
@@ -98,6 +95,14 @@ export default function HomepageOffice() {
             </p>
           </div>
 
+          <HomepageMapEmbed />
+        </div>
+
+        {/*
+          Previous photo-based map card, kept for easy reversal.
+          To restore: re-add `import Image from "next/image"` at the top of
+          this file and replace <HomepageMapEmbed /> with the block below.
+
           <div className="cmg-map-card reveal" style={{ "--delay": "70ms" }}>
             <Image
               src="/images/locations/brampton/building-lobby.webp"
@@ -108,28 +113,21 @@ export default function HomepageOffice() {
             />
             <div className="cmg-map-card__wash" aria-hidden="true" />
             <div className="cmg-map-card__grid" aria-hidden="true" />
-
             <div className="cmg-map-card__pin" aria-hidden="true">
               <span className="cmg-pin-ring" />
               <MapPin width={18} height={18} />
             </div>
-
             <div className="cmg-map-card__foot">
               <p className="!m-0 !text-[11px] !font-extrabold !uppercase !tracking-[.16em] !text-[color-mix(in_srgb,var(--template-on-primary)_70%,transparent)]">
                 {latitude.toFixed(4)}, {longitude.toFixed(4)}
               </p>
-              <a
-                href={site.address.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cmg-map-card__cta"
-              >
+              <a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="cmg-map-card__cta">
                 <span>Open in Google Maps</span>
                 <ArrowUpRight width={16} height={16} aria-hidden="true" />
               </a>
             </div>
           </div>
-        </div>
+        */}
 
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 reveal">
           <Link
