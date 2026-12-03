@@ -39,8 +39,8 @@ function GoogleCalendarMark({ className = "" }) {
  * `image` and `booking` are per-profile and deliberately not read from `site.rcic`:
  * they belong to whichever consultant this block is rendering, so a caller passing
  * its own `profile` must pass its own headshot and its own booking link rather than
- * inheriting this one. The image is 4:5 (900×1125), which is the frame the left rail
- * crops to.
+ * inheriting this one. The default profile reuses the original 900×1040 photo crop
+ * shown in the hero card.
  */
 export const LICENSED_RCIC_PROFILE = {
   name: site.rcic.consultant.nameWithCredential,
@@ -49,10 +49,10 @@ export const LICENSED_RCIC_PROFILE = {
   role: site.rcic.consultant.role,
   profileUrl: site.rcic.profileUrl,
   image: {
-    src: "/images/team/pankaj-khanna.webp",
+    src: "/images/hero/pankaj-khanna-rcic.jpg",
     alt: "Pankaj Khanna, Regulated Canadian Immigration Consultant in Brampton, Ontario",
     width: 900,
-    height: 1125,
+    height: 1040,
   },
   // Sits beside the general "Book a consultation" CTA as a profile-specific
   // booking option. The left arrow points back at the button, which is what

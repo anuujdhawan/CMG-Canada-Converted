@@ -7,7 +7,7 @@ import HeroPankajPhotoCard from "./HeroPankajPhotoCard";
 import PnpDrawCard from "./PnpDrawCard";
 import { site } from "@/config/site";
 
-const AUTOPLAY_MS = 5000;
+const AUTOPLAY_MS = 8000;
 
 export default function HeroProofCardCarouselClient({ ariaLabel = "Commonwealth Migration Group highlights", initialPnpDraws, initialCardIndex = 0, pagePath = "/" }) {
   const showExpressEntry = pagePath === "/" || pagePath === "/immigration-draws" || /express-entry/.test(pagePath);

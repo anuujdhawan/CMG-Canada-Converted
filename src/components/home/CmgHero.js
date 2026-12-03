@@ -81,7 +81,7 @@ export default function CmgHero({
           ) : null}
           {trustContent ? <div className={trustClassName}>{trustContent}</div> : null}
         </div>
-        <div className="hero-visual self-start relative w-full min-h-[530px] max-[880px]:static max-[880px]:min-h-0 max-[880px]:mt-[26px] reveal in">
+        <div className="hero-visual self-start relative w-full min-h-[530px] min-[881px]:top-[68px] max-[880px]:static max-[880px]:min-h-0 max-[880px]:mt-[26px] reveal in">
           <HeroProofCardCarousel pagePath={pagePath} ariaLabel={ariaLabel} initialCardIndex={initialCardIndex} />
         </div>
       </div>
