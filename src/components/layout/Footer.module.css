@@ -73,21 +73,15 @@
   display: flex;
   width: 100%;
   max-width: 390px;
-  min-height: 6.6rem;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--brand-border) 80%, #fff);
   border-radius: 0.8rem;
-  background: #fff;
-  box-shadow: 0 5px 16px color-mix(in srgb, var(--brand-navy-dark) 8%, transparent);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  background: transparent;
+  transition: transform 180ms ease;
 }
 
 .directoryBadgeLink:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--brand-primary) 30%, var(--brand-border));
-  box-shadow: 0 9px 20px color-mix(in srgb, var(--brand-navy-dark) 12%, transparent);
 }
 
 .directoryBadgeLink:focus-visible {
@@ -99,6 +93,7 @@
   display: block;
   width: 100%;
   height: 6.35rem;
+  border-radius: 0.8rem;
   object-fit: contain;
 }
 
@@ -157,7 +152,7 @@
   }
 
   .directoryBadgeLink {
-    min-height: 6.1rem;
+    max-width: 360px;
   }
 
   .directoryBadgeImage {
@@ -170,7 +165,4 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .directoryBadgeLink {
-    max-width: 360px;
-  }
 }
