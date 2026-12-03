@@ -79,13 +79,31 @@ export const site = {
     },
   },
 
-  // ---- Third-party listings -------------------------------------------
-  // A commercial directory listing for the practice, not a regulator record.
-  // Keep it visibly distinct from `rcic.profileUrl` wherever both appear.
-  listings: {
-    licensedImmigration:
-      "https://licensedimmigration.ca/listing/commonwealth-migration-group-brampton/",
-  },
+  // ---- Third-party directory listings --------------------------------
+  // Keep directory profiles separate from the CICC public-register record.
+  // Add future directory profiles here; the homepage section renders this list.
+  listings: [
+    {
+      id: "licensed-immigration",
+      name: "LicensedImmigration.ca",
+      category: "Independent immigration directory",
+      detail: "Our Brampton business profile",
+      href: "https://licensedimmigration.ca/listing/commonwealth-migration-group-brampton/",
+      image: "/images/listings/licensedimmigration.png",
+      imagePosition: "center",
+    },
+    {
+      id: "best-rated-company",
+      name: "Best Rated Company",
+      category: "Business directory profile",
+      detail: "Our profile on BestRated.company",
+      href: "https://bestrated.company/ca/immigration-consultants/online/#co-commonwealth-migration-group",
+      image: "/images/listings/best-rated-company.png",
+      // This supplied artwork carries an old .co.uk footer. Keep the brand
+      // mark and tagline visible while cropping that footer from the card.
+      imagePosition: "top",
+    },
+  ],
 
   // ---- Assets ---------------------------------------------------------
   logos: {

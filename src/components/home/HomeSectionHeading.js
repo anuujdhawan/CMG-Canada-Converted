@@ -12,6 +12,7 @@ export default function HomeSectionHeading({
   lead,
   className = "",
   titleClassName = "",
+  titleId,
 }) {
   const isDarkBand = className.includes("pathways-section-head");
   return (
@@ -23,6 +24,7 @@ export default function HomeSectionHeading({
           </p>
         )}
         <h2
+          id={titleId}
           className={`max-w-[760px] ${isDarkBand ? "!text-[var(--template-on-primary)] !text-[clamp(34px,1.9rem+3.2vw,56px)] !leading-[1.04] [text-shadow:0_2px_18px_color-mix(in_srgb,var(--cmg-template-deep-surface)_36%,transparent)] max-[880px]:!text-[clamp(32px,5.2vw,40px)] max-[620px]:!text-[clamp(31px,8.6vw,36px)]" : ""} ${titleClassName}`.trim()}
         >
           {title}

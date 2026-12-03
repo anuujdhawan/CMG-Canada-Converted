@@ -33,6 +33,7 @@ import TemplateMotion from "./TemplateMotion";
 import FaqSection from "@/components/sections/FaqSection";
 import { getPageFaqs } from "@/lib/faqs";
 import HomeSectionHeading from "./HomeSectionHeading";
+import HomepageDirectoryListings from "./HomepageDirectoryListings";
 import HomepageBenefits from "./HomepageBenefits";
 import HomepageReviews from "./HomepageReviews";
 import HomepageDraws from "./HomepageDraws";
@@ -170,9 +171,8 @@ export default function ReferenceHomepage({ page, heroData }) {
 
       {/* Directly under the hero: this is the first thing a visitor meets after
           scrolling, so the licensed consultant leads the page rather than
-          appearing eight sections further down. The directory listing is only
-          requested here, not on the other pages using the shared card. */}
-      <ConsultantProfileSection showLicensedImmigrationListing />
+          appearing eight sections further down. */}
+      <ConsultantProfileSection />
 
       <section className="section relative z-[1] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16" id="pathways">
         <div className="section-inner mx-auto w-[var(--container)]" id="services">
@@ -195,6 +195,7 @@ export default function ReferenceHomepage({ page, heroData }) {
       <HomepageBenefits />
 
       <HomepageReviews />
+      <HomepageDirectoryListings />
 
       <section className="section relative z-[1] bg-[var(--secondary)] py-[104px] max-[620px]:py-[75px] dark" id="refusals">
         <div className="section-inner mx-auto w-[var(--container)] refusal-layout grid !grid-cols-[.54fr_1fr] max-[880px]:!grid-cols-1 items-center gap-[55px] max-[880px]:gap-8"><div className="refusal-copy reveal"><p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-['']">When an application is refused</p><h2 className="max-w-[690px] !text-[clamp(32px,1.8rem+2.4vw,50px)] max-[880px]:!text-[clamp(30px,5.2vw,40px)] max-[620px]:!text-[clamp(29px,8.6vw,35px)] !leading-[1.02]">Understand the refusal and review possible next steps</h2><p className="!mt-5 !max-w-[570px] !text-[15px] !leading-[1.8]">Bring the decision letter and the documents you submitted so we can review the reasons, deadlines and possible next steps. We refer Federal Court judicial review matters to immigration lawyers.</p><div className="quote mt-7 border-l-0 border-t p-[20px_0_0] text-[24px] font-semibold italic leading-[1.25]"><TemplateLink path="/blog/restore-status-canada-worker-student" className="underline underline-offset-4">Read the guide to restoring status</TemplateLink></div></div><div className="refusal-grid grid grid-cols-2 max-[620px]:!grid-cols-1 gap-[15px]">{[["Visitor visa refusals", "Review the refusal reasons, travel plans, funding and supporting records.", MapPin], ["Study permit refusals", "Check the study plan, funding evidence and how the program fits your history.", BookOpenCheck], ["Sponsorship refusals", "Review the relationship evidence and eligibility requirements raised in the decision.", HeartHandshake], ["Procedural fairness letters", "Identify the concerns and deadline, then organize a response to each point.", Timer]].map(([title, description, Icon], index) => <article className="refusal-card min-h-0 p-6 rounded-[18px] reveal bg-[color-mix(in_srgb,var(--template-on-primary)_7%,transparent)] border-[color-mix(in_srgb,var(--template-on-primary)_14%,transparent)]" key={title} style={{ "--delay": `${index * 60}ms` }}><IconBox icon={Icon} /><h3 className="!m-[9px_0_8px] !text-[19px] text-[var(--ink)] !font-extrabold !leading-[1.25] tracking-normal">{title}</h3><p className="!m-0 !text-[14px] !leading-[1.65]">{description}</p></article>)}</div></div>
@@ -299,7 +300,18 @@ export default function ReferenceHomepage({ page, heroData }) {
         faqs={getPageFaqs(page)}
       />
 
-      <section className="cta-section bg-[linear-gradient(125deg,var(--primary),color-mix(in_srgb,var(--primary)_38%,var(--cmg-dark-secondary)))] text-[var(--template-on-primary)] py-[72px] max-[620px]:!py-[12px_0_75px]" id="consultation"><div className="cta-shell flex items-center justify-between w-[var(--container)] gap-10 mx-auto p-0 rounded-none bg-transparent max-[620px]:!flex-col max-[620px]:!items-stretch max-[620px]:!gap-6 max-[620px]:!p-[31px_25px]"><div className="reveal"><h2 className="!text-[clamp(30px,1.8rem+2.2vw,46px)] max-[880px]:!text-[clamp(30px,5.2vw,40px)] max-[620px]:!text-[clamp(29px,8.6vw,35px)] !leading-none !text-[var(--template-on-primary)]">Talk to a licensed immigration consultant</h2><p className="!mt-[12px] max-w-[650px] !text-[16px] !text-[color-mix(in_srgb,var(--template-on-primary)_80%,transparent)]">Meet with Pankaj Khanna, RCIC, in Brampton or online to discuss your situation and possible next steps.</p></div><TemplateLink path={site.ctas.primary.href} className="btn reveal !flex-none !px-6 !py-[17px] max-[620px]:!w-full bg-[var(--template-on-primary)] text-[var(--cmg-dark-secondary)] hover:bg-[var(--cmg-dark-secondary)] hover:text-[var(--template-on-primary)]">Book a Consultation <ArrowUpRight width="19" height="19" aria-hidden="true" /></TemplateLink></div><p className="cmg-cta-fineprint !mt-[22px] !mb-0 !max-w-[1000px] !text-[12px] !leading-[1.7] !text-[color-mix(in_srgb,var(--template-on-primary)_78%,transparent)]">Information on this site is general and is not legal advice. {site.name.replace(/\.$/, "")} does not guarantee any visa, permit or PR approval; all decisions are made by IRCC and other government authorities. Page reviewed by {site.rcic.consultant.name}, RCIC ({site.rcic.number}){updatedLabel ? ` · Updated ${updatedLabel}` : ""}.</p></section>
+      <section className="cta-section border-b border-[color-mix(in_srgb,#f7f8fb_12%,transparent)] bg-[var(--cmg-template-nav-surface)] text-[var(--template-on-primary)] py-[72px] max-[620px]:!py-[12px_0_75px]" id="consultation">
+        <div className="cta-shell flex items-center justify-between w-[var(--container)] gap-10 mx-auto p-0 rounded-none bg-transparent max-[620px]:!flex-col max-[620px]:!items-stretch max-[620px]:!gap-6 max-[620px]:!p-[31px_25px]">
+          <div className="reveal">
+            <h2 className="!text-[clamp(30px,1.8rem+2.2vw,46px)] max-[880px]:!text-[clamp(30px,5.2vw,40px)] max-[620px]:!text-[clamp(29px,8.6vw,35px)] !leading-none !text-[var(--template-on-primary)]">Talk to a licensed immigration consultant</h2>
+            <p className="!mt-[12px] max-w-[650px] !text-[16px] !text-[color-mix(in_srgb,var(--template-on-primary)_80%,transparent)]">Meet with Pankaj Khanna, RCIC, in Brampton or online to discuss your situation and possible next steps.</p>
+          </div>
+          <TemplateLink path={site.ctas.primary.href} className="btn reveal !flex-none !px-6 !py-[17px] max-[620px]:!w-full bg-[var(--template-on-primary)] text-[var(--cmg-dark-secondary)] hover:bg-[var(--cmg-dark-secondary)] hover:text-[var(--template-on-primary)]">Book a Consultation <ArrowUpRight width="19" height="19" aria-hidden="true" /></TemplateLink>
+        </div>
+        <div className="mx-auto mt-[22px] w-[var(--container)] max-[620px]:box-border max-[620px]:!px-[25px]">
+          <p className="cmg-cta-fineprint !m-0 !max-w-[1000px] !text-[12px] !leading-[1.7] !text-[color-mix(in_srgb,var(--template-on-primary)_78%,transparent)]">Information on this site is general and is not legal advice. {site.name.replace(/\.$/, "")} does not guarantee any visa, permit or PR approval; all decisions are made by IRCC and other government authorities. Page reviewed by {site.rcic.consultant.name}, RCIC ({site.rcic.number}){updatedLabel ? ` · Updated ${updatedLabel}` : ""}.</p>
+        </div>
+      </section>
     </div>
   );
 }

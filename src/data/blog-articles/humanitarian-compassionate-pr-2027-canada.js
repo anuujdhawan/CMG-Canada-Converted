@@ -50,6 +50,14 @@ const article = {
         "IRCC announced a separate two-year measure to process up to 115,000 protected persons and their eligible in-Canada dependants in 2026 and 2027. Do not add that figure to the H&C total or assume that one category’s instructions apply to the other. The application status and official record for each person matter.",
         "This distinction can be hard to follow when several announcements arrive together. Start with the decision or status that applies to your own file, then compare it with IRCC’s description of the named cohort. A similar timeline or hardship does not make two immigration categories interchangeable.",
       ],
+      table: {
+        caption: "Two separate 2026–2027 permanent-residence cohorts",
+        columns: ["Measure", "Who the announcement names", "What a person should check"],
+        rows: [
+          ["H&C measure", "People already found eligible for permanent residence on humanitarian and compassionate grounds; up to 12,600 people.", "The wording of the H&C decision or IRCC correspondence on the existing file."],
+          ["Protected-person initiative", "Permanent-residence applications from up to 115,000 eligible protected persons and their in-Canada dependants over two years.", "Whether the person has protected-person status and a PR application under that separate process."],
+        ],
+      },
     },
     {
       id: "what-brampton-applicants-should-know",

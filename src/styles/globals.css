@@ -3765,6 +3765,21 @@ html[data-theme="light"] .cmg-template-home .hero-copy .btn-secondary {
   color: var(--template-on-primary);
   text-decoration-color: var(--primary);
 }
+@media (max-width: 880px) {
+  .cmg-template-home .cmg-hero-trust {
+    padding: 14px 16px;
+    border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--bg) 24%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .cmg-template-home .cmg-hero-trust li,
+  .cmg-template-home .cmg-hero-trust a {
+    color: var(--ink);
+  }
+}
 .cmg-template-home .cmg-hero-text-action {
   color: color-mix(in srgb, var(--template-on-primary) 82%, transparent);
   text-decoration: none;

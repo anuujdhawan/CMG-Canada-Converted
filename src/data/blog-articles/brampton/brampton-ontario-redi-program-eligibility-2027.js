@@ -29,6 +29,7 @@ const article = {
       body: [
         "Ontario’s current REDI page lists six partner communities or regions: Greater Sudbury/Grand Sudbury, Kenora District, Nipissing District, Rainy River District, Renfrew County and Thunder Bay. The 2026–2027 initiative is scheduled to run through the end of 2027.",
         "The province describes the initiative as a way to help selected regional communities attract skilled workers and address local labour needs. Community boundaries matter. Where Ontario refers to a geographic boundary, it uses the census division defined by Statistics Canada, so a job title or nearby city name is not enough to establish that a worksite falls inside a participating area.",
+        "Brampton is in Peel, within the Greater Toronto Area. Ontario says its 2026 REDI community invitation went to places outside the GTA, and Peel is not one of the six named partners. A Brampton home address or a nearby employer therefore cannot turn a job into a REDI position; the participating region and actual worksite must match.",
         "Before relying on a posting, ask for the full work address, the employer’s legal name and the actual duties. Compare those facts with Ontario’s current OINP guidance and the participating region’s geography. A remote-work arrangement can also raise location questions; do not assume that an employer’s head office determines where the job is based.",
       ],
       table: {

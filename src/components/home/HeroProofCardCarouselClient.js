@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import ExpressEntryDrawCard from "./ExpressEntryDrawCard";
 import HeroProofCard from "./HeroProofCard";
+import HeroPankajPhotoCard from "./HeroPankajPhotoCard";
 import PnpDrawCard from "./PnpDrawCard";
+import { site } from "@/config/site";
 
 const AUTOPLAY_MS = 5000;
 
@@ -13,6 +15,7 @@ export default function HeroProofCardCarouselClient({ ariaLabel = "Commonwealth 
   const showPnp = !isOinpGuide && (pagePath === "/" || pagePath === "/pnp-draws" || /pnp|provincial-nominee/.test(pagePath));
   const cards = [
     { Component: HeroProofCard, label: "Track record" },
+    { Component: HeroPankajPhotoCard, label: `${site.rcic.consultant.nameWithCredential} portrait` },
     ...(showExpressEntry ? [{ Component: ExpressEntryDrawCard, label: "Latest Express Entry draw" }] : []),
     ...(showPnp ? [{ Component: PnpDrawCard, label: "PNP highlights" }] : []),
   ];

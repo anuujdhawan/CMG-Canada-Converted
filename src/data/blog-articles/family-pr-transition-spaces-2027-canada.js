@@ -1,9 +1,10 @@
 const article = {
   slug: "family-pr-transition-spaces-2027-canada",
   quickAnswer:
-    "IRCC’s 2027 measure aims to process permanent-residence applications for up to 45,000 spouses, common-law partners and dependent children of Canadian citizens or permanent residents already living in Canada. It is not a new sponsorship pathway. The announcement says people in the named cohort do not need to contact IRCC just to be processed under the additional spaces.",
+    "IRCC’s 2027 measure names up to 45,000 spouses, common-law partners and dependent children of Canadian citizens or permanent residents who live in Canada. The figure counts people, not separate applications, and the announcement describes additional processing of existing files rather than a new sponsorship pathway.",
   keyTakeaways: [
-    "The time-limited 2027 measure names up to 45,000 spouses, partners and dependent children of Canadians and permanent residents living in Canada.",
+    "IRCC named up to 45,000 people: spouses, common-law partners and dependent children of Canadian citizens or permanent residents living in Canada.",
+    "The 45,000 figure is a count of people, not a promise to approve 45,000 separate applications.",
     "IRCC describes the cohort as people who have already applied for permanent residence and are awaiting a final decision.",
     "The measure does not open a new sponsorship program or guarantee permanent residence to every applicant.",
     "IRCC says its goal is to bring spouse or partner class processing closer to 12 months for cases destined outside Quebec; this is a goal, not an individual promise.",
@@ -14,7 +15,8 @@ const article = {
       id: "what-the-45000-measure-is",
       heading: "What are the 45,000 family PR spaces announced for 2027?",
       body: [
-        "In November 2026, IRCC described a time-limited measure that aims to process permanent-residence applications for up to 45,000 spouses, common-law partners and dependent children of Canadian citizens or permanent residents already living in Canada. The measure is part of the government’s broader plan to transition defined groups already connected to Canada.",
+        "In November 2026, IRCC described additional 2027 space to process permanent-residence applications for up to 45,000 spouses, common-law partners and dependent children of Canadian citizens or permanent residents living in Canada. The wording identifies the sponsors as living in Canada; it does not say that every sponsored relative must also be physically in Canada.",
+        "The announcement counts people, not application files. A single family file can include more than one applicant, so the 45,000 figure should not be read as 45,000 separate sponsorship applications or as an individual place number.",
         "For families waiting on a decision, the word “up to” matters. The announcement creates additional space for a named group; it does not say every applicant will receive permanent residence, nor does it publish a personal decision date for each file. A headline can give a family context, but only IRCC’s communication about an individual application tells them what to do next.",
         "IRCC’s broader description says the measure is intended for applications already submitted and awaiting a final decision. It is not a new sponsorship intake, a separate application form or a shortcut around the ordinary eligibility and admissibility rules.",
       ],
@@ -36,7 +38,7 @@ const article = {
         items: [
           "Spouses and common-law partners.",
           "Dependent children.",
-          "Canadian citizens or permanent residents already living in Canada.",
+          "Canadian citizens or permanent residents who live in Canada; the announcement does not state that every sponsored relative must also live here.",
           "Permanent-residence files already submitted and awaiting a final decision under the described measure.",
         ],
       },
@@ -130,7 +132,7 @@ const article = {
     },
     {
       question: "Does the family applicant need to live in Canada?",
-      answer: "The public announcement names spouses, common-law partners and dependent children of Canadian citizens or permanent residents already living in Canada. IRCC’s broader description refers to existing PR applications awaiting a final decision. Check the current program rules and your file details rather than inferring a new residence test from the headline.",
+      answer: "In the announcement’s wording, “living in Canada” describes the Canadian citizen or permanent-resident sponsor. It does not say that every sponsored spouse, partner or child must also be physically in Canada. The measure concerns existing PR processing; check the rules for the specific family class and application rather than inferring a new residence test from the headline.",
     },
     {
       question: "Can someone submit a new application and ask to be included?",
@@ -157,6 +159,7 @@ const article = {
   sourcesHeading: "Official sources",
   sources: [
     { label: "IRCC — Details of the 2027 time-limited transition measure", url: "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/minister-metlege-diab-highlights-how-canada-is-working-with-provinces-and-territories-to-support-worker-retention.html" },
+    { label: "IRCC — 2027–2029 plan and time-limited family measure", url: "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/building-a-stronger-canada-through-a-well-managed-predictable-immigration-system.html" },
     { label: "IRCC — Managing a responsive and predictable immigration system", url: "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/measures.html" },
     { label: "IRCC — Sponsor your spouse, partner or child", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/family-sponsorship/spouse-partner-children.html" },
     { label: "IRCC — Check application processing times", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html" },

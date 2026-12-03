@@ -4,6 +4,7 @@ import { site } from "@/config/site";
 import { currentPagePath } from "@/config/pageRoutes";
 import HomeSectionHeading from "./HomeSectionHeading";
 import HomepageMapEmbed from "./HomepageMapEmbed";
+import HomepageOfficeGallery from "./HomepageOfficeGallery";
 
 const href = (path) => currentPagePath(path);
 
@@ -97,6 +98,8 @@ export default function HomepageOffice() {
 
           <HomepageMapEmbed />
         </div>
+
+        <HomepageOfficeGallery />
 
         {/*
           Previous photo-based map card, kept for easy reversal.

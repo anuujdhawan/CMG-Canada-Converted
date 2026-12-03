@@ -55,7 +55,7 @@ const article = {
       heading: "Which humanitarian and family applications are included?",
       body: [
         "IRCC also set out specific additional spaces for people waiting under the Hong Kong permanent residence pathways and the Ukraine Family Reunification Pathway. The Hong Kong pathways stopped accepting new applications on August 31, 2026. The Ukraine pathway stopped accepting applications in October 2024. The measure aims to process remaining applications in 2027; it does not reopen either pathway.",
-        "The same release refers to up to 12,600 people already found eligible for permanent residence on humanitarian and compassionate grounds, and up to 45,000 spouses, common-law partners and dependent children of Canadian citizens or permanent residents living in Canada. The common thread is that these are defined groups with an existing basis for processing, not a general family sponsorship intake.",
+        "The same release refers to up to 12,600 people already found eligible for permanent residence on humanitarian and compassionate grounds, and additional processing for up to 45,000 spouses, common-law partners and dependent children of Canadian citizens or permanent residents living in Canada. The 45,000 figure counts people, not separate application files; the wording identifies the Canadian or permanent-resident sponsors as living in Canada.",
         "For people in those cohorts, the government says there is no need to contact IRCC just to have an application processed under the additional space. That is a useful point to remember if someone offers to speed things up for a fee. Keep using the official account and contact details associated with the existing application.",
       ],
       table: {
@@ -66,7 +66,7 @@ const article = {
           ["Hong Kong pathway applicants", "Space to process remaining applications; up to 32,000 admissions expected."],
           ["Ukraine Family Reunification Pathway applicants", "Space to process remaining applications; up to 18,800 admissions expected."],
           ["People already eligible on humanitarian and compassionate grounds", "Additional space for up to 12,600 people."],
-          ["Spouses, partners and dependent children in Canada", "Additional space for up to 45,000 family members of Canadian citizens or permanent residents."],
+          ["Spouses, partners and dependent children of Canadians or permanent residents living in Canada", "Additional space for processing existing family PR applications, covering up to 45,000 people."],
         ],
       },
     },
@@ -131,8 +131,8 @@ const article = {
     { question: "How can applicants avoid scams related to the 2027 measure?", answer: "Treat promises of guaranteed selection or paid access as warning signs. Use IRCC and provincial government pages for instructions, keep your existing application information current and do not send money to someone claiming to control a nomination allocation." },
   ],
   related: [
-    { href: "/blog/canada-pr-pathways-2026", label: "Canada PR pathways", note: "Compare routes that are currently available to applicants." },
-    { href: "/blog/provincial-nominee-program-canada-2026", label: "Provincial nominee programs", note: "Check the province-specific streams and their requirements." },
+    { href: "/blog/humanitarian-compassionate-pr-2027-canada", label: "2027 H&C PR measure", note: "See who the 12,600-person cohort includes and what a pending file means." },
+    { href: "/blog/family-pr-transition-spaces-2027-canada", label: "2027 family PR measure", note: "Understand who the 45,000-person cohort names and what the number means." },
     { href: "/blog/canada-immigration-levels-plan-2027-2029", label: "2027–2029 Immigration Levels Plan", note: "See how the time-limited measures fit beside the annual targets." },
   ],
   sourcesHeading: "Official sources",

@@ -96,7 +96,7 @@ export const LICENSED_RCIC_PROFILE = {
   ],
 };
 
-export default function ConsultantProfileSection({ profile = LICENSED_RCIC_PROFILE, id = "licensed-rcic", className = "", showLicensedImmigrationListing = false }) {
+export default function ConsultantProfileSection({ profile = LICENSED_RCIC_PROFILE, id = "licensed-rcic", className = "" }) {
   const titleId = `${id}-title`;
   const expertiseId = `${id}-expertise`;
   const booking = profile.booking;
@@ -136,27 +136,11 @@ export default function ConsultantProfileSection({ profile = LICENSED_RCIC_PROFI
                   regulator's own record. Colour goes on the inner span because
                   `.cmg-template-home a { color: inherit }` is unlayered and wins
                   over text-colour utilities on the <a> itself. */}
-              <div className="mt-3 grid gap-2 border-t border-template-border pt-3">
+              <div className="mt-3 border-t border-template-border pt-3">
                 <a href={profile.profileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[.06em] no-underline">
                   <span className="text-template-primary underline underline-offset-2">Verify on the CICC register</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-template-primary" aria-hidden="true" />
                 </a>
-                {/* Third-party directory listing, deliberately separate from the
-                    regulator record above. Opt-in per page so the shared card
-                    does not put the listing on every service and location page. */}
-                {showLicensedImmigrationListing ? (
-                  <a
-                    href={site.listings.licensedImmigration}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-start gap-1.5 text-[10px] font-bold leading-[1.35] no-underline"
-                  >
-                    {/* Colour on the inner span: `.cmg-template-home a { color: inherit }`
-                        is unlayered and beats text-colour utilities on the <a>. */}
-                    <span className="text-left text-template-muted underline underline-offset-2 transition-colors group-hover:text-template-primary">View our profile on LicensedImmigration.ca</span>
-                    <ArrowUpRight className="mt-px h-3.5 w-3.5 shrink-0 text-template-primary" aria-hidden="true" />
-                  </a>
-                ) : null}
               </div>
             </div>
           </div>
