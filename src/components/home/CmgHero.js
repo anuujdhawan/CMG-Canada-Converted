@@ -12,7 +12,7 @@ const HERO_LAYOUT_CLASSES = "hero-layout relative z-[1] grid grid-cols-[minmax(0
 const HERO_COPY_CLASSES = "hero-copy relative z-[2] min-w-0 max-[880px]:w-full text-[var(--template-on-primary)] reveal in";
 const HERO_TITLE_CLASSES = "max-w-[790px] max-[1120px]:!text-[clamp(36px,4.2vw,48px)] max-[620px]:!text-[clamp(24px,6.7vw,28px)] max-[1023.98px]:text-center max-[1023.98px]:mx-auto text-[clamp(42px,2.2rem+3.4vw,66px)] font-semibold max-[620px]:!font-extrabold leading-[1.04] tracking-[-.03em] text-[var(--template-on-primary)] [text-shadow:0_2px_18px_color-mix(in_srgb,var(--cmg-template-deep-surface)_42%,transparent),0_1px_2px_color-mix(in_srgb,var(--cmg-template-deep-surface)_55%,transparent)] text-[var(--ink)]";
 const HERO_LEAD_CLASSES = "lead max-w-[680px] max-[1023.98px]:text-center max-[1023.98px]:mx-auto !mt-6 text-[color-mix(in_srgb,var(--template-on-primary)_82%,transparent)] [text-shadow:0_1px_10px_color-mix(in_srgb,var(--cmg-template-deep-surface)_48%,transparent)] text-[17px] leading-[1.8] max-[620px]:text-[15px]";
-const HERO_LEAD_SECONDARY_CLASSES = HERO_LEAD_CLASSES.replace("!mt-6", "!mt-[14px]");
+const HERO_LEAD_SECONDARY_CLASSES = HERO_LEAD_CLASSES.replace("!mt-6", "!mt-0");
 const HERO_ACTION_BASE = "inline-flex items-center justify-center gap-[9px] min-h-12 border border-transparent rounded-[12px] px-5 py-[13px] font-extrabold text-[13px] leading-none transition-[transform,background,border-color,color] duration-[200ms] ease-[ease] hover:translate-y-[-2px]";
 
 function HeroAction({ action, variant }) {

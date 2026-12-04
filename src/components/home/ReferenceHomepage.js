@@ -130,7 +130,7 @@ export default function ReferenceHomepage({ page, heroData }) {
         eyebrow="Brampton office · Online consultations across Canada and worldwide"
         title={heroTitle}
         lead={heroLead}
-        leadSecondary={`Every application is represented and submitted by Regulated Canadian Immigration Consultant ${site.rcic.consultant.name} (licence ${site.rcic.number}). We help with permanent residence, Express Entry, provincial nominee programs, work and study permits, family sponsorship, visitor visas and refused applications.`}
+        leadSecondary="We help with permanent residence through Express Entry and Provincial Nominee Programs (PNP), work and study permits, family sponsorship, visitor visas, and new applications after a refusal."
         primaryAction={{
           href: href(site.ctas.primary.href),
           label: "Book a consultation",

@@ -73,16 +73,16 @@ export function normalizePageTitle(title) {
  * Keep search snippets and social descriptions concise without cutting a
  * sentence in the middle when a source description is unusually long.
  */
-export function normalizeMetaDescription(description) {
+export function normalizeMetaDescription(description, maxLength = DESCRIPTION_LIMIT) {
   const value = String(description || "").replace(/\s+/g, " ").trim();
-  if (value.length <= DESCRIPTION_LIMIT) return value;
+  if (value.length <= maxLength) return value;
 
   const clipped = value
-    .slice(0, DESCRIPTION_LIMIT - 1)
+    .slice(0, maxLength - 1)
     .replace(/\s+\S*$/, "")
     .replace(/[,:;–—-]\s*$/, "")
     .trim();
-  return clipped ? `${clipped}…` : `${value.slice(0, DESCRIPTION_LIMIT - 1)}…`;
+  return clipped ? `${clipped}…` : `${value.slice(0, maxLength - 1)}…`;
 }
 
 /**
@@ -126,12 +126,13 @@ export function buildMetadata({
   image,
   openGraphTitle,
   openGraphDescription,
+  descriptionMaxLength = DESCRIPTION_LIMIT,
 } = {}) {
   const resolvedTitle = title || site.meta.defaultTitle;
-  const resolvedDescription = normalizeMetaDescription(description || site.meta.defaultDescription);
+  const resolvedDescription = normalizeMetaDescription(description || site.meta.defaultDescription, descriptionMaxLength);
   const pageTitle = normalizePageTitle(resolvedTitle);
   const socialTitle = normalizePageTitle(openGraphTitle || resolvedTitle);
-  const socialDescription = normalizeMetaDescription(openGraphDescription || resolvedDescription);
+  const socialDescription = normalizeMetaDescription(openGraphDescription || resolvedDescription, descriptionMaxLength);
   const url = absoluteUrl(path);
   const requestedImage = typeof image === "string"
     ? { url: image }

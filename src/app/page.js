@@ -8,6 +8,7 @@ const page = attachClientFaqs(getPage("/"));
 export const metadata = buildMetadata({
   title: page?.seo?.title || page?.h1,
   description: page?.seo?.description,
+  descriptionMaxLength: 160,
   path: "/",
   keywords: page?.seo?.keywords,
   image: getPageShareImage(page),
