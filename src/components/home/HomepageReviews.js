@@ -139,10 +139,10 @@ export default function HomepageReviews() {
 
         <div className="cmg-google-reviews__summary reveal">
           <div className="cmg-google-reviews__brand">
-            <span className="cmg-google-reviews__mark"><GoogleMark size={27} /></span>
+            <span className="cmg-google-reviews__mark"><GoogleMark size={30} /></span>
             <span className="cmg-google-reviews__brand-copy">
               <strong>Google</strong>
-              <span>Business Profile reviews</span>
+              <span>Business Profile</span>
             </span>
           </div>
 
