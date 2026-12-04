@@ -1,23 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ExpressEntryDrawCard from "./ExpressEntryDrawCard";
+// import ExpressEntryDrawCard from "./ExpressEntryDrawCard";
 import HeroProofCard from "./HeroProofCard";
 import HeroPankajPhotoCard from "./HeroPankajPhotoCard";
-import PnpDrawCard from "./PnpDrawCard";
+// import PnpDrawCard from "./PnpDrawCard";
 import { site } from "@/config/site";
 
-const AUTOPLAY_MS = 8000;
+const AUTOPLAY_MS = 12000;
 
-export default function HeroProofCardCarouselClient({ ariaLabel = "Commonwealth Migration Group highlights", initialPnpDraws, initialCardIndex = 0, pagePath = "/" }) {
-  const showExpressEntry = pagePath === "/" || pagePath === "/immigration-draws" || /express-entry/.test(pagePath);
-  const isOinpGuide = pagePath === "/immigrate/ontario-pnp-oinp";
-  const showPnp = !isOinpGuide && (pagePath === "/" || pagePath === "/pnp-draws" || /pnp|provincial-nominee/.test(pagePath));
+export default function HeroProofCardCarouselClient({ ariaLabel = "Commonwealth Migration Group highlights", initialCardIndex = 0, pagePath = "/" }) {
+  // Draw cards are temporarily hidden from the carousel:
+  // const showExpressEntry = pagePath === "/" || pagePath === "/immigration-draws" || /express-entry/.test(pagePath);
+  // const isOinpGuide = pagePath === "/immigrate/ontario-pnp-oinp";
+  // const showPnp = !isOinpGuide && (pagePath === "/" || pagePath === "/pnp-draws" || /pnp|provincial-nominee/.test(pagePath));
   const cards = [
     { Component: HeroProofCard, label: "Track record" },
     { Component: HeroPankajPhotoCard, label: `${site.rcic.consultant.nameWithCredential} portrait` },
-    ...(showExpressEntry ? [{ Component: ExpressEntryDrawCard, label: "Latest Express Entry draw" }] : []),
-    ...(showPnp ? [{ Component: PnpDrawCard, label: "PNP highlights" }] : []),
+    // ...(showExpressEntry ? [{ Component: ExpressEntryDrawCard, label: "Latest Express Entry draw" }] : []),
+    // ...(showPnp ? [{ Component: PnpDrawCard, label: "PNP highlights" }] : []),
   ];
   const [activeIndex, setActiveIndex] = useState(() => Math.max(0, Math.min(initialCardIndex, cards.length - 1)));
   const slideCount = cards.length;
@@ -49,7 +50,6 @@ export default function HeroProofCardCarouselClient({ ariaLabel = "Commonwealth 
             key={label}
           >
             <Card
-              {...(Card === PnpDrawCard ? { initialDraws: initialPnpDraws } : {})}
               {...(Card === HeroProofCard ? { pagePath } : {})}
               active={index === activeIndex}
             />
