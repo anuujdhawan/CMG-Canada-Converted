@@ -2917,6 +2917,39 @@ html[data-theme="light"] .cmg-template-home .visual-card__footer {
 html[data-theme="light"] .cmg-template-home .visual-card__footer strong {
   color: var(--cmg-light-ink);
 }
+/* Keep the proof card readable over the variable skyline in light mode. */
+html[data-theme="light"] .cmg-template-home .hero-visual .hero-proof-card {
+  background:
+    radial-gradient(220px 160px at 88% 12%, color-mix(in srgb, var(--cmg-light-primary) 5%, transparent), transparent 62%),
+    radial-gradient(280px 200px at 10% 100%, color-mix(in srgb, var(--cmg-light-primary) 3%, transparent), transparent 64%),
+    linear-gradient(135deg, color-mix(in srgb, var(--cmg-light-surface) 90%, transparent) 0%, color-mix(in srgb, var(--cmg-light-surface) 88%, transparent) 48%, color-mix(in srgb, var(--cmg-light-surface) 90%, transparent) 100%);
+}
+html[data-theme="light"] .cmg-template-home .hero-visual .hero-proof-card .hero-card-shell__watermark {
+  opacity: 0.12;
+}
+html[data-theme="light"] .cmg-template-home .hero-visual .hero-proof-card__review {
+  padding: 8px 10px 9px;
+  border: 1px solid color-mix(in srgb, var(--cmg-light-primary) 18%, var(--cmg-light-border));
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--cmg-light-surface) 94%, var(--cmg-light-primary) 6%);
+}
+html[data-theme="light"] .cmg-template-home .hero-visual .hero-proof-card__review .visual-card__section-label,
+html[data-theme="light"] .cmg-template-home .hero-visual .hero-proof-card__review li {
+  color: var(--cmg-light-ink) !important;
+  -webkit-text-fill-color: var(--cmg-light-ink) !important;
+}
+html[data-theme="light"] .cmg-template-home .hero-visual .hero-proof-card__review svg {
+  color: var(--cmg-light-primary) !important;
+}
+html[data-theme="light"] .cmg-template-home .hero-visual .hero-proof-card .visual-card__footer {
+  border-top-color: color-mix(in srgb, var(--cmg-light-ink) 20%, transparent) !important;
+}
+html[data-theme="light"] .cmg-template-home .hero-visual .hero-proof-card .visual-card__footer,
+html[data-theme="light"] .cmg-template-home .hero-visual .hero-proof-card .visual-card__footer > *,
+html[data-theme="light"] .cmg-template-home .hero-visual .hero-proof-card .visual-card__footer > a span {
+  color: var(--cmg-light-ink) !important;
+  -webkit-text-fill-color: var(--cmg-light-ink) !important;
+}
 @media (max-width: 768px) {
   .tool-input,
 .cmg-chatbot-search input,
