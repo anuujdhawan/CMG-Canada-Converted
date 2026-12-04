@@ -23,7 +23,10 @@ import { site } from "@/config/site";
 import { currentPagePath } from "@/config/pageRoutes";
 import CmgHero from "./CmgHero";
 import ConsultantProfileSection from "./ConsultantProfileSection";
-import PaymentTrustSection from "./PaymentTrustSection";
+// Payment and document-handling section — temporarily hidden from the homepage.
+// Keep the component for possible future reuse; restore it by uncommenting this
+// import and the render call below.
+// import PaymentTrustSection from "./PaymentTrustSection";
 // Client Success Gallery — temporarily disabled (not wanted on the site right
 // now). The component file is kept at ./LiveSuccessVideos.js for later reuse:
 // restore this import and the <LiveSuccessVideos /> call below to bring it back.
@@ -249,9 +252,8 @@ export default function ReferenceHomepage({ page, heroData }) {
 
       <HomepageServiceDetails />
 
-      {/* The payment and document-handling section follows the fee table, before
-          visitors reach the assessment, tools and final CTA. */}
-      <PaymentTrustSection />
+      {/* Temporarily hidden from the homepage; uncomment to restore later. */}
+      {/* <PaymentTrustSection /> */}
 
       <section className="section relative z-[1] bg-[var(--secondary)] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16 dark">
         <div className="section-inner mx-auto w-[var(--container)] eligibility-layout grid grid-cols-[1fr_.92fr] max-[880px]:grid-cols-1 items-center gap-[60px]">
