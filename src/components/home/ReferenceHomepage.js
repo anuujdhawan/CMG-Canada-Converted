@@ -143,11 +143,6 @@ export default function ReferenceHomepage({ page, heroData }) {
           icon: <Calculator className="max-[768px]:!h-[14px] max-[768px]:!w-[14px]" width={18} height={18} aria-hidden="true" />,
           className: "max-[768px]:!w-auto max-[768px]:!min-h-10 max-[768px]:!px-[18px] max-[768px]:!py-[9px] max-[768px]:!rounded-full max-[768px]:!text-[12.5px] max-[768px]:!bg-[color-mix(in_srgb,var(--template-on-primary)_8%,transparent)] max-[768px]:!border-[color-mix(in_srgb,var(--template-on-primary)_22%,transparent)] max-[768px]:!shadow-none max-[768px]:[&:hover]:!bg-[color-mix(in_srgb,var(--template-on-primary)_14%,transparent)] max-[768px]:[&:hover]:!border-[color-mix(in_srgb,var(--template-on-primary)_34%,transparent)] max-[768px]:[&:hover]:!transform-none max-[768px]:[&:focus-visible]:!bg-[color-mix(in_srgb,var(--template-on-primary)_14%,transparent)] max-[768px]:[&:focus-visible]:!border-[color-mix(in_srgb,var(--template-on-primary)_34%,transparent)] max-[768px]:[&:focus-visible]:!transform-none",
         }}
-        textAction={{
-          href: `https://wa.me/${site.phone.replace(/\D/g, "")}`,
-          label: `WhatsApp ${site.phone}`,
-          external: true,
-        }}
         trustContent={
           <ul className="cmg-hero-trust">
             <li>
