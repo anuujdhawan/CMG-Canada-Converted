@@ -91,6 +91,13 @@ import iec2027SeasonPreparation from "./iec-2027-season-preparation";
 import bcPnpNovember262026Invitations from "./bc-pnp-november-26-2026-invitations";
 import albertaAaipNovember2026Update from "./alberta-aaip-november-2026-update";
 import cbsaRabcTelephoneReportingDecember2026 from "./cbsa-rabc-telephone-reporting-december-2026";
+import ontarioWorkforcePriorityDecember12026Brampton from "./brampton/ontario-workforce-priority-december-1-2026-brampton";
+import canadaStudyPermitCap2027PalTalInstructions from "./canada-study-permit-cap-2027-pal-tal-instructions";
+import bcPnpDrawDecember32026 from "./bc-pnp-draw-december-3-2026";
+import manitobaMpnpDraw285December32026 from "./manitoba-mpnp-draw-285-december-3-2026";
+import albertaAaipDrawDecember12026 from "./alberta-aaip-draw-december-1-2026";
+import newBrunswickStrategicInitiativeResidencyDecember2026 from "./new-brunswick-strategic-initiative-residency-december-2026";
+import newfoundlandImmigrationDrawDecember12026 from "./newfoundland-immigration-draw-december-1-2026";
 
 /** Article bodies keyed by the slug used in `blog-research.js`. */
 export const BLOG_ARTICLES = {
@@ -117,6 +124,13 @@ export const BLOG_ARTICLES = {
   "bc-pnp-november-26-2026-invitations": bcPnpNovember262026Invitations,
   "alberta-aaip-november-2026-update": albertaAaipNovember2026Update,
   "cbsa-rabc-telephone-reporting-december-2026": cbsaRabcTelephoneReportingDecember2026,
+  "ontario-workforce-priority-december-1-2026-brampton": ontarioWorkforcePriorityDecember12026Brampton,
+  "canada-study-permit-cap-2027-pal-tal-instructions": canadaStudyPermitCap2027PalTalInstructions,
+  "bc-pnp-draw-december-3-2026": bcPnpDrawDecember32026,
+  "manitoba-mpnp-draw-285-december-3-2026": manitobaMpnpDraw285December32026,
+  "alberta-aaip-draw-december-1-2026": albertaAaipDrawDecember12026,
+  "new-brunswick-strategic-initiative-residency-december-2026": newBrunswickStrategicInitiativeResidencyDecember2026,
+  "newfoundland-immigration-draw-december-1-2026": newfoundlandImmigrationDrawDecember12026,
   "canada-immigration-levels-plan-2027-2029": canadaImmigrationLevelsPlan2027To2029,
   "express-entry-high-wage-crs-points-november-2026": expressEntryHighWageCrsPointsNovember2026,
   "canada-asylum-process-changes-november-2026": canadaAsylumProcessChangesNovember2026,

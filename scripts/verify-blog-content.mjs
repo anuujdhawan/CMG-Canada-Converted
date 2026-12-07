@@ -61,6 +61,9 @@ const OFFICIAL_DOMAINS = [
   "brampton.ca",
   "cbsa-asfc.gc.ca",
   "fct-cf.gc.ca",
+  "gazette.gc.ca",
+  "gnb.ca",
+  "gov.nl.ca",
 ];
 
 const failures = [];
