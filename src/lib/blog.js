@@ -587,15 +587,15 @@ const BLOG_IMAGE_BY_RESEARCH_SLUG = {
     socialType: "image/jpeg",
   },
   "how-to-choose-immigration-consultant-brampton": {
-    src: "/images/blog/brampton-immigration-consultant-maple-leaf-checklist.webp",
-    alt: "A red maple leaf and brass magnifying glass beside a checklist on a walnut desk",
-    socialSrc: "/images/blog/brampton-immigration-consultant-maple-leaf-checklist.jpg",
+    src: "/images/blog/brampton-immigration-consultant-checklist-canadian-flag.webp",
+    alt: "An immigration consultant points to a checklist with a large Canadian flag behind the desk",
+    socialSrc: "/images/blog/brampton-immigration-consultant-checklist-canadian-flag.jpg",
     socialType: "image/jpeg",
   },
   "canada-immigration-levels-plan-2027-2029": {
-    src: "/images/blog/canada-immigration-levels-plan-2027-2029-parliament-hill.webp",
-    alt: "Canada’s Parliament Hill and Peace Tower above the icy Ottawa River at dusk",
-    socialSrc: "/images/blog/canada-immigration-levels-plan-2027-2029-parliament-hill.jpg",
+    src: "/images/blog/canada-immigration-levels-plan-2027-2029-flag-parliament-hill.webp",
+    alt: "A large Canadian flag flies in front of the Peace Tower on Ottawa’s Parliament Hill",
+    socialSrc: "/images/blog/canada-immigration-levels-plan-2027-2029-flag-parliament-hill.jpg",
     socialType: "image/jpeg",
   },
   "express-entry-high-wage-crs-points-november-2026": {

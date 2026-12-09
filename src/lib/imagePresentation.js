@@ -1,8 +1,8 @@
 const FOCAL_POSITIONS = {
-  "brampton-immigration-consultant-maple-leaf-checklist.webp": "40% center",
+  "brampton-immigration-consultant-checklist-canadian-flag.webp": "center top",
   "businessman.webp": "center 14%",
   "businesswoman.webp": "center 18%",
-  "canada-immigration-levels-plan-2027-2029-parliament-hill.webp": "center top",
+  "canada-immigration-levels-plan-2027-2029-flag-parliament-hill.webp": "center 20%",
   "canada-status-restoration-application-documents.webp": "center 0%",
   "city-skyline.webp": "center 24%",
   "city-street.webp": "center 24%",

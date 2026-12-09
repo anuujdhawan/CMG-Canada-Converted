@@ -697,7 +697,6 @@ export default function BlogArticlePage({ post, article = null }) {
       <TemplateMotion />
 
       <BlogHero
-        backgroundImage={presentation ? { src: cover.src, alt: "", objectPosition: coverPosition } : undefined}
         showPortrait={presentation?.showPortrait}
         eyebrow={`${post.marketingLicensee ? `${post.marketingLicensee} · ` : ""}Resources · ${post.category}`}
         title={post.articleTitle || post.title}

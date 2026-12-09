@@ -68,10 +68,12 @@ These Pexels photographs were downloaded from the contributors’ photo pages an
 
 These editorial illustrations were generated with OpenAI ImageGen for the two 2027 blog posts below.
 
-- `canada-immigration-levels-plan-2027-2029-parliament-hill.webp` / `.jpg`: A wide winter blue hour view of Parliament Hill and the Peace Tower across the Ottawa River, illustrating the setting for federal immigration policy.
-- `brampton-immigration-consultant-maple-leaf-checklist.webp` / `.jpg`: A close editorial scene with a red sugar maple leaf, brass magnifier and checklist, illustrating how to verify a representative before hiring.
+- `canada-immigration-levels-plan-2027-2029-flag-parliament-hill.webp` / `.jpg`: A large Canadian flag flying in front of Ottawa’s Peace Tower, connecting the federal immigration plan to Parliament Hill.
+- `brampton-immigration-consultant-checklist-canadian-flag.webp` / `.jpg`: An illustrative document review beside a prominent Canadian flag, showing a checklist used to compare immigration consultants.
 
 Earlier cover assets:
 
+- `canada-immigration-levels-plan-2027-2029-parliament-hill.webp` / `.jpg`: A wide winter blue hour view of Parliament Hill and the Peace Tower across the Ottawa River, illustrating the setting for federal immigration policy.
+- `brampton-immigration-consultant-maple-leaf-checklist.webp` / `.jpg`: A close editorial scene with a red sugar maple leaf, brass magnifier and checklist, illustrating how to verify a representative before hiring.
 - `canada-immigration-levels-plan-2027-2029-flag-skyline.webp` / `.jpg`: Canadian flag, Toronto skyline and CN Tower at sunset; created to represent Canada’s 2027–2029 Immigration Levels Plan.
 - `how-to-choose-immigration-consultant-brampton-canadian-office.webp` / `.jpg`: An illustrative immigration consultation in a Canadian office with a Canadian flag and Toronto skyline; created for the Brampton consultant checklist.
