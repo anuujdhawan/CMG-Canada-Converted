@@ -115,7 +115,7 @@ const article = {
   related: [
     { href: "/blog/canada-immigration-scams-authorized-representative", label: "How to spot immigration advice scams", note: "Use a broader checklist to verify a paid representative." },
     { href: "/blog/canada-immigration-consulting-firms", label: "Questions to ask before signing", note: "Understand fees, scope and responsibilities before you hire help." },
-    { href: "/blog/immigration-consultant-brampton", label: "Choosing an immigration consultant in Brampton", note: "Compare local options using the official licence record." },
+    { href: "/blog/how-to-choose-immigration-consultant-brampton", label: "Choosing an immigration consultant in Brampton", note: "Compare local options using the official licence record." },
   ],
   sourcesHeading: "Official sources",
   sources: [

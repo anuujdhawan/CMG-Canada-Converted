@@ -129,7 +129,7 @@ const article = {
   related: [
     { href: "/blog/canada-pr-pathways-2026", label: "Canada PR pathways in 2026", note: "See which route may have led to an economic or non-economic PR decision." },
     { href: "/blog/canada-immigration-levels-plan-2027-2029", label: "Canada’s 2027–2029 immigration plan", note: "Understand national planning targets separately from settlement support." },
-    { href: "/blog/immigration-consultant-brampton", label: "Choosing an immigration consultant in Brampton", note: "Find a licensed professional if you need help understanding your record." },
+    { href: "/blog/how-to-choose-immigration-consultant-brampton", label: "Choosing an immigration consultant in Brampton", note: "Find a licensed professional if you need help understanding your record." },
   ],
   sourcesHeading: "Official sources",
   sources: [

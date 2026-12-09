@@ -54,6 +54,16 @@ import { countArticleWords } from "@/data/blog-articles";
  * page instead of a blank one.
  */
 const CATEGORY_GUIDANCE = {
+  "canada-immigration-2027": {
+    verify: "Treat the levels plan as a national planning document. Confirm the current rules for the specific federal, provincial or family program you may qualify for.",
+    prepare: "Keep status dates, language results, education assessments and work-history evidence current while you compare pathways.",
+    ask: "Ask which announced target or program applies to your situation, what criteria are still unconfirmed, and what evidence you can prepare now.",
+  },
+  "choosing-a-consultant": {
+    verify: "Verify the individual representative on the appropriate regulator’s public register and confirm the licence covers the service you need.",
+    prepare: "Bring your status documents, application history and deadlines, then ask for written scope, fees and communication terms before signing.",
+    ask: "Ask who will handle the file, what risks they see, what is included in the fee, and how you will review the application before submission.",
+  },
   "express-entry": {
     verify: "Confirm your profile facts against the current federal criteria — the category-based selection list, the minimum entry requirements and the points you can actually document. Categories and CRS factors move between rounds, so the official IRCC page is the version that counts.",
     prepare: "Line up language test results, an educational credential assessment, reference letters that state your duties and hours, and proof of funds. Names, dates and job titles need to agree across every document before a profile is submitted.",
@@ -107,6 +117,18 @@ function formatMonth(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
   return new Intl.DateTimeFormat("en-CA", { month: "long", year: "numeric" }).format(date);
+}
+
+function formatFullDate(value) {
+  if (!value) return null;
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return null;
+  return new Intl.DateTimeFormat("en-CA", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
 }
 
 function sourceLabel(url) {
@@ -610,7 +632,9 @@ export default function BlogArticlePage({ post, article = null }) {
   const cover = getResearchBlogImage(post.slug, post.category);
   const guidance = CATEGORY_GUIDANCE[categorySlug] || CATEGORY_GUIDANCE["immigration-guides"];
   const reviewed = formatMonth(post.updated || post.date || post.meta?.lastModified);
-  const updateLabel = post.updatedLabel || (reviewed ? `Updated ${reviewed}` : null);
+  const publishedDate = formatFullDate(post.publishedAt);
+  const publishedLabel = publishedDate ? `Published ${publishedDate}` : null;
+  const updateLabel = post.updatedLabel || (reviewed ? `Last updated ${reviewed}` : null);
   const author = post.author || site.rcic.consultant.nameWithCredential;
   const marketingByline = post.marketingLicensee
     ? `Published by ${author} · Licensed representative: ${post.marketingLicensee}`
@@ -656,9 +680,8 @@ export default function BlogArticlePage({ post, article = null }) {
         lead={post.description}
         chips={[
           { icon: ShieldCheck, label: marketingByline },
-          updateLabel
-            ? { icon: CalendarDays, label: updateLabel }
-            : { icon: ExternalLink, label: `Official source: ${sourceLabel(post.source)}` },
+          ...(publishedLabel ? [{ icon: CalendarDays, label: publishedLabel }] : []),
+          ...(updateLabel ? [{ icon: CalendarDays, label: updateLabel }] : [{ icon: ExternalLink, label: `Official source: ${sourceLabel(post.source)}` }]),
           wordCount > 0
             ? { icon: Clock, label: `${readingMinutes} min read` }
             : { icon: ExternalLink, label: `Official source: ${sourceLabel(post.source)}` },
@@ -722,8 +745,14 @@ export default function BlogArticlePage({ post, article = null }) {
               <div className="mt-[24px] flex flex-wrap items-center gap-x-[20px] gap-y-[9px] border-t border-[var(--border)] pt-[18px] max-[980px]:mt-[20px]">
                 <span className="inline-flex items-center gap-[7px]">
                   <ShieldCheck width={14} height={14} aria-hidden="true" className="text-[var(--primary)]" />
-                  <span className="text-[12.5px] font-bold text-[var(--muted)]">By {author}</span>
+                  <span className="text-[12.5px] font-bold text-[var(--muted)]">By {post.authorUrl
+                    ? <a href={post.authorUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--border)] underline-offset-2 hover:text-[var(--primary)]">{author}</a>
+                    : author}</span>
                 </span>
+                {publishedLabel && <span className="inline-flex items-center gap-[7px]">
+                  <CalendarDays width={14} height={14} aria-hidden="true" className="text-[var(--primary)]" />
+                  <span className="text-[12.5px] font-bold text-[var(--muted)]">{publishedLabel}</span>
+                </span>}
                 {updateLabel && <span className="inline-flex items-center gap-[7px]">
                   <CalendarDays width={14} height={14} aria-hidden="true" className="text-[var(--primary)]" />
                   <span className="text-[12.5px] font-bold text-[var(--muted)]">{updateLabel}</span>
@@ -736,6 +765,8 @@ export default function BlogArticlePage({ post, article = null }) {
                 </a>
               </div>
             </div>
+
+            {article.quickFacts && <ArticleTable table={article.quickFacts} />}
 
             {hasTakeaways && <div className="article-takeaways visual-card relative isolate flex flex-col overflow-hidden rounded-[22px] border border-[var(--border)] bg-[radial-gradient(ellipse_at_top_right,color-mix(in_srgb,var(--accent)_8%,transparent),transparent_42%),linear-gradient(145deg,var(--surface),color-mix(in_srgb,var(--surface)_94%,var(--primary)_6%))] p-[30px_30px] shadow-[var(--shadow-soft)] max-[620px]:p-[24px_22px]">
               <Eyebrow>

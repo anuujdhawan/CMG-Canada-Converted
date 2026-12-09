@@ -160,7 +160,7 @@ export default {
     { term: "Law-society directory", definition: "An official provincial or territorial record used to check a lawyer's licensing and practising status." },
   ],
   related: [
-    { href: "/blog/immigration-consultant-brampton", label: "Choosing a Brampton immigration consultant", note: "Use a local checklist for authorization, scope, communication, and fees." },
+    { href: "/blog/how-to-choose-immigration-consultant-brampton", label: "Choosing a Brampton immigration consultant", note: "Use a local checklist for authorization, scope, communication, and fees." },
     { href: "/blog/top-immigration-consultants-canada", label: "Top immigration consultants to consider in Canada", note: "Compare a broader shortlist using the same verification questions." },
     { href: "/blog/canada-immigration-scams-authorized-representative", label: "How to spot immigration representation scams", note: "Review practical checks before sending documents or money." },
   ],

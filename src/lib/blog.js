@@ -9,8 +9,8 @@ import { sortBlogPostsByDate } from "./blogDates";
  * authoritative publishedAt value on the post itself when one is available.
  */
 const BLOG_PUBLISHED_AT_BY_SLUG = {
-  "best-immigration-consultant-brampton": "2026-11-18",
-  "canada-immigration-levels-plan-2027-2029": "2026-11-17",
+  "how-to-choose-immigration-consultant-brampton": "2026-12-09",
+  "canada-immigration-levels-plan-2027-2029": "2026-12-08",
   "express-entry-high-wage-crs-points-november-2026": "2026-11-17",
   "canada-asylum-process-changes-november-2026": "2026-11-17",
   "canada-pr-transition-measures-2027-in-canada-workers": "2026-11-17",
@@ -91,7 +91,6 @@ const BLOG_PUBLISHED_AT_BY_SLUG = {
   "procedural-fairness-letter-response-brampton": "2026-10-27",
   "brampton-international-student-housing-status-checklist": "2026-10-27",
   "canada-immigration-consulting-firms": "2026-10-29",
-  "immigration-consultant-brampton": "2026-10-29",
 };
 
 export const BLOG_CATEGORIES = [
@@ -106,6 +105,18 @@ export const BLOG_CATEGORIES = [
     label: "Canada Immigration News",
     title: "Recent changes, explained for applicants",
     description: "Follow the latest federal immigration announcements with clear explanations of what changed, who may be affected and what to check next.",
+  },
+  {
+    slug: "canada-immigration-2027",
+    label: "Canada Immigration 2027",
+    title: "Canada’s 2027 immigration plan and policy changes",
+    description: "Understand the 2027–2029 targets and the policy changes that may affect your next immigration step.",
+  },
+  {
+    slug: "choosing-a-consultant",
+    label: "Choosing a Consultant",
+    title: "Choose an authorized immigration representative with confidence",
+    description: "Check credentials, compare service scope and fees, and prepare questions before hiring an immigration representative.",
   },
   {
     slug: "permanent-residence",
@@ -190,7 +201,9 @@ export const DEFAULT_BLOG_SORT = BLOG_SORT_NEWEST;
  */
 const RESEARCH_CATEGORY_SLUG = {
   "Canada Immigration": "immigration-guides",
+  "Canada Immigration 2027": "canada-immigration-2027",
   "Canada Immigration News": "canada-immigration-news",
+  "Choosing a Consultant": "choosing-a-consultant",
   "Refusals & Appeals": "refusals",
   "Permanent Residence": "permanent-residence",
   "Regional Immigration": "regional-immigration",
@@ -545,13 +558,19 @@ const BLOG_IMAGE_BY_RESEARCH_SLUG = {
     socialAlt: "A family walking together along a waterfront boardwalk",
     socialType: "image/jpeg",
   },
-  "best-immigration-consultant-brampton": {
-    src: "/images/blog/immigration-consultant-agreement-review.webp",
-    alt: "Immigration consultant reviewing a written Canadian immigration service agreement",
+  "how-to-choose-immigration-consultant-brampton": {
+    src: "/images/blog/how-to-choose-immigration-consultant-brampton.jpg",
+    alt: "Two people review paperwork, illustrating how to compare immigration consultant services in Brampton",
+    socialSrc: "/images/blog/how-to-choose-immigration-consultant-brampton.jpg",
+    socialAlt: "Two people review paperwork, illustrating how to compare immigration consultant services in Brampton",
+    socialType: "image/jpeg",
   },
   "canada-immigration-levels-plan-2027-2029": {
-    src: "/images/blog/financial-district.webp",
-    alt: "Canadian city district representing the national immigration plan",
+    src: "/images/blog/canada-immigration-levels-plan-2027-2029.jpg",
+    alt: "High-rise buildings and Canadian flags in Toronto, illustrating Canada’s 2027–2029 immigration plan",
+    socialSrc: "/images/blog/canada-immigration-levels-plan-2027-2029.jpg",
+    socialAlt: "High-rise buildings and Canadian flags in Toronto, illustrating Canada’s 2027–2029 immigration plan",
+    socialType: "image/jpeg",
   },
   "express-entry-high-wage-crs-points-november-2026": {
     src: "/images/blog/canadian-experience-class-2026-requirements.jpg",
@@ -844,10 +863,6 @@ const BLOG_IMAGE_BY_RESEARCH_SLUG = {
     src: "/images/blog/brampton/rcic-vs-immigration-lawyer-ontario.webp",
     alt: "Two people reviewing paperwork at a table",
   },
-  "immigration-consultant-brampton": {
-    src: "/images/blog/brampton/rcic-vs-immigration-lawyer-ontario.webp",
-    alt: "Two people reviewing paperwork at a table",
-  },
   "pr-card-renewal-brampton-residency-obligation": {
     src: "/images/blog/brampton/pr-card-renewal-brampton-residency-obligation.webp",
     alt: "Passport and boarding pass resting on a travel bag",
@@ -915,6 +930,7 @@ export function getBlogPosts() {
     category: { slug: researchCategorySlug(post.category), label: post.category, title: post.category, description: post.description },
     image: getResearchBlogImage(post.slug, post.category),
     author: post.author,
+    authorUrl: post.authorUrl,
     marketingLicensee: post.marketingLicensee,
     research: post,
   }));

@@ -124,7 +124,7 @@ const article = {
   related: [
     { href: "/blog/canada-citizenship-requirements", label: "Canadian citizenship requirements", note: "Understand the separate grant route for permanent residents." },
     { href: "/blog/citizenship-application-brampton-physical-presence", label: "Citizenship physical-presence checklist", note: "Review the residence calculation for a standard citizenship application." },
-    { href: "/blog/immigration-consultant-brampton", label: "Choosing an immigration consultant in Brampton", note: "Verify professional credentials before arranging paid advice." },
+    { href: "/blog/how-to-choose-immigration-consultant-brampton", label: "Choosing an immigration consultant in Brampton", note: "Verify professional credentials before arranging paid advice." },
   ],
   sourcesHeading: "Official sources",
   sources: [

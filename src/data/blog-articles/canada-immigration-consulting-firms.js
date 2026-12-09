@@ -152,7 +152,7 @@ export default {
   related: [
     { href: "/about/about-commonwealth-migration", label: "About Commonwealth Migration Group", note: "Learn about the firm and its regulated immigration services." },
     { href: "/contact/book-immigration-consultation-canada", label: "Book an immigration consultation", note: "Request a conversation about your specific immigration question." },
-    { href: "/blog/immigration-consultant-brampton", label: "How to choose an immigration consultant in Brampton", note: "Use the local guide for additional checks when hiring in Brampton." },
+    { href: "/blog/how-to-choose-immigration-consultant-brampton", label: "How to choose an immigration consultant in Brampton", note: "Use the local guide for additional checks when hiring in Brampton." },
   ],
   sources: [
     { label: "IRCC: Choose an immigration or citizenship representative", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigration-citizenship-representative/choose.html" },

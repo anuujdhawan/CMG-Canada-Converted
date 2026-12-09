@@ -73,6 +73,8 @@ const nextConfig = {
       // Interactive tool routes whose old URLs were not represented by a source Markdown file.
       { source: "/tools/free-assessment", destination: "/assessment/free-canada-immigration-assessment", permanent: true },
       { source: "/contact/contact-immigration-consultant-brampton", destination: "/contact/book-immigration-consultation-canada", permanent: true },
+      { source: "/blog/immigration-consultant-brampton", destination: "/blog/how-to-choose-immigration-consultant-brampton", permanent: true },
+      { source: "/blog/best-immigration-consultant-brampton", destination: "/blog/how-to-choose-immigration-consultant-brampton", permanent: true },
       { source: "/book", destination: "/contact/book-immigration-consultation-canada", permanent: true },
 
       // Template /programs → new /immigration structure

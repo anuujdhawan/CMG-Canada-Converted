@@ -4,8 +4,18 @@ const bookingPath = "/contact/book-immigration-consultation-canada";
 const bramptonPath = "/locations/brampton";
 
 export default {
-  quickAnswer: "The best immigration consultant in Brampton for your case is an authorized professional in good standing, with experience in your type of application, a written service agreement that clearly sets out the work and fees, and advice you can understand. Check the person’s current regulatory record before paying. No representative can guarantee an immigration decision.",
+  quickAnswer: "The best immigration consultant in Brampton for you is licensed, transparent and honest about risk. Check the adviser on the CICC public register or confirm that a lawyer or paralegal is licensed by the Law Society of Ontario. Then compare experience and ask for a written service agreement. No representative can guarantee an immigration decision.",
   quickAnswerCta: { href: bookingPath, label: "Book a consultation" },
+  quickFacts: {
+    caption: "Choosing a representative: key facts",
+    columns: ["Question", "Answer"],
+    rows: [
+      ["Who may charge for immigration advice?", "Authorized RCICs, lawyers, Quebec notaries and Ontario paralegals within their permitted scope."],
+      ["Where can I verify an RCIC?", "Search the CICC Public Register by the consultant’s name or licence number."],
+      ["Should I get a written contract?", "Yes. Review the service scope, fees, payment schedule and refund terms before work starts."],
+      ["Can a representative guarantee approval?", "No. IRCC and provincial governments make immigration decisions."],
+    ],
+  },
   keyTakeaways: [
     "“Best” is not an official ranking; choose the representative whose authorization, experience and service scope fit your case.",
     "Check the individual adviser on the regulator’s current public register before sharing sensitive records or paying.",
@@ -18,6 +28,7 @@ export default {
     "IRCC’s representative-selection guidance": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigration-citizenship-representative/choose.html",
     "College of Immigration and Citizenship Consultants Public Register": site.rcic.profileUrl,
     "CICC Public Register": site.rcic.profileUrl,
+    "immigration consultant in Brampton": "/",
     "Use of a Representative form (IMM 5476)": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5476.html",
     "written service agreement": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigration-citizenship-representative/choose.html",
     "current CMG Refund Policy": "/legal/refund-policy",
@@ -60,7 +71,7 @@ export default {
     },
     {
       id: "verify-immigration-consultant",
-      heading: "How to verify an immigration consultant in Brampton",
+      heading: "How to verify a consultant in two minutes",
       body: [
         "A business name or website badge does not verify the person who will give you paid advice. Under federal rules, paid representatives must be authorized, and IRCC may return or refuse an application if a paid representative is not authorized. Hiring a representative is optional; if you choose one, check the individual’s record yourself before paying.",
       ],
@@ -78,6 +89,32 @@ export default {
       afterListBody: [
         "Commonwealth Migration Group’s site identifies Pankaj Khanna as an RCIC, licence R711256. You can verify the current record directly on the CICC register before signing an agreement.",
       ],
+    },
+    {
+      id: "questions-before-you-hire",
+      heading: "10 questions to ask before you hire",
+      body: [
+        "Ask the same questions of each representative you are considering. The answers should help you understand who is responsible for your file, what the service covers and how risks will be handled.",
+      ],
+      list: {
+        ordered: true,
+        items: [
+          "Who exactly will prepare and sign my application?",
+          "Are you licensed, and what is your licence number?",
+          "How many cases like mine have you handled in the past year?",
+          "What pathways may fit my situation, and why?",
+          "What are the risks or weaknesses in my case?",
+          "What are your professional fees, and what work is included?",
+          "Which government fees or third-party costs will I pay separately?",
+          "What is the refund policy if the application cannot go ahead?",
+          "How will you update me, and how quickly do you reply?",
+          "Will I review the complete application before it is submitted?",
+        ],
+      },
+      callout: {
+        label: "RCIC tip",
+        text: "A clear consultation should leave you with an understandable plan, including the evidence still needed and any risks to address. Take time to review the written agreement before signing.",
+      },
     },
     {
       id: "rcic-lawyer-paralegal-ontario",
@@ -119,6 +156,7 @@ export default {
       cta: { href: bookingPath, label: "Book a consultation", note: "Ask for the scope and current fees in writing before you decide." },
       afterListBody: [
         "Read the signed service agreement and the current CMG Refund Policy before paying. The public policy says professional fees are generally non-refundable, with a limited discretionary exception if CMG cannot complete the agreed services for reasons not caused by the client. The signed agreement governs the terms of your engagement.",
+        "As of December 9, 2026, IRCC lists a $1,590 fee for an adult principal applicant in an economic permanent residence class, including the right of permanent residence fee. Check the current fee list before applying because government charges can change.",
       ],
     },
     {
@@ -198,9 +236,9 @@ export default {
     },
     {
       id: "make-an-informed-choice",
-      heading: "Make an informed choice",
+      heading: "What makes a consultant the best fit for you?",
       body: [
-        "The best immigration consultant in Brampton is the representative whose authorization you have checked, whose experience fits your situation and whose written agreement makes the work and fees clear. Compare carefully, keep your own records and do not rely on a promise of approval. When you are ready, you can book a consultation with the Brampton team.",
+        "There is no official ranking of immigration consultants. For your situation, a strong fit is an authorized representative with relevant experience, a clear written agreement, transparent fees, accountable communication and advice you understand. Compare carefully, keep your own records and do not rely on a promise of approval. If you want case-specific help, speak with an authorized immigration consultant in Brampton or another representative you have verified.",
       ],
       related: [
         { href: bookingPath, label: "Book an immigration consultation", note: "Discuss your goal, documents and next steps." },
@@ -276,6 +314,10 @@ export default {
       url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5476.html",
     },
     {
+      label: "IRCC: Fees for applications",
+      url: "https://www.ircc.canada.ca/english/information/fees/fees.asp",
+    },
+    {
       label: "College of Immigration and Citizenship Consultants Public Register",
       url: site.rcic.profileUrl,
     },
@@ -285,9 +327,8 @@ export default {
     },
   ],
   related: [
+    { href: "/blog/canada-immigration-levels-plan-2027-2029", label: "Canada’s 2027–2029 Immigration Levels Plan", note: "Review the current national targets alongside your own eligibility." },
     { href: bookingPath, label: "Book a consultation", note: "Arrange a conversation with the Brampton team." },
     { href: bramptonPath, label: "Visit the Brampton office page", note: "Find current office information and local service details." },
-    { href: "/blog/immigration-consultant-brampton", label: "How to choose an immigration consultant in Brampton", note: "Read the companion checklist for comparing representatives." },
   ],
-  editorialReview: "Draft — confirm Pankaj Khanna’s review and byline, verify any current fee schedule before adding amounts, and add a real office exterior or entrance photo before publication.",
 };

@@ -78,7 +78,6 @@ import visitorRecordVsTrvCanada from "./visitor-record-vs-trv-canada";
 import canadaImmigrationScamsAuthorizedRepresentative from "./canada-immigration-scams-authorized-representative";
 import canadaImmigrationConsultingFirms from "./canada-immigration-consulting-firms";
 import temporaryResidentPermitCanada from "./temporary-resident-permit-canada";
-import immigrationConsultantBrampton from "./immigration-consultant-brampton";
 import topImmigrationConsultantsCanada from "./top-immigration-consultants-canada";
 import proceduralFairnessLetterHowToRespond from "./procedural-fairness-letter-how-to-respond";
 import choosingRightImmigrationConsultantMississauga from "./choosing-right-immigration-consultant-mississauga";
@@ -180,7 +179,6 @@ export const BLOG_ARTICLES = {
   "canada-immigration-scams-authorized-representative": canadaImmigrationScamsAuthorizedRepresentative,
   "canada-immigration-consulting-firms": canadaImmigrationConsultingFirms,
   "temporary-resident-permit-canada": temporaryResidentPermitCanada,
-  "immigration-consultant-brampton": immigrationConsultantBrampton,
   "top-immigration-consultants-canada": topImmigrationConsultantsCanada,
   "procedural-fairness-letter-how-to-respond": proceduralFairnessLetterHowToRespond,
   "choosing-right-immigration-consultant-mississauga": choosingRightImmigrationConsultantMississauga,

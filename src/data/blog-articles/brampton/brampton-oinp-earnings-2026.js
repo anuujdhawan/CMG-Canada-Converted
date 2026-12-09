@@ -114,7 +114,7 @@ const article = {
   related: [
     { href: "/blog/oinp-workforce-priority-stream-brampton-2026", label: "Ontario Workforce Priority Stream in Brampton", note: "Read the wider stream guide before relying on one score factor." },
     { href: "/blog/express-entry-oinp-changes-2026", label: "How OINP and Express Entry differ", note: "Keep provincial EOI selection separate from federal CRS scoring." },
-    { href: "/blog/immigration-consultant-brampton", label: "Choosing an immigration consultant in Brampton", note: "Questions to ask before paying for case-specific advice." },
+    { href: "/blog/how-to-choose-immigration-consultant-brampton", label: "Choosing an immigration consultant in Brampton", note: "Questions to ask before paying for case-specific advice." },
   ],
   sourcesHeading: "Official sources",
   sources: [

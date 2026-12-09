@@ -205,7 +205,7 @@ export default {
   ],
   related: [
     { href: "/blog/canada-immigration-scams-authorized-representative", label: "How to verify an authorized representative", note: "Use an additional fraud-prevention checklist before sharing documents or money." },
-    { href: "/blog/immigration-consultant-brampton", label: "Choosing a Brampton immigration consultant", note: "Compare local support, credentials, scope, communication, and practical access." },
+    { href: "/blog/how-to-choose-immigration-consultant-brampton", label: "Choosing a Brampton immigration consultant", note: "Compare local support, credentials, scope, communication, and practical access." },
     { href: "/contact/book-immigration-consultation-canada", label: "Book a focused consultation", note: "Bring your timeline, questions, and the scope you want reviewed." },
   ],
   sourcesHeading: "Official sources to verify before you hire",

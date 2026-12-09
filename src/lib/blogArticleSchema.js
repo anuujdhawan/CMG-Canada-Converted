@@ -30,7 +30,7 @@ export function articleStructuredData(post, article) {
   const nodes = [
     {
       "@context": "https://schema.org",
-      "@type": "Article",
+      "@type": post.authorUrl ? "BlogPosting" : "Article",
       "@id": `${url}#article`,
       headline: articleTitle,
       description: post.description,
@@ -39,7 +39,9 @@ export function articleStructuredData(post, article) {
       inLanguage: "en-CA",
       ...(published ? { datePublished: published } : {}),
       ...(reviewed ? { dateModified: reviewed } : {}),
-      author: { "@id": `${site.url}#organization` },
+      author: post.authorUrl
+        ? { "@type": "Person", name: post.author, url: post.authorUrl }
+        : { "@id": `${site.url}#organization` },
       ...(post.reviewer ? {
         reviewedBy: {
           "@id": `${site.url}#${site.rcic.consultant.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,

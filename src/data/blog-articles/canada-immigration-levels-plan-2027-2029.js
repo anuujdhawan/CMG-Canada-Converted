@@ -1,155 +1,266 @@
 /**
- * Article body for `/blog/canada-immigration-levels-plan-2027-2029`.
- * The figures below come from IRCC's 2027–2029 supplementary plan and are
- * presented as national targets, not individual program guarantees.
+ * Article body for /blog/canada-immigration-levels-plan-2027-2029.
+ *
+ * The page uses the shared research-article shell for its quick answer,
+ * responsive tables, author details, FAQ markup, sources and related guides.
  */
-
-const article = {
-  slug: "canada-immigration-levels-plan-2027-2029",
-  quickAnswer:
-    "Canada’s 2027–2029 Immigration Levels Plan keeps planned permanent resident admissions at 380,000 each year and sets 370,000 new temporary resident arrivals annually. These are national planning targets, not a promise to any one applicant or an open pathway. Your next step still depends on the program rules and evidence that fit your own situation.",
+export default {
+  quickAnswer: "Canada’s 2027–2029 Immigration Levels Plan keeps permanent resident admissions at 380,000 a year. Federal High Skilled admissions are set at 100,000, while Provincial Nominee Program admissions rise to 95,000. New temporary arrivals are set at 370,000 a year, and a one-time measure adds space for up to 200,000 people already in Canada in 2027.",
+  quickFacts: {
+    caption: "2027–2029 Immigration Levels Plan: key facts",
+    columns: ["Key fact", "Detail"],
+    rows: [
+      ["Permanent residents per year", "380,000 (2027 planning range: 352,500–422,000)"],
+      ["Economic class", "244,700 per year"],
+      ["Federal High Skilled (Express Entry)", "100,000 (down from 111,000)"],
+      ["Provincial Nominee Program", "95,000 (up from 92,500)"],
+      ["Family class", "81,000"],
+      ["New temporary resident arrivals", "370,000 per year"],
+      ["One-time in-Canada measure (2027)", "Up to 200,000 people in defined groups"],
+    ],
+  },
   keyTakeaways: [
-    "Canada plans 380,000 permanent resident admissions in each year from 2027 through 2029.",
-    "The plan sets 370,000 new temporary resident arrivals a year, including 220,000 workers and 150,000 students.",
-    "The economic category remains the largest part of planned permanent residence admissions at 64.4%.",
-    "Temporary arrival targets do not count visitors, permit extensions or in-Canada permit applications as new arrivals.",
-    "Some time-limited 2027 measures are intended for people already in Canada; they are not general new pathways.",
-    "A national target does not tell you whether a specific stream is open or whether you qualify.",
+    "Canada plans 380,000 permanent resident admissions per year from 2027 through 2029, within a 2027 range of 352,500 to 422,000.",
+    "New temporary resident arrivals are set at 370,000 a year: 220,000 workers and 150,000 students.",
+    "Federal High Skilled admissions are planned at 100,000; provincial nominee admissions rise to 95,000.",
+    "A separate one-time measure covers selected people already in Canada. It is not an open program for every work permit holder.",
+    "National targets describe the size of the system. Current program criteria still determine who can apply.",
   ],
+  inlineLinks: {
+    "Ontario Workforce Priority Stream": "/blog/ontario-workforce-priority-stream-brampton-2026",
+    "immigration consultant in Brampton": "/",
+  },
   sections: [
     {
-      id: "what-the-plan-announces",
-      heading: "What did Canada announce in its 2027–2029 immigration plan?",
+      id: "levels-plan-overview",
+      heading: "What is Canada’s 2027–2029 Immigration Levels Plan?",
       body: [
-        "IRCC released the 2027–2029 Immigration Levels Plan on November 5, 2026. The headline is steady: planned permanent resident admissions stay at 380,000 a year, while new temporary resident arrivals are set at 370,000 in each of the three years. If you have been watching for a dramatic rise or fall in the overall number, this plan is more about holding the line and deciding where those spaces go.",
-        "That distinction matters when you are making a personal plan. A levels table describes the size and shape of the immigration system. It does not create eligibility, reopen a closed intake or promise that a particular applicant will be selected. The useful question is what the targets mean for the route you are already considering.",
-        "If you are looking up Canada immigration targets 2027, the central numbers are 380,000 permanent resident admissions and 370,000 new temporary arrivals. The Canada immigration levels plan 2027-2029 is also a snapshot, not a permanent rulebook. IRCC says some future-year ranges are notional and can be confirmed or adjusted later, so keep checking the program page that governs your file.",
+        "The Immigration Levels Plan is the federal government’s multi-year outline for permanent resident admissions and selected temporary resident arrivals. IRCC uses it to plan admissions across economic, family, refugee and humanitarian categories, and to set targets for new arrivals under covered work and study programs.",
+        "Released with Budget 2026 on November 5, 2026, the plan holds permanent resident admissions at 380,000 each year while shifting more of the economic mix toward provincial and regional pathways. The headline numbers are useful context, but they do not grant eligibility, reopen a closed intake or guarantee an invitation or approval.",
       ],
       callout: {
-        label: "The practical read",
-        text: "The plan sets the national envelope. The program rules, provincial allocations, category criteria and invitation rounds still decide who can apply.",
+        label: "Read targets as planning numbers",
+        text: "A target is not a promise to an individual applicant. Check the active program instructions and document checklist for the route you are considering.",
       },
     },
     {
-      id: "targets-at-a-glance",
-      heading: "What are Canada’s immigration targets for 2027 to 2029?",
+      id: "permanent-resident-targets",
+      heading: "How many permanent residents will Canada admit in 2027?",
       body: [
-        "The most useful way to read the targets is to keep permanent admissions and temporary arrivals in separate columns. They measure different things. A permanent resident admission is someone becoming a permanent resident; a temporary resident arrival is a new arrival under a covered study or work program.",
-        "The temporary resident target 2027 Canada publishes is 370,000 new arrivals, with an overall range of 355,000 to 385,000. IRCC divides the target into 220,000 workers and 150,000 students. The specific program mix can change as governments adjust future planning.",
+        "The 2027 target is 380,000 permanent resident admissions, with a planning range of 352,500 to 422,000. The same target is set for 2028 and 2029; IRCC describes future-year ranges as subject to confirmation or adjustment. The economic category remains the largest part of the plan.",
+        "The mix matters more than the headline alone. Federal High Skilled admissions, which include the main Express Entry programs, are planned at 100,000. Provincial nominees rise to 95,000, while regional programs also receive defined targets.",
       ],
       table: {
-        caption: "National targets in the 2027–2029 Immigration Levels Plan",
-        columns: ["Measure", "2027", "2028", "2029"],
+        caption: "Selected permanent resident targets for 2027",
+        columns: ["Category", "2027 target", "Context"],
         rows: [
-          ["Planned permanent resident admissions", "380,000", "380,000", "380,000"],
-          ["New temporary resident arrivals", "370,000", "370,000", "370,000"],
-          ["New worker arrivals", "220,000", "220,000", "220,000"],
-          ["New student arrivals", "150,000", "150,000", "150,000"],
-          ["International Mobility Program workers", "170,000", "170,000", "170,000"],
-          ["Temporary Foreign Worker Program workers", "50,000", "50,000", "50,000"],
+          ["Overall admissions", "380,000", "Planning range: 352,500–422,000"],
+          ["Economic class", "244,700", "About 64% of planned admissions"],
+          ["Federal High Skilled", "100,000", "Down from 111,000 in the previous plan"],
+          ["Provincial Nominee Program", "95,000", "Up from 92,500"],
+          ["Atlantic Immigration Program", "6,000", "Up from 4,000"],
+          ["Rural Community Immigration Program", "5,500", "A separate permanent allocation"],
+          ["Family class", "81,000", "66,000 spouses, partners and children; 15,000 parents and grandparents"],
+          ["Refugees and protected persons", "49,300", "Planned category total"],
+          ["Humanitarian and other", "5,000", "Planned category total"],
         ],
       },
     },
     {
-      id: "what-temporary-targets-cover",
-      heading: "What do the temporary resident arrival targets actually count?",
+      id: "express-entry-and-pnp",
+      heading: "What changed for Express Entry and provincial nominees?",
       body: [
-        "The 370,000 figure is not a ceiling on every person who enters Canada temporarily. IRCC counts new arrivals under covered work and study programs. Visitors arriving with a temporary resident visa or an eTA are not included in this target, and neither are people extending a permit or applying from inside Canada to change or renew their status.",
-        "That does not mean those groups are invisible in the government’s planning. IRCC says asylum claimant volumes and in-Canada study or work permit applications feed into the broader calculations behind its goal for the non-permanent resident population. They are simply not counted as new arrivals in the target table.",
-        "This matters most for people already here. If you are extending a valid work permit or moving from a study permit to another status, do not assume that the national target alone decides your case. Check the rules for your specific application, including any deadline or condition attached to your current status.",
+        "The plan shifts part of Canada’s economic selection toward provinces and regional employers. Federal High Skilled admissions are planned at 100,000 a year, compared with 111,000 in the previous plan. The Provincial Nominee Program rises to 95,000 from 92,500.",
+        "That does not mean Express Entry is ending or that a nomination is automatic. IRCC still decides when to hold federal rounds and which criteria apply, while each province sets its own streams, allocations and selection priorities.",
       ],
       list: {
-        title: "The 370,000 target includes and excludes different groups",
+        title: "What the shift may mean in practice",
         items: [
-          "Included: new arrivals under the International Mobility Program and the Temporary Foreign Worker Program.",
-          "Included: new international students studying for at least six months at an eligible designated learning institution.",
-          "Not included as new arrivals: visitors entering with a visa or eTA.",
-          "Not included as new arrivals: in-Canada permit extensions or applications to change status.",
-          "Not included as new arrivals: asylum claimants, though their volumes are part of broader population planning calculations.",
+          "A provincial nomination linked to Express Entry can add 600 CRS points, but candidates still need to meet the province’s requirements.",
+          "Candidates should keep their profile accurate and follow the current federal category and program criteria.",
+          "Applicants open to settling outside Canada’s largest cities can also review regional pathways, including Atlantic and rural programs.",
+          "Workers in Ontario can check whether an employer-supported option such as the Ontario Workforce Priority Stream fits their facts.",
         ],
       },
     },
     {
-      id: "permanent-resident-admissions",
-      heading: "What does 380,000 permanent resident admissions mean for applicants?",
+      id: "one-time-measure",
+      heading: "Is there a one-time PR measure for people already in Canada?",
       body: [
-        "Canada permanent resident admissions 2027 are planned at 380,000, matching the figure for 2028 and 2029. Within that total, the economic category remains the largest share at 64.4%. The plan also holds the family category at 21.3%, refugees and protected persons at 13%, and Humanitarian and Compassionate and Other at 1.3% across the three years.",
-        "Those percentages help explain the direction of the system, but they should not be read as personal odds. A larger economic share does not make every economic stream easier. Express Entry rounds can still have different eligibility rules and cut-offs, and a provincial nominee program may use its own allocation and selection priorities.",
-        "The plan also sets targets for French-speaking permanent resident admissions outside Quebec: 9.5% in 2027, 10.5% in 2028 and 12% in 2029. If French is part of your profile, this signals continued policy attention. It does not replace the language, program or category requirements you must meet to be considered.",
+        "Yes. Alongside the regular levels plan, the government announced a time-limited 2027 measure intended to help up to 200,000 people already living in Canada transition to permanent residence through workers and humanitarian cohorts. The worker cohort is intended to cover up to 100,000 workers and their families in collaboration with provinces and territories.",
+        "The wider measure also concerns specific people who are already waiting in named application groups, including some Hong Kong and Ukraine pathway applicants, people already found eligible on humanitarian and compassionate grounds, and certain in-Canada family applicants. These are targeted processing and admissions measures, not a new general application stream.",
+      ],
+      list: {
+        title: "Before relying on the measure",
+        items: [
+          "Do not assume that every work permit holder is eligible.",
+          "Keep following the instructions for any application already in process.",
+          "Wait for formal criteria from IRCC or the relevant province before changing status or paying for a promised place.",
+        ],
+      },
+    },
+    {
+      id: "temporary-resident-targets",
+      heading: "What does the 370,000 temporary resident target count?",
+      body: [
+        "The plan sets 370,000 new temporary resident arrivals a year, with a stated range of 355,000 to 385,000. The target is split between 220,000 workers and 150,000 students. It is a planning figure for covered new arrivals, not a ceiling on every person who enters Canada temporarily.",
       ],
       table: {
-        caption: "Permanent residence category shares in the plan",
-        columns: ["Category", "Share across 2027–2029"],
+        caption: "Planned new temporary resident arrivals each year",
+        columns: ["Group", "Annual target"],
         rows: [
-          ["Economic", "64.4%"],
-          ["Family", "21.3%"],
-          ["Refugees and protected persons", "13%"],
-          ["Humanitarian and Compassionate and Other", "1.3%"],
+          ["All covered new arrivals", "370,000"],
+          ["Workers", "220,000"],
+          ["International Mobility Program", "170,000"],
+          ["Temporary Foreign Worker Program", "50,000"],
+          ["Students", "150,000"],
         ],
       },
-    },
-    {
-      id: "time-limited-measures",
-      heading: "Are there new permanent residence measures for people already in Canada?",
-      body: [
-        "Yes. Alongside the regular levels plan, IRCC announced time-limited 2027 spaces intended for selected groups already living in Canada. The government has described an optional provincial and territorial allocation for up to 100,000 workers and family members, as well as separate measures for people with existing applications under the Hong Kong and Ukraine family pathways and other defined cohorts.",
-        "This is one reason the Canada permanent resident admissions 2027 headline does not tell the whole story. Some of these people already live and work here, and the government says the transition measures are separate from new temporary arrivals. But a broad announcement does not mean every worker, spouse or former applicant can simply submit a new application.",
-        "The practical details matter: a province may choose which workers are established in its communities and meet local labour needs, and IRCC has not turned the announcement into a general application window. If you have an existing file under a named pathway, keep following that file. If you do not, wait for formal criteria instead of relying on a social media summary or a paid promise.",
+      afterListBody: [
+        "Visitors arriving with a visa or eTA, in-Canada permit extensions and status-change applications are not counted as new arrivals in this target. If you already live in Canada, the target alone does not determine whether you can extend a permit or apply under another program.",
       ],
-      list: {
-        title: "What the announcement does not do",
-        items: [
-          "It does not guarantee permanent residence to every temporary worker in Canada.",
-          "It does not reopen closed Hong Kong or Ukraine application pathways.",
-          "It does not replace the rules for a pending application or extend temporary status by itself.",
-          "It does not require applicants in the named existing cohorts to contact IRCC to be considered under the additional spaces.",
-        ],
-      },
     },
     {
       id: "what-applicants-should-do",
-      heading: "What should applicants do with the new targets?",
+      heading: "What does the plan mean for you?",
       body: [
-        "Start with the route you are actually eligible for today. If your plan is Express Entry, confirm your program eligibility, language results and work history. If you are considering a provincial nomination, check the current province-specific intake. If your path begins with a work or study permit, review the current permit rules and make sure the plan still works if a later transition is not available.",
-        "A useful example is a graduate who hopes to study in Canada, gain Canadian experience and then apply for permanent residence. The 150,000 student target does not decide whether that person will receive a study permit, get a post-graduation work permit or qualify for permanent residence. Those are three separate decisions with different criteria. The target is context; the application rules are the next step.",
-        "Keep a dated copy or link to the official instructions you relied on, and check them again shortly before filing. IRCC’s supplementary plan and its active program pages answer different questions: one describes the system’s scale, the other tells you what to submit and when.",
+        "Start with the program you may qualify for today, rather than trying to predict how many places a national target will create. Check your status dates, the criteria for your stream, the validity of language results and education assessments, and whether your work history is documented consistently.",
+        "If you are considering a study-to-work-to-PR plan, treat each step as a separate decision. A student target does not promise a study permit, a post-graduation work permit or permanent residence. If an employer or province is involved, confirm what that party must do and when.",
       ],
+      list: {
+        title: "A practical 90-day preparation list",
+        ordered: true,
+        items: [
+          "Record expiry dates for your passport, permits, visas and language test results.",
+          "Arrange or renew an Educational Credential Assessment if your intended program needs one.",
+          "Gather reference letters that describe your duties, hours, wages and dates, along with pay records and tax documents.",
+          "Compare federal and provincial options against your actual education, work, language and family details.",
+          "Recheck official instructions before submitting. Keep a dated copy of the rules you relied on.",
+        ],
+      },
       callout: {
-        label: "Before you make a change",
-        text: "Do not withdraw an existing application, let a permit expire or pay someone for a promised place in a transition measure based only on the levels plan.",
+        label: "RCIC tip",
+        text: "Prepare core documents before an intake or draw opens, but do not file under a proposed or unconfirmed pathway until official eligibility instructions are published.",
+      },
+    },
+    {
+      id: "2027-watchlist",
+      heading: "What should you watch for in 2027?",
+      body: [
+        "Several details are expected to develop after the plan is released. Treat proposed dates as planning signals, not confirmed program openings.",
+      ],
+      table: {
+        caption: "2027 immigration policy watchlist",
+        columns: ["When", "What to watch", "Who may be affected"],
+        rows: [
+          ["January–March", "IRCC’s annual Express Entry category announcement and provincial nomination allocations", "Express Entry and PNP candidates"],
+          ["Early 2027", "Formal details for the one-time measure for people already in Canada", "Workers and humanitarian applicants in named groups"],
+          ["March 1, proposed", "Possible targeted access changes for some low-wage LMIA applications in large cities", "Employers and affected workers"],
+          ["Mid-year", "IRCC’s annual proof-of-funds update, usually in July", "Federal Skilled Worker and Trades candidates"],
+          ["Fall 2027", "The next annual Immigration Levels Plan", "All applicants and employers"],
+        ],
+      },
+    },
+    {
+      id: "brampton-and-peel",
+      heading: "What does the plan mean for Brampton and Peel residents?",
+      body: [
+        "For workers in Brampton, the practical priorities are to maintain valid status, document Canadian experience and check current federal and Ontario criteria. The plan does not create a new application for every worker, and a national target cannot replace the rules for an individual stream.",
+        "Families should continue to follow the requirements for their sponsorship application. Employers in logistics, manufacturing, health care and construction can review workforce planning early and confirm current obligations before relying on a possible transition measure. If you need a case-specific review, speak with an authorized immigration consultant in Brampton or another authorized representative.",
+      ],
+    },
+    {
+      id: "common-myths",
+      heading: "What are common myths about the 2027 plan?",
+      body: [
+        "The headline targets can be easy to misread. Keep the published numbers separate from an individual application decision and from program details that have not yet been announced.",
+      ],
+      table: {
+        caption: "Four claims to put in context",
+        columns: ["Claim", "What the plan says"],
+        rows: [
+          ["Canada is closing immigration.", "Permanent resident admissions remain planned at 380,000 a year; the plan also includes a targeted one-time measure."],
+          ["Everyone already in Canada will get PR in 2027.", "No. The measure has limited spaces and will have defined eligibility rules; it is not a general pathway."],
+          ["A smaller Express Entry target means draws will stop.", "No. Federal High Skilled admissions are lower than the previous plan, while PNP and regional targets increase."],
+          ["Temporary residents already here will be asked to leave because of the target.", "No. The temporary-arrival target counts new arrivals in covered programs. People must continue to follow their current status conditions."],
+        ],
       },
     },
   ],
   glossary: [
-    { term: "Immigration Levels Plan", definition: "IRCC’s multi-year plan for the number and mix of permanent resident admissions and selected temporary resident arrivals." },
-    { term: "Permanent resident admission", definition: "A person counted when they become a permanent resident of Canada, whether they were previously outside or already inside Canada." },
-    { term: "Temporary resident arrival", definition: "A new arrival under a covered work or study program; it does not mean every visitor or every person extending a permit." },
-    { term: "Economic category", definition: "The part of the permanent residence plan that includes federal skilled programs, provincial nominees and other economic pathways." },
+    {
+      term: "Permanent resident admission",
+      definition: "A person counted when they become a Canadian permanent resident, whether they were previously outside Canada or already here.",
+    },
+    {
+      term: "Temporary resident arrival",
+      definition: "A new arrival under a covered work or study program. It does not include every visitor or every in-Canada permit extension.",
+    },
+    {
+      term: "Federal High Skilled",
+      definition: "The federal economic category that includes the main Express Entry programs: the Canadian Experience Class, Federal Skilled Worker Program and Federal Skilled Trades Program.",
+    },
   ],
   faqs: [
-    { question: "Does the 2027–2029 plan guarantee 380,000 permanent resident admissions each year?", answer: "No. The figure is the national target in the plan, with published ranges and later adjustments possible. It does not guarantee that any one program will have a certain number of invitations or that an individual application will be approved." },
-    { question: "Does the 370,000 target include every temporary visa holder?", answer: "No. It covers new arrivals under the listed work and study programs. Visitors arriving with visas or eTAs, in-Canada permit extensions, status changes and asylum claimants are not counted as new arrivals in that target, although some volumes inform broader population calculations." },
-    { question: "How many new international students does Canada plan to admit in 2027?", answer: "The plan sets a target of 150,000 new student arrivals in each of 2027, 2028 and 2029. It is a national planning number, not a promise of a study permit, admission to a particular school or a later work permit." },
-    { question: "Are the targets for 2028 and 2029 final?", answer: "The plan sets targets for those years, but IRCC describes future-year targets and ranges as notional and says they may be confirmed or adjusted later. Recheck the official levels plan as annual details are updated." },
-    { question: "Will the new levels plan change Express Entry draw cut-offs?", answer: "The plan does not set an Express Entry cut-off score or guarantee a draw size. IRCC chooses the type and size of each round. Applicants should follow the official rounds page and review the criteria for the program or category they may qualify under." },
-    { question: "Does the economic category share make it easier to get permanent residence?", answer: "Not by itself. The 64.4% share shows the planned mix of admissions, not a pass mark or an individual probability. Eligibility, provincial allocations, category rules, invitation numbers and the strength of the applicant pool still matter." },
-    { question: "Do the 2027 targets count people who already live in Canada?", answer: "Some permanent residence measures are designed for people already here, and IRCC has described additional time-limited spaces for specific cohorts. Those announcements do not mean the temporary arrival target counts them as new arrivals or that everyone in Canada qualifies." },
-    { question: "Should an international student change plans because the student target is 150,000?", answer: "A national target alone is not a reason to change a study plan. Check the current study permit rules, school eligibility, finances and any post-graduation plans separately. A study permit does not guarantee a later work permit or permanent residence." },
-    { question: "Where can I check the official 2027–2029 immigration targets?", answer: "Use IRCC’s supplementary information for the 2027–2029 Immigration Levels Plan. For an application, also read the specific program page and its current document checklist, since those instructions control the filing requirements." },
-    { question: "What should I do if I already have a permanent residence application in process?", answer: "Continue to monitor the application through its official account and follow any instructions IRCC sends. The levels plan does not normally require you to submit a second application or change your existing file unless IRCC tells you to do so." },
+    {
+      question: "How many permanent residents will Canada admit in 2027?",
+      answer: "Canada’s 2027 target is 380,000 permanent resident admissions, within a planning range of 352,500 to 422,000. A target is not a promise of a place or an application approval.",
+    },
+    {
+      question: "Is Canada reducing Express Entry in 2027?",
+      answer: "Federal High Skilled admissions, which include the main Express Entry programs, are planned at 100,000 a year, down from 111,000 in the previous plan. IRCC still decides the size and criteria for each invitation round.",
+    },
+    {
+      question: "Does the 2027 plan guarantee 200,000 people in Canada will get PR?",
+      answer: "No. The government announced a time-limited measure intended to help up to 200,000 people already in Canada through defined workers and humanitarian cohorts. It is not a general program for every temporary resident.",
+    },
+    {
+      question: "Does the 370,000 temporary resident target include visitors?",
+      answer: "No. The target covers new arrivals under specified work and study programs. Visitors arriving with a visa or eTA and many in-Canada extensions or status changes are not counted as new arrivals in that target.",
+    },
+    {
+      question: "How many international students is Canada planning for each year?",
+      answer: "The plan sets a target of 150,000 new student arrivals in each of 2027, 2028 and 2029. It does not guarantee a study permit, admission to a particular school or a later work permit.",
+    },
+    {
+      question: "Will the 2027 plan make permanent residence easier for me?",
+      answer: "The plan describes national targets, not individual odds. Eligibility depends on the current program rules and your evidence. Check the official instructions for the specific federal or provincial pathway you may qualify for.",
+    },
   ],
   related: [
-    { href: "/blog/canada-immigration-news-monthly-ircc-update", label: "Monthly IRCC news update", note: "A routine for checking policy changes against the right official page." },
-    { href: "/blog/canada-pr-pathways-2026", label: "Canada PR pathways", note: "Compare the main permanent residence routes before committing to one." },
-    { href: "/blog/canada-immigration-levels-plan-2026", label: "Previous levels plan explained", note: "See how the 2026–2028 targets differ from this new plan." },
+    {
+      href: "/blog/canada-pr-transition-measures-2027-in-canada-workers",
+      label: "Canada’s 2027 transition measures for workers",
+      note: "Read more about selected permanent residence measures for people already in Canada.",
+    },
+    {
+      href: "/blog/ontario-workforce-priority-stream-brampton-2026",
+      label: "Ontario Workforce Priority Stream guide",
+      note: "Review the current Ontario employer-supported pathway.",
+    },
+    {
+      href: "/blog/canada-pr-pathways-2026",
+      label: "Canada PR pathways",
+      note: "Compare permanent residence routes before choosing a plan.",
+    },
   ],
   sourcesHeading: "Official sources",
   sources: [
-    { label: "IRCC — Supplementary information for the 2027–2029 Immigration Levels Plan", url: "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/levels/supplementary-immigration-levels-2027-2029.html" },
-    { label: "IRCC — Canada’s immigration levels", url: "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/levels.html" },
-    { label: "IRCC — Time-limited permanent residence measures for existing applicants", url: "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/canada-takes-action-to-efficiently-process-existing-permanent-residence-applications-for-ukrainians-and-hong-kongers.html" },
-    { label: "IRCC — Worker retention and the 2027 transition measure", url: "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/minister-metlege-diab-highlights-how-canada-is-working-with-provinces-and-territories-to-support-worker-retention.html" },
+    {
+      label: "IRCC — Supplementary information for the 2027–2029 Immigration Levels Plan",
+      url: "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/levels/supplementary-immigration-levels-2027-2029.html",
+    },
+    {
+      label: "IRCC — Building a stronger Canada through a well-managed, predictable immigration system",
+      url: "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/building-a-stronger-canada-through-a-well-managed-predictable-immigration-system.html",
+    },
+    {
+      label: "IRCC — Worker retention and the 2027 transition measure",
+      url: "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/minister-metlege-diab-highlights-how-canada-is-working-with-provinces-and-territories-to-support-worker-retention.html",
+    },
+    {
+      label: "IRCC — Express Entry rounds of invitations",
+      url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/submit-profile/rounds-invitations.html",
+    },
   ],
 };
-
-export default article;
