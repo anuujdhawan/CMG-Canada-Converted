@@ -63,3 +63,10 @@ These Pexels photographs were downloaded from the contributors’ photo pages an
 - `pei-pnp-15-day-deadline-2026.webp` / `.jpg`: Ron Rap, [Covehead Harbour Lighthouse on Prince Edward Island](https://www.pexels.com/photo/covehead-harbour-lighthouse-in-prince-edward-island-canada-under-blue-sky-11542995/). A PEI landscape image; it does not depict an immigration office or applicant.
 - `trpr-open-work-permit-deadline-2026.webp` / `.jpg`: Tima Miroshnichenko, [A businesswoman working with papers in an office](https://www.pexels.com/photo/a-businesswoman-working-with-papers-in-the-office-6694547/). Illustrative document-review photo; the person and papers are not identified as an applicant or IRCC records.
 - `newfoundland-immigration-draw-december-7-2026.webp` / `.jpg`: Erik Mclean, [Coastal city in winter evening](https://www.pexels.com/photo/coastal-city-in-winter-evening-4061490/). Depicts St. John’s, Newfoundland and Labrador; it does not depict an immigration office, candidate or specific ITA recipient.
+
+## AI-generated editorial covers created December 9, 2026
+
+These original, photorealistic editorial illustrations were generated with OpenAI ImageGen for the two 2027 blog posts below. They are not photographs of CMG staff, clients, an actual consultation, or an official government event.
+
+- `canada-immigration-levels-plan-2027-2029-flag-skyline.webp` / `.jpg`: Canadian flag, Toronto skyline and CN Tower at sunset; created to represent Canada’s 2027–2029 Immigration Levels Plan.
+- `how-to-choose-immigration-consultant-brampton-canadian-office.webp` / `.jpg`: An illustrative immigration consultation in a Canadian office with a Canadian flag and Toronto skyline; created for the Brampton consultant checklist.
