@@ -59,7 +59,7 @@ export const LICENSED_RCIC_PROFILE = {
   // makes the two read as one action.
   booking: {
     label: "Book with Pankaj",
-    href: "https://calendar.app.google/coxwFVa4cXZTbntdA",
+    href: "https://calendar.app.google/s8g8NQqR42Nc3x2E6",
   },
   intro: "Pankaj Khanna, RCIC, advises individuals and families from the Brampton, Ontario office on Canadian immigration options, supporting documents, and next steps.",
   expertise: [
