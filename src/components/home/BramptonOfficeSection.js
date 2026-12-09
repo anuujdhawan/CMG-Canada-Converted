@@ -7,7 +7,7 @@ import styles from "./LocationPage.module.css";
 
 const { address } = site;
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address.full)}`;
-export default function BramptonOfficeSection({ showPhotos = true, photosPosition = "left" }) {
+export default function BramptonOfficeSection({ showPhotos = true, photosPosition = "left", galleryVariant = "default" }) {
   const photosOnRight = showPhotos && photosPosition === "right";
   const officeLayoutClass = [
     styles.officeLayout,
@@ -28,7 +28,7 @@ export default function BramptonOfficeSection({ showPhotos = true, photosPositio
         </div>
 
         <div className={officeLayoutClass}>
-          {showPhotos && !photosOnRight && <BramptonOfficeGallery />}
+          {showPhotos && !photosOnRight && <BramptonOfficeGallery variant={galleryVariant} />}
 
           <div className={`${styles.officeInfo} reveal`} style={{ "--delay": "90ms" }}>
             <div className={styles.officeAddress}>
@@ -70,7 +70,7 @@ export default function BramptonOfficeSection({ showPhotos = true, photosPositio
             </div>
           </div>
 
-          {photosOnRight && <BramptonOfficeGallery />}
+          {photosOnRight && <BramptonOfficeGallery variant={galleryVariant} />}
         </div>
 
         <div className={`${styles.officeMap} reveal`}>

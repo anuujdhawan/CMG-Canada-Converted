@@ -4425,3 +4425,11 @@ html[data-theme="light"] .cmg-red-field {
   background: color-mix(in srgb, var(--primary) 12%, transparent);
   color: var(--primary);
 }
+
+@media (max-width: 1119.98px) {
+  html.cmg-office-gallery-visible .cmg-floating-bubble:not(.cmg-chatbot-root--open) {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}

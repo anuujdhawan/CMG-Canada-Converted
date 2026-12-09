@@ -4,13 +4,14 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import Image from "next/image";
 import { X, ZoomIn, ZoomOut } from "lucide-react";
 import styles from "./HomepageOfficeGallery.module.css";
+import OfficeGalleryVisibility from "./OfficeGalleryVisibility";
 
 const photos = [
   {
-    file: "reception.webp",
-    alt: "Reception desk and waiting area inside the Commonwealth Migration Group office",
-    label: "A warm welcome",
-    eyebrow: "RECEPTION",
+    file: "brampton-branded-client-lounge.webp",
+    alt: "Commonwealth Migration Group's maple leaf sign beside client seating in the Brampton office",
+    label: "A welcoming place to meet",
+    eyebrow: "INSIDE OUR BRAMPTON OFFICE",
   },
   {
     file: "building-front.webp",
@@ -19,10 +20,11 @@ const photos = [
     eyebrow: "BRAMPTON · ONTARIO",
   },
   {
-    file: "client-lounge.webp",
-    alt: "Reception and client seating area inside the Brampton office",
-    label: "A comfortable place to talk",
-    eyebrow: "CLIENT LOUNGE",
+    file: "brampton-canadian-immigration-display.webp",
+    alt: "Framed Canadian provinces and territories display in the Brampton office client area",
+    label: "A Canadian immigration practice",
+    eyebrow: "OUR OFFICE",
+    objectPosition: "center 62%",
   },
   {
     file: "credentials-closeup.webp",
@@ -123,7 +125,8 @@ export default function HomepageOfficeGallery() {
   };
 
   return (
-    <div className={`${styles.officeStory} reveal`} aria-labelledby="homepage-office-gallery-title">
+    <div id="homepage-office-gallery" className={`${styles.officeStory} reveal`} aria-labelledby="homepage-office-gallery-title">
+      <OfficeGalleryVisibility targetId="homepage-office-gallery" />
       <div className={styles.storyHeader}>
         <div>
           <p className={styles.eyebrow}>Inside our office</p>
@@ -135,7 +138,7 @@ export default function HomepageOfficeGallery() {
       </div>
 
       <div className={styles.gallery} role="group" aria-label="Photos of the Commonwealth Migration Group Brampton office">
-        {photos.map(({ file, alt, label, eyebrow }, index) => {
+        {photos.map(({ file, alt, label, eyebrow, objectPosition }, index) => {
           const src = `/images/locations/brampton/home-gallery/${file}`;
           const photo = { src, alt, label, eyebrow };
 
@@ -153,6 +156,7 @@ export default function HomepageOfficeGallery() {
                   fill
                   sizes="50vw"
                   className={styles.photoImage}
+                  style={objectPosition ? { objectPosition } : undefined}
                 />
                 <span className={styles.photoNumber} aria-hidden="true">0{index + 1}</span>
                 <span className={styles.photoAction} aria-hidden="true">

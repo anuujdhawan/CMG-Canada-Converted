@@ -646,7 +646,7 @@ export default function LocationPage({ page }) {
       <TemplateMotion />
       <LocationHero page={page} location={location} />
       <Breadcrumbs location={location} />
-      {office && <BramptonOfficeSection />}
+      {office && <BramptonOfficeSection galleryVariant="interior" />}
       <LocationOverview location={location} />
       {directory && <CityDirectory groups={groups} />}
       <WhyCmg location={location} />
