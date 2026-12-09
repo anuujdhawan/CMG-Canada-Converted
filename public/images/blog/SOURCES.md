@@ -66,7 +66,12 @@ These Pexels photographs were downloaded from the contributors’ photo pages an
 
 ## AI-generated editorial covers created December 9, 2026
 
-These original, photorealistic editorial illustrations were generated with OpenAI ImageGen for the two 2027 blog posts below. They are not photographs of CMG staff, clients, an actual consultation, or an official government event.
+These editorial illustrations were generated with OpenAI ImageGen for the two 2027 blog posts below.
+
+- `canada-immigration-levels-plan-2027-2029-parliament-hill.webp` / `.jpg`: A wide winter blue hour view of Parliament Hill and the Peace Tower across the Ottawa River, illustrating the setting for federal immigration policy.
+- `brampton-immigration-consultant-maple-leaf-checklist.webp` / `.jpg`: A close editorial scene with a red sugar maple leaf, brass magnifier and checklist, illustrating how to verify a representative before hiring.
+
+Earlier cover assets:
 
 - `canada-immigration-levels-plan-2027-2029-flag-skyline.webp` / `.jpg`: Canadian flag, Toronto skyline and CN Tower at sunset; created to represent Canada’s 2027–2029 Immigration Levels Plan.
 - `how-to-choose-immigration-consultant-brampton-canadian-office.webp` / `.jpg`: An illustrative immigration consultation in a Canadian office with a Canadian flag and Toronto skyline; created for the Brampton consultant checklist.

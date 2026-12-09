@@ -22,6 +22,24 @@ import { getBlogCategory, getBlogGroups, getResearchBlogImage, researchCategoryS
 import { getImageObjectPosition } from "@/lib/imagePresentation";
 import { countArticleWords } from "@/data/blog-articles";
 
+const ARTICLE_PRESENTATION = {
+  "canada-immigration-levels-plan-2027-2029": {
+    showPortrait: false,
+    relatedPaths: [
+      "/blog/canada-pr-transition-measures-2027-in-canada-workers",
+      "/blog/canada-pr-admissions-2025-report",
+      "/blog/canada-temporary-resident-arrivals-2025",
+    ],
+  },
+  "how-to-choose-immigration-consultant-brampton": {
+    relatedPaths: [
+      "/blog/canada-immigration-consulting-firms",
+      "/blog/canada-immigration-scams-authorized-representative",
+      "/blog/choosing-right-immigration-consultant-mississauga",
+    ],
+  },
+};
+
 /**
  * Themed article shell for the research guides under `/blog/<slug>`.
  *
@@ -630,6 +648,8 @@ export default function BlogArticlePage({ post, article = null }) {
   const categorySlug = researchCategorySlug(post.category);
   const category = getBlogCategory(categorySlug);
   const cover = getResearchBlogImage(post.slug, post.category);
+  const coverPosition = getImageObjectPosition(cover.src);
+  const presentation = ARTICLE_PRESENTATION[post.slug];
   const guidance = CATEGORY_GUIDANCE[categorySlug] || CATEGORY_GUIDANCE["immigration-guides"];
   const reviewed = formatMonth(post.updated || post.date || post.meta?.lastModified);
   const publishedDate = formatFullDate(post.publishedAt);
@@ -641,13 +661,15 @@ export default function BlogArticlePage({ post, article = null }) {
     : `By ${author}`;
   const sourceLinkPlan = buildSourceLinkPlan(article, post);
 
-  // Related guides lead with the article's own category, then widen to the rest
-  // of the library so a single-post category still shows something useful.
+  // Use editorial selections where available. Other articles lead with their
+  // own category and widen to the rest of the library.
   const library = getBlogGroups().flatMap((group) => group.posts).filter((item) => item.path !== articlePath);
-  const related = [
-    ...library.filter((item) => item.category.slug === categorySlug),
-    ...library.filter((item) => item.category.slug !== categorySlug),
-  ].slice(0, 3);
+  const related = presentation
+    ? presentation.relatedPaths.flatMap((path) => library.filter((item) => item.path === path))
+    : [
+        ...library.filter((item) => item.category.slug === categorySlug),
+        ...library.filter((item) => item.category.slug !== categorySlug),
+      ].slice(0, 3);
 
   const wordCount = countArticleWords(article);
   const readingMinutes = Math.max(1, Math.round(wordCount / 220));
@@ -675,6 +697,8 @@ export default function BlogArticlePage({ post, article = null }) {
       <TemplateMotion />
 
       <BlogHero
+        backgroundImage={presentation ? { src: cover.src, alt: "", objectPosition: coverPosition } : undefined}
+        showPortrait={presentation?.showPortrait}
         eyebrow={`${post.marketingLicensee ? `${post.marketingLicensee} · ` : ""}Resources · ${post.category}`}
         title={post.articleTitle || post.title}
         lead={post.description}
@@ -711,7 +735,7 @@ export default function BlogArticlePage({ post, article = null }) {
               preload
               sizes="(max-width: 620px) calc(100vw - 28px), (max-width: 1120px) calc(100vw - 32px), (max-width: 1260px) calc(100vw - 40px), 1220px"
               className="object-cover [transition:transform_.8s_cubic-bezier(.16,1,.3,1),filter_.5s_ease]"
-              style={{ objectPosition: getImageObjectPosition(cover.src) }}
+              style={{ objectPosition: coverPosition }}
             />
             <span className="absolute inset-0 bg-[linear-gradient(100deg,color-mix(in_srgb,var(--cmg-template-deep-surface)_70%,transparent)_0%,transparent_52%,color-mix(in_srgb,var(--primary)_20%,transparent)_100%)]" aria-hidden="true" />
             <figcaption className="absolute inset-x-5 bottom-5 z-[1] flex items-center justify-between gap-4 max-[620px]:inset-x-4 max-[620px]:bottom-4">

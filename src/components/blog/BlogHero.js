@@ -88,6 +88,8 @@ export default function BlogHero({
   chips = [],
   actions,
   children,
+  backgroundImage,
+  showPortrait,
 }) {
   return (
     <section
@@ -98,7 +100,14 @@ export default function BlogHero({
       <div className="ambient b absolute z-[-1] size-[360px] rounded-full bg-[var(--accent)] opacity-[.16] blur-[50px] animate-[cmg-template-ambient_10s_ease-in-out_infinite_alternate] bottom-[4%] left-[-8%] [animation-delay:-4s]" aria-hidden="true" />
       {/* Carousel retained for later use; resource pages currently use one fixed hero image. */}
       {/* <HeroCarousel slides={HERO_SLIDES} className="hero-background-carousel z-[-3] w-full min-h-full rounded-[30px] border border-[var(--border)] bg-[var(--secondary)] shadow-[var(--shadow)]" /> */}
-      <HeroBackground />
+      <HeroBackground image={backgroundImage} />
+      {backgroundImage && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[-2] rounded-[30px] max-[880px]:hidden"
+          style={{ background: "linear-gradient(90deg, rgba(5, 7, 11, .36) 0%, rgba(5, 7, 11, .34) 46%, transparent 72%)" }}
+        />
+      )}
       <div className="hero-layout relative z-[1] grid grid-cols-[minmax(0,1fr)_minmax(420px,.86fr)] max-[1120px]:grid-cols-[minmax(0,1fr)_minmax(360px,.85fr)] max-[880px]:grid-cols-1 items-center max-[880px]:items-start gap-[66px] max-[1120px]:gap-[38px] max-[880px]:gap-[44px] w-[min(1280px,calc(100%-48px))] max-[620px]:w-[var(--container)] mx-auto">
         <div className="hero-copy relative z-[2] min-w-0 max-[880px]:w-full text-[var(--template-on-primary)] reveal in">
           <p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-[''] [text-shadow:0_1px_8px_color-mix(in_srgb,var(--cmg-template-deep-surface)_28%,transparent)]">{eyebrow}</p>
@@ -123,7 +132,7 @@ export default function BlogHero({
         </div>
 
         <div className="hero-visual self-start relative w-full min-h-[530px] max-[880px]:static max-[880px]:min-h-0 max-[880px]:transform-none max-[880px]:mt-[26px] reveal in">
-          <HeroProofCardCarousel pagePath="/blog" />
+          <HeroProofCardCarousel pagePath="/blog" showPortrait={showPortrait} />
         </div>
       </div>
     </section>
