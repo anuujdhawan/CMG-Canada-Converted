@@ -64,6 +64,8 @@ const OFFICIAL_DOMAINS = [
   "gazette.gc.ca",
   "gnb.ca",
   "gov.nl.ca",
+  "yukon.ca",
+  "princeedwardisland.ca",
 ];
 
 const failures = [];
@@ -149,7 +151,13 @@ function articleFiles(directory, prefix = "") {
 const files = articleFiles(articlesDir).sort();
 const articles = new Map();
 for (const file of files) {
-  const mod = await import(pathToFileURL(path.join(articlesDir, file)).href);
+  let mod;
+  try {
+    mod = await import(pathToFileURL(path.join(articlesDir, file)).href);
+  } catch (error) {
+    error.message = `Could not load article module ${file}: ${error.message}`;
+    throw error;
+  }
   const article = mod.default;
   const slug = path.basename(file, ".js");
   if (!article || typeof article !== "object") {

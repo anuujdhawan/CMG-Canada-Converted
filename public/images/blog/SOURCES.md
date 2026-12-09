@@ -54,3 +54,12 @@ These Pexels photographs were downloaded from their free photo pages and convert
 - `alberta-aaip-december-2026.webp` / `.jpg`: Patrick Dunn, [High-rise buildings in Calgary, Canada](https://www.pexels.com/photo/high-rise-buildings-in-calgary-canada-12294487/). Depicts Calgary; not an AAIP office or applicant.
 - `new-brunswick-francophone-pathway.webp` / `.jpg`: Amaury Michaux, [Blackboard in a classroom](https://www.pexels.com/photo/blackboard-in-classroom-18189684/). Illustrative education setting; not identified as a New Brunswick school or pathway participant.
 - `newfoundland-immigration-draw.webp` / `.jpg`: Erik Mclean, [Ships moored in a modern city port at night](https://www.pexels.com/photo/ships-moored-in-port-of-modern-city-at-night-4593507/). Illustrative harbour image; not identified as a specific Newfoundland port or applicant.
+
+## Additional covers downloaded December 9, 2026
+
+These Pexels photographs were downloaded from the contributors’ photo pages and converted to local 1600×900 WebP article covers and 1200×630 JPEG social previews. They are illustrative stock images and do not depict CMG clients, immigration applicants or government offices. Pexels marks the photos free to use; the [Pexels License](https://www.pexels.com/license/) permits free use and modification. Credits are recorded below.
+
+- `yukon-pnp-2027-intake.webp` / `.jpg`: Ali Kazal, [Snowy mountain landscape in Glacier, British Columbia](https://www.pexels.com/photo/life-in-the-rockies-28367853/). Canadian Rockies winter scene used as generic seasonal imagery; it does not depict Yukon or a YNP applicant.
+- `pei-pnp-15-day-deadline-2026.webp` / `.jpg`: Ron Rap, [Covehead Harbour Lighthouse on Prince Edward Island](https://www.pexels.com/photo/covehead-harbour-lighthouse-in-prince-edward-island-canada-under-blue-sky-11542995/). A PEI landscape image; it does not depict an immigration office or applicant.
+- `trpr-open-work-permit-deadline-2026.webp` / `.jpg`: Tima Miroshnichenko, [A businesswoman working with papers in an office](https://www.pexels.com/photo/a-businesswoman-working-with-papers-in-the-office-6694547/). Illustrative document-review photo; the person and papers are not identified as an applicant or IRCC records.
+- `newfoundland-immigration-draw-december-7-2026.webp` / `.jpg`: Erik Mclean, [Coastal city in winter evening](https://www.pexels.com/photo/coastal-city-in-winter-evening-4061490/). Depicts St. John’s, Newfoundland and Labrador; it does not depict an immigration office, candidate or specific ITA recipient.

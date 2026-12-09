@@ -97,6 +97,10 @@ import manitobaMpnpDraw285December32026 from "./manitoba-mpnp-draw-285-december-
 import albertaAaipDrawDecember12026 from "./alberta-aaip-draw-december-1-2026";
 import newBrunswickStrategicInitiativeResidencyDecember2026 from "./new-brunswick-strategic-initiative-residency-december-2026";
 import newfoundlandImmigrationDrawDecember12026 from "./newfoundland-immigration-draw-december-1-2026";
+import yukonNomineeProgram2027Intake from "./yukon-nominee-program-2027-intake";
+import peiPnpAip15DayApplicationDeadline from "./pei-pnp-aip-15-day-application-deadline";
+import trprOpenWorkPermitDeadline2026 from "./trpr-open-work-permit-deadline-2026";
+import newfoundlandImmigrationDrawDecember72026 from "./newfoundland-immigration-draw-december-7-2026";
 
 /** Article bodies keyed by the slug used in `blog-research.js`. */
 export const BLOG_ARTICLES = {
@@ -130,6 +134,10 @@ export const BLOG_ARTICLES = {
   "alberta-aaip-draw-december-1-2026": albertaAaipDrawDecember12026,
   "new-brunswick-strategic-initiative-residency-december-2026": newBrunswickStrategicInitiativeResidencyDecember2026,
   "newfoundland-immigration-draw-december-1-2026": newfoundlandImmigrationDrawDecember12026,
+  "yukon-nominee-program-2027-intake": yukonNomineeProgram2027Intake,
+  "pei-pnp-aip-15-day-application-deadline": peiPnpAip15DayApplicationDeadline,
+  "trpr-open-work-permit-deadline-2026": trprOpenWorkPermitDeadline2026,
+  "newfoundland-immigration-draw-december-7-2026": newfoundlandImmigrationDrawDecember72026,
   "canada-immigration-levels-plan-2027-2029": canadaImmigrationLevelsPlan2027To2029,
   "express-entry-high-wage-crs-points-november-2026": expressEntryHighWageCrsPointsNovember2026,
   "canada-asylum-process-changes-november-2026": canadaAsylumProcessChangesNovember2026,
