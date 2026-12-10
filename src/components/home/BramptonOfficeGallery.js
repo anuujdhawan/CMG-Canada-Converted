@@ -32,11 +32,11 @@ const photos = [
 const locationPagePhotos = [
   ...photos.slice(0, 2),
   {
-    file: "home-gallery/brampton-office-waiting-area.webp",
-    alt: "Reception counter and client seating inside Commonwealth Migration Group's Brampton office",
+    file: "home-gallery/brampton-office-brand-wall-chair.jpeg",
+    alt: "Commonwealth Migration Group wall sign above a client chair in the Brampton office",
     caption: "Inside the Brampton office",
-    width: 1650,
-    height: 2200,
+    width: 1600,
+    height: 900,
     className: "officePhotoLobby",
   },
 ];

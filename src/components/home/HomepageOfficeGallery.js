@@ -20,11 +20,10 @@ const photos = [
     eyebrow: "BRAMPTON · ONTARIO",
   },
   {
-    file: "brampton-canadian-immigration-display.webp",
-    alt: "Framed Canadian provinces and territories display in the Brampton office client area",
+    file: "brampton-office-brand-wall-chair.jpeg",
+    alt: "Commonwealth Migration Group wall sign above a client chair in the Brampton office",
     label: "A Canadian immigration practice",
     eyebrow: "OUR OFFICE",
-    objectPosition: "center 62%",
   },
   {
     file: "credentials-closeup.webp",
