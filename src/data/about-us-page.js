@@ -146,7 +146,7 @@ export const aboutUsTeam = [
   {
     name: "Pankaj Khanna, RCIC",
     role: "Principal Immigration Consultant · Licence R711256",
-    image: "/images/team/pankaj-khanna.webp",
+    image: "/images/hero/pankaj-khanna-rcic.jpg",
     alt: "Pankaj Khanna, Regulated Canadian Immigration Consultant at Commonwealth Migration in Brampton",
     initials: "PK",
   },
@@ -315,7 +315,7 @@ const jsonLd = {
       honorificSuffix: "RCIC",
       jobTitle: "Principal Immigration Consultant, RCIC",
       worksFor: { "@id": organizationId },
-      image: `${site.url}/images/team/pankaj-khanna.webp`,
+      image: `${site.url}/images/hero/pankaj-khanna-rcic.jpg`,
       url: site.rcic.profileUrl,
       hasCredential: {
         "@type": "EducationalOccupationalCredential",
