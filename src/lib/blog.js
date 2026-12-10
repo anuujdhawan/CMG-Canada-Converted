@@ -476,9 +476,9 @@ const BLOG_IMAGE_BY_RESEARCH_SLUG = {
   },
   "ontario-workforce-priority-december-1-2026-brampton": {
     src: "/images/blog/ontario-workforce-priority-december-2026.webp",
-    alt: "A professional reviewing notes beside a laptop while planning an Ontario immigration application",
+    alt: "A healthcare worker and technical worker talk with a business professional in a modern workplace",
     socialSrc: "/images/blog/ontario-workforce-priority-december-2026.jpg",
-    socialAlt: "A person reviewing work and immigration documents beside a laptop",
+    socialAlt: "Healthcare and technical workers meet with a business professional in a modern office",
     socialType: "image/jpeg",
   },
   "canada-study-permit-cap-2027-pal-tal-instructions": {

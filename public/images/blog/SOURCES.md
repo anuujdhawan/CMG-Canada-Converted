@@ -43,11 +43,10 @@ These Pexels photos were downloaded from their photo pages and converted to loca
 - `alberta-aaip-november-2026-update.webp` / `.jpg`: RUIQING BI, [Calgary skyline at sunrise](https://www.pexels.com/photo/calgary-skyline-at-sunrise-with-clear-skies-28489011/). Depicts Calgary, Alberta; it is not an AAIP office or applicant.
 - `cbsa-rabc-telephone-reporting-december-2026.webp` / `.jpg`: Elvis Fernandez, [Canoe on a lake surrounded by autumn trees](https://www.pexels.com/photo/a-person-with-a-dog-in-a-boat-on-a-body-of-water-surrounded-with-autumnal-trees-16451837/). Illustrates remote water travel; the location is not identified as an RABC crossing or a designated CBSA reporting site.
 
-## Additional covers downloaded December 7, 2026
+## Additional covers added December 7–10, 2026
 
-These Pexels photographs were downloaded from their free photo pages and converted into local 1600×900 WebP article covers and 1200×630 JPEG social previews. They are illustrative stock images and do not depict CMG clients, applicants or government offices. The [Pexels License](https://www.pexels.com/license/) permits free use and modification; attribution is recorded below.
+The Pexels photographs in this group were downloaded from their free photo pages and converted into local 1600×900 WebP article covers and 1200×630 JPEG social previews. The Workforce Priority cover was replaced with original AI-generated artwork on December 10. These images are illustrative and do not depict CMG clients, applicants or government offices. The [Pexels License](https://www.pexels.com/license/) applies to the stock photographs; attribution is recorded below.
 
-- `ontario-workforce-priority-december-2026.webp` / `.jpg`: RDNE Stock project, [Man using a laptop while working in his office](https://www.pexels.com/photo/man-using-laptop-while-working-in-his-office-10376253/). Illustrative only; not a Brampton applicant or OINP representative.
 - `study-permit-cap-2027-students.webp` / `.jpg`: Eduard Perez, [Focused students studying in a classroom](https://www.pexels.com/photo/focused-students-studying-in-a-classroom-37811262/). Illustrative classroom image; not identified as a Canadian DLI or study-permit applicant.
 - `bc-pnp-december-2026.webp` / `.jpg`: Erwin Cachin, [Skyscrapers in Vancouver, Canada](https://www.pexels.com/photo/skyscrapers-in-vancouver-canada-on-sunny-morning-13950598/). Depicts Vancouver; not a provincial office or PNP applicant.
 - `manitoba-mpnp-draw-285.webp` / `.jpg`: Nicolás Jaramillo, [City buildings under a cloudy sky](https://www.pexels.com/photo/city-buildings-under-the-cloudy-sky-6297815/). Used illustratively for Manitoba; verify the photo’s location independently before treating it as a specific landmark.
@@ -64,10 +63,11 @@ These Pexels photographs were downloaded from the contributors’ photo pages an
 - `trpr-open-work-permit-deadline-2026.webp` / `.jpg`: Tima Miroshnichenko, [A businesswoman working with papers in an office](https://www.pexels.com/photo/a-businesswoman-working-with-papers-in-the-office-6694547/). Illustrative document-review photo; the person and papers are not identified as an applicant or IRCC records.
 - `newfoundland-immigration-draw-december-7-2026.webp` / `.jpg`: Erik Mclean, [Coastal city in winter evening](https://www.pexels.com/photo/coastal-city-in-winter-evening-4061490/). Depicts St. John’s, Newfoundland and Labrador; it does not depict an immigration office, candidate or specific ITA recipient.
 
-## AI-generated editorial covers created December 9, 2026
+## AI-generated editorial covers created December 9–10, 2026
 
-These editorial illustrations were generated with OpenAI ImageGen for the two 2027 blog posts below.
+These illustrative editorial images were generated with OpenAI ImageGen for the listed blog posts.
 
+- `ontario-workforce-priority-december-2026.webp` / `.jpg`: Generated December 10, 2026. Healthcare, technical and business professionals discuss work in a modern workplace; the scene does not depict actual OINP candidates or an official program event.
 - `canada-immigration-levels-plan-2027-2029-flag-parliament-hill.webp` / `.jpg`: A large Canadian flag flying in front of Ottawa’s Peace Tower, connecting the federal immigration plan to Parliament Hill.
 - `brampton-immigration-consultant-checklist-canadian-flag.webp` / `.jpg`: An illustrative document review beside a prominent Canadian flag, showing a checklist used to compare immigration consultants.
 
