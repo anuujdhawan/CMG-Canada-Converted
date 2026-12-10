@@ -201,10 +201,10 @@ export default {
         "The team consults in English, Hindi, Punjabi, Marathi, Gujarati, French and Arabic. Ask who will advise you, what the proposed service includes and how the fee is calculated before you decide to proceed.",
       ],
       image: {
-        src: "/images/team/pankaj-khanna.webp",
+        src: "/images/hero/pankaj-khanna-rcic.jpg",
         alt: "Portrait of Pankaj Khanna, an immigration consultant Brampton clients can meet with, RCIC R711256",
         width: 900,
-        height: 1125,
+        height: 1040,
       },
       afterListBody: [
         "CMG’s published process begins with a consultation and, if you choose to proceed, a written plan and fee agreement. Review the service scope and the current CMG Refund Policy before signing.",
