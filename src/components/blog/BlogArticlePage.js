@@ -698,6 +698,7 @@ export default function BlogArticlePage({ post, article = null }) {
 
       <BlogHero
         showPortrait={presentation?.showPortrait}
+        backgroundImage={cover.heroSrc ? { src: cover.heroSrc, alt: cover.heroAlt } : undefined}
         eyebrow={`${post.marketingLicensee ? `${post.marketingLicensee} · ` : ""}Resources · ${post.category}`}
         title={post.articleTitle || post.title}
         lead={post.description}

@@ -554,6 +554,8 @@ const BLOG_IMAGE_BY_RESEARCH_SLUG = {
   "bc-pnp-draw-december-10-2026": {
     src: "/images/blog/bc-pnp-draw-december-10-2026.webp",
     alt: "Vancouver’s waterfront and skyline in daylight",
+    heroSrc: "/images/pages/vancouver-harbour.webp",
+    heroAlt: "Boats and city skyline along Vancouver harbour",
     socialSrc: "/images/blog/bc-pnp-draw-december-10-2026.jpg",
     socialAlt: "Vancouver waterfront representing the BC PNP’s December 10 invitation update",
     socialType: "image/jpeg",
@@ -561,6 +563,8 @@ const BLOG_IMAGE_BY_RESEARCH_SLUG = {
   "canada-holiday-travel-entry-checklist-2026": {
     src: "/images/blog/canada-holiday-travel-entry-checklist-2026.webp",
     alt: "Travellers with luggage wait inside an airport terminal",
+    heroSrc: "/images/blog/canada-visitor-record-airport-waiting.webp",
+    heroAlt: "A traveller waits in an airport terminal before boarding",
     socialSrc: "/images/blog/canada-holiday-travel-entry-checklist-2026.jpg",
     socialAlt: "Travellers waiting with luggage in an airport terminal",
     socialType: "image/jpeg",

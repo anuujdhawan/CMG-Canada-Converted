@@ -53,6 +53,8 @@ An Express Entry round was discussed in third-party coverage, but the official I
 
 Both images were downloaded from Pexels’ free photo pages and checked against the [Pexels License](https://www.pexels.com/license/), which permits free commercial use and modification; attribution is not required. Credits are included in `public/images/blog/SOURCES.md`. The 1600×900 WebP files are used for the on-page article and blog card. Matching 1200×630 JPEG files follow the existing Open Graph preview convention.
 
+During the follow-up image review, the shared resource hero’s Toronto skyline was found to be mismatched for these two routes. The hero layout and wash remain unchanged, while each article now supplies a relevant existing WebP backdrop: Vancouver harbour for the BC PNP article and an airport waiting area for the holiday travel article. Both source credits and their illustrative-only context are recorded in `public/images/blog/SOURCES.md`.
+
 | Article | Photo and creator | Local files | Editorial treatment |
 | --- | --- | --- | --- |
 | BC PNP December 10 | Luka Franzi, [Vancouver skyline and waterfront](https://www.pexels.com/photo/stunning-vancouver-skyline-and-waterfront-view-40300185/) | `bc-pnp-draw-december-10-2026.webp` and `.jpg` | Vancouver is shown as geographic context, not as an official BC PNP office or an invitation recipient. |

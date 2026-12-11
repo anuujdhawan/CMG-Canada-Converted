@@ -84,3 +84,10 @@ These free Pexels photos were downloaded from the contributors’ photo pages an
 
 - `bc-pnp-draw-december-10-2026.webp` / `.jpg`: Luka Franzi, [Vancouver skyline and waterfront](https://www.pexels.com/photo/stunning-vancouver-skyline-and-waterfront-view-40300185/). Depicts Vancouver as geographic context; it is not a BC PNP office or invitation recipient.
 - `canada-holiday-travel-entry-checklist-2026.webp` / `.jpg`: Magic K, [Busy people on an airport terminal](https://www.pexels.com/photo/busy-people-on-the-airport-terminal-6726195/). Generic travel illustration; the people are not identified as immigration applicants or as travelling to Canada.
+
+## Topic-matched article hero backdrops checked December 11, 2026
+
+The resource hero uses the existing layout and wash treatment. These two posts now select a geographically or contextually relevant backdrop instead of the shared Toronto skyline; their separate cover images above remain in use for the article body and blog cards.
+
+- BC PNP draw article: `public/images/pages/vancouver-harbour.webp` — Anthony Maw, [Vancouver downtown and False Creek from Kitsilano Burrard Bridge](https://unsplash.com/photos/boats-docked-in-a-harbor-with-city-skyline-background-NoMLQqe3c4M). Free under the [Unsplash License](https://unsplash.com/license); location is Vancouver, British Columbia, and the photo does not depict an immigration office or applicant.
+- Holiday travel article: `public/images/blog/canada-visitor-record-airport-waiting.webp` — JESHOOTS.com, [Man in an airport waiting for boarding](https://www.pexels.com/photo/man-in-airport-waiting-for-boarding-on-plane-1201995/). Free under the [Pexels License](https://www.pexels.com/license/); generic airport travel context, not a CMG client or identified traveller to Canada.
