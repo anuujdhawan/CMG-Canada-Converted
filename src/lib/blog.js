@@ -551,6 +551,20 @@ const BLOG_IMAGE_BY_RESEARCH_SLUG = {
     socialAlt: "St. John’s harbour representing a Newfoundland and Labrador immigration update",
     socialType: "image/jpeg",
   },
+  "bc-pnp-draw-december-10-2026": {
+    src: "/images/blog/bc-pnp-draw-december-10-2026.webp",
+    alt: "Vancouver’s waterfront and skyline in daylight",
+    socialSrc: "/images/blog/bc-pnp-draw-december-10-2026.jpg",
+    socialAlt: "Vancouver waterfront representing the BC PNP’s December 10 invitation update",
+    socialType: "image/jpeg",
+  },
+  "canada-holiday-travel-entry-checklist-2026": {
+    src: "/images/blog/canada-holiday-travel-entry-checklist-2026.webp",
+    alt: "Travellers with luggage wait inside an airport terminal",
+    socialSrc: "/images/blog/canada-holiday-travel-entry-checklist-2026.jpg",
+    socialAlt: "Travellers waiting with luggage in an airport terminal",
+    socialType: "image/jpeg",
+  },
   "humanitarian-compassionate-pr-2027-canada": {
     src: "/images/blog/humanitarian-pr-2027.webp",
     alt: "People carefully reviewing papers together at a desk",

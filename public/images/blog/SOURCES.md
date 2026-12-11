@@ -77,3 +77,10 @@ Earlier cover assets:
 - `brampton-immigration-consultant-maple-leaf-checklist.webp` / `.jpg`: A close editorial scene with a red sugar maple leaf, brass magnifier and checklist, illustrating how to verify a representative before hiring.
 - `canada-immigration-levels-plan-2027-2029-flag-skyline.webp` / `.jpg`: Canadian flag, Toronto skyline and CN Tower at sunset; created to represent Canada’s 2027–2029 Immigration Levels Plan.
 - `how-to-choose-immigration-consultant-brampton-canadian-office.webp` / `.jpg`: An illustrative immigration consultation in a Canadian office with a Canadian flag and Toronto skyline; created for the Brampton consultant checklist.
+
+## Additional covers downloaded December 11, 2026
+
+These free Pexels photos were downloaded from the contributors’ photo pages and converted to local 1600×900 WebP article covers and 1200×630 JPEG social previews. They are illustrative and do not depict CMG clients, applicants or government officials. The [Pexels License](https://www.pexels.com/license/) permits free commercial use and modification; attribution is not required, but is recorded here.
+
+- `bc-pnp-draw-december-10-2026.webp` / `.jpg`: Luka Franzi, [Vancouver skyline and waterfront](https://www.pexels.com/photo/stunning-vancouver-skyline-and-waterfront-view-40300185/). Depicts Vancouver as geographic context; it is not a BC PNP office or invitation recipient.
+- `canada-holiday-travel-entry-checklist-2026.webp` / `.jpg`: Magic K, [Busy people on an airport terminal](https://www.pexels.com/photo/busy-people-on-the-airport-terminal-6726195/). Generic travel illustration; the people are not identified as immigration applicants or as travelling to Canada.

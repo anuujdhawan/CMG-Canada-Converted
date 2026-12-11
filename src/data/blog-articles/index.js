@@ -101,6 +101,8 @@ import yukonNomineeProgram2027Intake from "./yukon-nominee-program-2027-intake";
 import peiPnpAip15DayApplicationDeadline from "./pei-pnp-aip-15-day-application-deadline";
 import trprOpenWorkPermitDeadline2026 from "./trpr-open-work-permit-deadline-2026";
 import newfoundlandImmigrationDrawDecember72026 from "./newfoundland-immigration-draw-december-7-2026";
+import bcPnpDrawDecember102026 from "./bc-pnp-draw-december-10-2026";
+import canadaHolidayTravelEntryChecklist2026 from "./canada-holiday-travel-entry-checklist-2026";
 
 /** Article bodies keyed by the slug used in `blog-research.js`. */
 export const BLOG_ARTICLES = {
@@ -138,6 +140,8 @@ export const BLOG_ARTICLES = {
   "pei-pnp-aip-15-day-application-deadline": peiPnpAip15DayApplicationDeadline,
   "trpr-open-work-permit-deadline-2026": trprOpenWorkPermitDeadline2026,
   "newfoundland-immigration-draw-december-7-2026": newfoundlandImmigrationDrawDecember72026,
+  "bc-pnp-draw-december-10-2026": bcPnpDrawDecember102026,
+  "canada-holiday-travel-entry-checklist-2026": canadaHolidayTravelEntryChecklist2026,
   "canada-immigration-levels-plan-2027-2029": canadaImmigrationLevelsPlan2027To2029,
   "express-entry-high-wage-crs-points-november-2026": expressEntryHighWageCrsPointsNovember2026,
   "canada-asylum-process-changes-november-2026": canadaAsylumProcessChangesNovember2026,
