@@ -442,7 +442,7 @@ export function Block({ block, dark = false, lead = false, page, tableIndex = 0 
   switch (block.type) {
     case "heading":
       return (
-        <ContentHeading level={block.level} className={dark ? "text-white" : undefined}>
+        <ContentHeading id={block.id} level={block.level} className={dark ? "text-white" : undefined}>
           {renderInline(block.text)}
         </ContentHeading>
       );
@@ -504,7 +504,7 @@ export function Block({ block, dark = false, lead = false, page, tableIndex = 0 
     case "table":
       return (
         <>
-          {page && <TableSeoIntro page={page} block={block} tableIndex={tableIndex} />}
+          {page && !page.suppressTableSeoIntro && <TableSeoIntro page={page} block={block} tableIndex={tableIndex} />}
           {renderTable(block.rows)}
         </>
       );

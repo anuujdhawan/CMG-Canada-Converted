@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * The visual language mirrors the reference template: clean serif
  * display type with a subtle accent rule, no boxed card treatment.
  */
-export default function ContentHeading({ level = 2, children, className }) {
+export default function ContentHeading({ id, level = 2, children, className }) {
   const Tag = `h${Math.min(Math.max(level, 2), 6)}`;
 
   const sizeClasses = {
@@ -22,7 +22,7 @@ export default function ContentHeading({ level = 2, children, className }) {
   };
 
   return (
-    <Tag className={cn(sizeClasses[level] || sizeClasses[6], className)}>
+    <Tag id={id} className={cn(sizeClasses[level] || sizeClasses[6], "scroll-mt-24", className)}>
       {children}
     </Tag>
   );

@@ -193,8 +193,8 @@ function addFrameKeywordCopy(section, page) {
   return frameBlocks.length > 0 ? [...section, ...frameBlocks] : section;
 }
 
-function ServiceFaqSection({ faqs, isToolPage }) {
-  return <FaqSection faqs={faqs} description={isToolPage ? "Open a question to understand what the tool can show, what it cannot decide and what to check next." : "Get a concise answer about this pathway and what to verify before you take the next step."} className={isToolPage ? "tool-faq-section" : "service-faq-section"} />;
+function ServiceFaqSection({ faqs, isToolPage, id }) {
+  return <FaqSection id={id || "faq"} faqs={faqs} description={isToolPage ? "Open a question to understand what the tool can show, what it cannot decide and what to check next." : "Get a concise answer about this pathway and what to verify before you take the next step."} className={isToolPage ? "tool-faq-section" : "service-faq-section"} />;
 }
 
 export default function ReferenceServicePage({ page, children, interactivePosition = "bottom", interactiveHeading, interactiveWide = false }) {
@@ -240,7 +240,7 @@ export default function ReferenceServicePage({ page, children, interactivePositi
     .slice(0, 5);
   const showCrsCta = !isOinpPage && /express-entry|crs-calculator|pnp|provincial-nominee/.test(page.path);
   const contentImages = getServiceContentImages(page);
-  const guideSupport = isOinpPage
+  const guideSupport = page.guideSupport || (isOinpPage
     ? {
         eyebrow: "Ontario PNP eligibility checklist",
         title: "Verify the route against current OINP rules",
@@ -276,7 +276,7 @@ export default function ReferenceServicePage({ page, children, interactivePositi
           "Review current Saskatchewan and federal requirements.",
         ],
       }
-    : getFrameSupportContent(page);
+    : getFrameSupportContent(page));
   const paragraphImageSection = findFeaturedParagraphSection(sections);
   const tableImageSection = findFeaturedTableSection(sections, paragraphImageSection);
   const tableCounter = { value: 0 };
@@ -304,27 +304,54 @@ export default function ReferenceServicePage({ page, children, interactivePositi
         {/* Carousel retained for later use; service pages currently use one fixed hero image. */}
         {/* <HeroCarousel slides={HERO_SLIDES} className="hero-background-carousel z-[-3] w-full min-h-full rounded-[30px] border border-[var(--border)] bg-[var(--secondary)] shadow-[var(--shadow)]" /> */}
         <HeroBackground />
-        <div className="hero-layout relative z-[1] grid grid-cols-[minmax(0,1fr)_minmax(420px,.86fr)] max-[1120px]:grid-cols-[minmax(0,1fr)_minmax(360px,.85fr)] max-[880px]:grid-cols-1 items-center max-[880px]:items-start gap-[66px] max-[1120px]:gap-[38px] max-[880px]:gap-[44px] w-[min(1280px,calc(100%-48px))] max-[620px]:w-[var(--container)] mx-auto">
-          <div className="hero-copy relative z-[2] min-w-0 max-[880px]:w-full reveal in">
+        <div className={cn("hero-layout relative z-[1] grid grid-cols-[minmax(0,1fr)_minmax(420px,.86fr)] max-[1120px]:grid-cols-[minmax(0,1fr)_minmax(360px,.85fr)] max-[880px]:grid-cols-1 items-center max-[880px]:items-start gap-[66px] max-[1120px]:gap-[38px] max-[880px]:gap-[44px] w-[min(1280px,calc(100%-48px))] max-[620px]:w-[var(--container)] mx-auto", page.hideHeroVisual && "!grid-cols-1 !items-start")}>
+          <div className={cn("hero-copy relative z-[2] min-w-0 max-[880px]:w-full reveal in", page.hideHeroVisual && "max-w-[980px]")}>
             <p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-[''] [text-shadow:0_1px_8px_color-mix(in_srgb,var(--cmg-template-deep-surface)_28%,transparent)]">Licensed Canadian immigration guidance</p>
             <h1 id="service-hero-title" className="max-w-[790px] text-[clamp(42px,2.2rem+3.4vw,66px)] !font-semibold max-[620px]:!font-extrabold !leading-[1.04] !tracking-[-.03em] max-[1120px]:!text-[clamp(36px,4.2vw,48px)] max-[620px]:!text-[clamp(24px,6.7vw,28px)] max-[1023.98px]:text-center max-[1023.98px]:mx-auto text-[var(--template-on-primary)] [text-shadow:0_2px_18px_color-mix(in_srgb,var(--cmg-template-deep-surface)_42%,transparent),0_1px_2px_color-mix(in_srgb,var(--cmg-template-deep-surface)_55%,transparent)]">{title}</h1>
-            {isOinpPage && page.lastUpdatedLabel && <p className="m-0 mt-3 text-xs font-semibold text-[color-mix(in_srgb,var(--template-on-primary)_72%,transparent)] max-[1023.98px]:text-center">{page.lastUpdatedLabel}</p>}
-            <p className="lead max-w-[680px] max-[1023.98px]:text-center max-[1023.98px]:mx-auto !mt-6 text-[color-mix(in_srgb,var(--template-on-primary)_82%,transparent)] [text-shadow:0_1px_10px_color-mix(in_srgb,var(--cmg-template-deep-surface)_48%,transparent)] text-[17px] leading-[1.8] max-[620px]:text-[15px]">{lead}</p>
+            {page.author ? (
+              <p className="m-0 mt-4 text-xs font-semibold text-[color-mix(in_srgb,var(--template-on-primary)_78%,transparent)] max-[1023.98px]:text-center">
+                By <a href={page.author.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{page.author.name}, {page.author.credential}</a>{page.lastUpdatedLabel ? ` · ${page.lastUpdatedLabel}` : ""}
+              </p>
+            ) : page.lastUpdatedLabel ? (
+              <p className="m-0 mt-3 text-xs font-semibold text-[color-mix(in_srgb,var(--template-on-primary)_72%,transparent)] max-[1023.98px]:text-center">{page.lastUpdatedLabel}</p>
+            ) : null}
+            {page.quickAnswer ? (
+              <aside className="mt-6 max-w-[820px] rounded-[16px] bg-[var(--template-on-primary)] px-6 py-5 text-[var(--ink)] shadow-[0_16px_40px_color-mix(in_srgb,var(--cmg-template-deep-surface)_24%,transparent)] max-[620px]:px-4 max-[620px]:py-4" aria-label="Quick answer">
+                <span className="block text-[10px] font-extrabold uppercase tracking-[.15em] text-[var(--primary)]">Quick answer</span>
+                <p className="!m-0 !mt-2 !text-[14px] !leading-[1.75] !text-[var(--ink)]">{page.quickAnswer}</p>
+              </aside>
+            ) : (
+              <p className="lead max-w-[680px] max-[1023.98px]:text-center max-[1023.98px]:mx-auto !mt-6 text-[color-mix(in_srgb,var(--template-on-primary)_82%,transparent)] [text-shadow:0_1px_10px_color-mix(in_srgb,var(--cmg-template-deep-surface)_48%,transparent)] text-[17px] leading-[1.8] max-[620px]:text-[15px]">{lead}</p>
+            )}
             <div className="hero-actions flex flex-wrap gap-3 mt-[30px] max-[768px]:!flex max-[768px]:!flex-col max-[768px]:!items-center max-[768px]:!gap-3 max-[768px]:!mt-6">
-              <TemplateLink path={site.ctas.primary.href} className="btn btn-primary max-[768px]:!w-full max-[768px]:!min-h-[52px] max-[768px]:!px-[22px] max-[768px]:!py-[14px] max-[768px]:!rounded-[14px] max-[768px]:!text-[14px]">{isBramptonLocation ? "Book a free consultation" : "Book a Consultation"} <ArrowRight width={18} height={18} aria-hidden="true" /></TemplateLink>
+              <TemplateLink path={page.heroPrimaryCta?.href || site.ctas.primary.href} className="btn btn-primary max-[768px]:!w-full max-[768px]:!min-h-[52px] max-[768px]:!px-[22px] max-[768px]:!py-[14px] max-[768px]:!rounded-[14px] max-[768px]:!text-[14px]">{page.heroPrimaryCta?.label || (isBramptonLocation ? "Book a free consultation" : "Book a Consultation")} <ArrowRight width={18} height={18} aria-hidden="true" /></TemplateLink>
+              {page.heroSecondaryCta && <Link href={page.heroSecondaryCta.href} className="btn btn-secondary inline-flex items-center justify-center gap-[9px] min-h-12 rounded-[12px] border border-[var(--border)] bg-transparent px-5 py-[13px] text-[13px] font-extrabold leading-none text-[var(--template-on-primary)] transition hover:border-[var(--template-on-primary)]">{page.heroSecondaryCta.label}</Link>}
               {isOinpPage && <Link href="#oinp-calculator" className="btn btn-secondary inline-flex items-center justify-center gap-[9px] min-h-12 rounded-[12px] border border-[var(--border)] bg-transparent px-5 py-[13px] text-[13px] font-extrabold leading-none text-[var(--ink)] transition hover:border-[var(--primary)] hover:text-[var(--primary)] max-[768px]:!w-auto max-[768px]:!min-h-10 max-[768px]:!px-[18px] max-[768px]:!py-[9px] max-[768px]:!rounded-full max-[768px]:!text-[12.5px]">Estimate my OINP score <Calculator width={18} height={18} aria-hidden="true" /></Link>}
               {showCrsCta && <TemplateLink path="/tools/crs-calculator" className="btn btn-secondary max-[768px]:!w-auto max-[768px]:!min-h-10 max-[768px]:!px-[18px] max-[768px]:!py-[9px] max-[768px]:!rounded-full max-[768px]:!text-[12.5px]">Check your CRS <Calculator width={18} height={18} aria-hidden="true" /></TemplateLink>}
             </div>
           </div>
-          <div className="hero-visual self-start relative w-full min-h-[530px] max-[880px]:static max-[880px]:min-h-0 max-[880px]:transform-none max-[880px]:mt-[26px] reveal in">
+          {!page.hideHeroVisual && <div className="hero-visual self-start relative w-full min-h-[530px] max-[880px]:static max-[880px]:min-h-0 max-[880px]:transform-none max-[880px]:mt-[26px] reveal in">
             <HeroProofCardCarousel pagePath={page.path} ariaLabel={isBramptonLocation ? "Brampton immigration services and CICC credentials" : undefined} />
-          </div>
+          </div>}
         </div>
       </section>
 
+      {page.onThisPage?.length > 0 && (
+        <nav className="relative z-[2] mx-auto -mt-10 mb-10 w-[var(--container)] rounded-[16px] border border-[var(--border)] bg-[var(--surface)] px-5 py-4 shadow-[var(--shadow-soft)] max-[620px]:px-4" aria-label="On this page">
+          <p className="m-0 mb-3 text-[10px] font-extrabold uppercase tracking-[.15em] text-[var(--primary)]">On this page</p>
+          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+            {page.onThisPage.map((item) => (
+              <li key={item.id}>
+                <Link href={`#${item.id}`} className="inline-flex min-h-10 items-center rounded-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-[12px] font-bold text-[var(--ink)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]">{item.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
       {interactivePosition === "top" && interactiveSection}
 
-      {!isBramptonLocation && <section className="section relative z-[1] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16">
+      {!isBramptonLocation && !page.hideServicePlanSection && <section className="section relative z-[1] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16">
         <div className="section-inner mx-auto w-[var(--container)]">
           <ServiceSectionHeading eyebrow={isOinpPage ? "Ontario PNP planning" : "A sharper service plan"} title={isOinpPage ? "The OINP checks to complete before applying" : "Built around the decision your file needs"} lead={`Use the guide below to review ${title} requirements, evidence and next steps.`} />
           <div className="service-grid grid grid-cols-3 max-[1120px]:grid-cols-2 max-[620px]:grid-cols-1 gap-[15px]">
@@ -333,32 +360,32 @@ export default function ReferenceServicePage({ page, children, interactivePositi
         </div>
       </section>}
 
-      {!isBramptonLocation && <ServiceImageGallery page={page} />}
+      {!isBramptonLocation && !page.hideServiceImageGallery && <ServiceImageGallery page={page} />}
 
       {/* Keep the page's primary interaction close to the visual route guide.
           Supporting explanation and related content follow below it. */}
       {interactivePosition !== "top" && interactiveSection}
 
-      <section className="section relative z-[1] bg-[var(--surface-alt)] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16 alt">
+      {!page.hideServiceRouteGuide && <section className="section relative z-[1] bg-[var(--surface-alt)] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16 alt">
         <div className="section-inner mx-auto w-[var(--container)] service-route-layout grid grid-cols-[.82fr_1.18fr] items-center gap-[46px] max-[880px]:grid-cols-1 max-[880px]:gap-[35px]">
           <div className="service-route-copy reveal"><p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-['']">{isBramptonLocation ? "Brampton office and services" : "What this service covers"}</p><h2 className="max-w-[590px]">{isBramptonLocation ? "Plan the next step with clear local details" : "Map the requirements to your next move"}</h2><p className="!max-w-[520px] !m-[18px_0_0] !text-[var(--muted)] !text-[15px] !leading-[1.8]">{isBramptonLocation ? "Jump to office information, service options, the consultation process and questions from Brampton clients." : `Jump to the section that matches your current question about ${title}.`}</p><TemplateLink path={site.ctas.primary.href} className="btn btn-primary !mt-[25px]">{isBramptonLocation ? "Book a free consultation" : "Talk through your file"} <ArrowUpRight width={18} height={18} aria-hidden="true" /></TemplateLink></div>
           <ol className="guide-list service-route-list block m-0 p-0 list-none border-t border-[var(--border)]">{headings.map((heading, index) => <li className="reveal grid grid-cols-[46px_1fr_24px] items-center gap-4 border-b border-[var(--border)] py-[18px]" key={`${heading.text}-${index}`} style={{ '--delay': `${index * 50}ms` }}><span className="text-[var(--primary)] text-[11px] font-extrabold leading-none">0{index + 1}</span><div><strong className="!text-[var(--ink)] !text-[15px] !font-bold !leading-normal">{rebrand(heading.text)}</strong>{heading.summary && <p className="!m-[3px_0_0] !text-[var(--muted)] !text-[13px] !leading-[1.65]">{heading.summary}</p>}</div><ArrowUpRight className="text-[var(--primary)]" width={18} height={18} aria-hidden="true" /></li>)}</ol>
         </div>
-      </section>
+      </section>}
 
       <section className="section relative z-[1] py-[104px] max-[1120px]:py-[88px] max-[880px]:py-[76px] max-[620px]:py-16 service-reading-section">
         <div className="section-inner mx-auto w-[90%] max-[880px]:w-[calc(100%-48px)] max-[620px]:w-[var(--container)] service-reading-shell">
           <ServiceSectionHeading
-            eyebrow={isBramptonLocation ? "Brampton immigration support" : "Your service guide"}
-            title={isBramptonLocation ? "Office details, services and what to expect" : "The details that move the file forward"}
-            lead={isBramptonLocation ? "Review the services, office information and practical checks that help you decide what to do next." : `The sections below explain ${title} and point to the details to verify before applying.`}
+            eyebrow={page.contentEyebrow || (isBramptonLocation ? "Brampton immigration support" : "Your service guide")}
+            title={page.contentTitle || (isBramptonLocation ? "Office details, services and what to expect" : "The details that move the file forward")}
+            lead={page.contentLead || (isBramptonLocation ? "Review the services, office information and practical checks that help you decide what to do next." : `The sections below explain ${title} and point to the details to verify before applying.`)}
           />
           <article className="service-reading w-full max-w-none mx-auto reveal in">
             <div className="service-reading-layout grid grid-cols-[minmax(0,1.55fr)_minmax(300px,.9fr)] items-start gap-[42px] max-[1120px]:grid-cols-1 max-[1120px]:gap-9 max-[620px]:gap-7">
               <div className="service-reading-copy min-w-0">
                 {renderContentBlocks(leading, "leading", page, tableCounter)}
                 {sections.map((section, index) => {
-                  const keepFrameCopy = paragraphImageSection >= 0 && tableImageSection >= 0 && index === tableImageSection;
+                  const keepFrameCopy = !authoredOnly && paragraphImageSection >= 0 && tableImageSection >= 0 && index === tableImageSection;
                   const blocks = keepFrameCopy ? addFrameKeywordCopy(section, page) : section;
                   return (
                     <div className="service-content-full-width w-full" key={`content-section-${index}`}>
@@ -386,7 +413,7 @@ export default function ReferenceServicePage({ page, children, interactivePositi
               </div>
 
               <aside className="service-reading-rail grid gap-4 self-start min-[1121px]:sticky min-[1121px]:top-[132px]" aria-label={isBramptonLocation ? "Checks before retaining immigration help" : `${title} visual guide and key checks`}>
-                {!isBramptonLocation && <figure className="service-reading-visual group relative m-0 aspect-[16/10] min-h-[220px] overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-soft)] isolate">
+                {!isBramptonLocation && !page.hideServiceReadingImage && <figure className="service-reading-visual group relative m-0 aspect-[16/10] min-h-[220px] overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-soft)] isolate">
                   <Image
                     src={contentImages[0].src}
                     alt={contentImages[0].alt}
@@ -433,11 +460,11 @@ export default function ReferenceServicePage({ page, children, interactivePositi
         </section>
       )}
 
-      {pageFaqs.length > 0 && <ServiceFaqSection faqs={pageFaqs} isToolPage={isToolPage} />}
+      {pageFaqs.length > 0 && <ServiceFaqSection faqs={pageFaqs} isToolPage={isToolPage} id={page.faqSectionId} />}
 
-      <section className="cta-section py-[72px]"><div className="cta-shell flex items-center justify-between max-[880px]:items-start max-[880px]:flex-col !w-[var(--container)] !gap-10 mx-auto !p-0 !rounded-none !bg-transparent"><div><h2 className="!text-[clamp(30px,1.8rem+2.2vw,46px)] max-[880px]:!text-[clamp(30px,5.2vw,40px)] max-[620px]:!text-[clamp(29px,8.6vw,35px)] !leading-none !text-[var(--template-on-primary)]">{isBramptonLocation ? "Book a free consultation in Brampton" : "Ready to make the next step clearer?"}</h2><p className="!mt-3 !max-w-[650px] !text-[16px] !text-[color-mix(in_srgb,var(--template-on-primary)_80%,transparent)]">{isBramptonLocation ? "Bring your key dates and records. Meet with us at the Brampton office or online." : "Bring the key dates and records behind your question to a focused review."}</p></div><TemplateLink path={site.ctas.primary.href} className="btn !flex-none !px-6 !py-[17px] !bg-[var(--template-on-primary)] !text-[var(--cmg-dark-secondary)]">{isBramptonLocation ? "Book a free consultation" : "Book a Consultation"} <ArrowRight width={19} height={19} aria-hidden="true" /></TemplateLink></div></section>
+      <section id={page.closingCta?.id} className="cta-section py-[72px]"><div className="cta-shell flex items-center justify-between max-[880px]:items-start max-[880px]:flex-col !w-[var(--container)] !gap-10 mx-auto !p-0 !rounded-none !bg-transparent"><div><h2 className="!text-[clamp(30px,1.8rem+2.2vw,46px)] max-[880px]:!text-[clamp(30px,5.2vw,40px)] max-[620px]:!text-[clamp(29px,8.6vw,35px)] !leading-none !text-[var(--template-on-primary)]">{page.closingCta?.title || (isBramptonLocation ? "Book a free consultation in Brampton" : "Ready to make the next step clearer?")}</h2><p className="!mt-3 !max-w-[650px] !text-[16px] !text-[color-mix(in_srgb,var(--template-on-primary)_80%,transparent)]">{page.closingCta?.description || (isBramptonLocation ? "Bring your key dates and records. Meet with us at the Brampton office or online." : "Bring the key dates and records behind your question to a focused review.")}</p></div><TemplateLink path={page.closingCta?.href || site.ctas.primary.href} className="btn !flex-none !px-6 !py-[17px] !bg-[var(--template-on-primary)] !text-[var(--cmg-dark-secondary)]">{page.closingCta?.label || (isBramptonLocation ? "Book a free consultation" : "Book a Consultation")} <ArrowRight width={19} height={19} aria-hidden="true" /></TemplateLink></div></section>
 
-      <section className="service-transition-section border-t border-b border-[var(--template-border)] bg-[var(--template-secondary)] text-[var(--template-ink)] py-[58px] max-[620px]:py-11" aria-labelledby="service-transition-title">
+      {!page.hideTransitionSection && <section className="service-transition-section border-t border-b border-[var(--template-border)] bg-[var(--template-secondary)] text-[var(--template-ink)] py-[58px] max-[620px]:py-11" aria-labelledby="service-transition-title">
         <div className="service-transition-shell grid grid-cols-[minmax(0,1.08fr)_minmax(360px,.92fr)] items-center gap-12 w-[var(--container)] mx-auto max-[880px]:grid-cols-1 max-[880px]:gap-7 max-[620px]:gap-6">
           <div className="service-transition-copy">
             <p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-['']">{isBramptonLocation ? "Brampton immigration resources" : "Keep exploring your pathway"}</p>
@@ -455,7 +482,7 @@ export default function ReferenceServicePage({ page, children, interactivePositi
             </TemplateLink>
           </nav>
         </div>
-      </section>
+      </section>}
     </div>
   );
 }
