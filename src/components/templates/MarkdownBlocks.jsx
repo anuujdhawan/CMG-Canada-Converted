@@ -268,7 +268,7 @@ function renderTableCell(cell) {
   return <span className={cn(PREMIUM_BADGE, badgeClass)}>{renderInline(cell || "")}</span>;
 }
 
-function renderTable(rows) {
+function renderTable(rows, page) {
   const hasSeparator = rows.length > 1 && rows[1].every((c) => /^:?-{2,}:?$/.test(c));
   const isStatStrip = rows.length === 1 && rows[0].length >= 3;
   const header = hasSeparator ? rows[0] : rows.length > 1 ? rows[0] : null;
@@ -350,7 +350,11 @@ function renderTable(rows) {
 
   const presentation = getTablePresentation(header || []);
   return (
-      <div className={cn("my-7 max-h-[640px] overflow-auto max-[620px]:max-h-[560px] [isolation:isolate]", PREMIUM_DATA_SURFACE, PREMIUM_TOP_LINE)}>
+      <div className={cn("my-7 overflow-hidden [isolation:isolate]", PREMIUM_DATA_SURFACE, PREMIUM_TOP_LINE)}>
+        <div className="hidden items-center justify-center gap-2 border-b border-[color-mix(in_srgb,var(--template-primary)_22%,var(--template-border))] bg-[color-mix(in_srgb,var(--template-primary)_7%,var(--template-surface-alt))] px-4 py-2.5 text-[11px] font-bold text-[var(--template-primary)] max-[620px]:flex">
+          Scroll to view all columns <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </div>
+        <div className={cn("overflow-x-auto overscroll-x-contain", !page?.suppressTableSeoIntro && "max-h-[640px] overflow-y-auto max-[620px]:max-h-[560px]")} tabIndex={0} role="region" aria-label={`${presentation.label}, scroll horizontally to see all columns`}>
         <table className="w-full min-w-[480px] border-collapse text-center text-[14.5px]">
           <caption className="sr-only">{presentation.label}</caption>
         {header && (
@@ -396,11 +400,9 @@ function renderTable(rows) {
           ))}
         </tbody>
       </table>
+      </div>
       <div className="flex items-center justify-between gap-4 border-t border-[color-mix(in_srgb,var(--template-border)_78%,transparent)] px-4 py-3 max-[620px]:items-start max-[620px]:flex-col max-[620px]:gap-1">
         <span className={cn("text-[11px] font-semibold", PREMIUM_DATA_MUTED)}>Verify current details in the linked official source.</span>
-      </div>
-      <div className="hidden items-center justify-center gap-2 border-t border-[color-mix(in_srgb,var(--template-primary)_22%,var(--template-border))] bg-[color-mix(in_srgb,var(--template-primary)_7%,var(--template-surface-alt))] px-4 py-2.5 text-[11px] font-bold text-[var(--template-primary)] max-[620px]:flex">
-        Scroll to view all columns <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
       </div>
     </div>
   );
@@ -505,7 +507,7 @@ export function Block({ block, dark = false, lead = false, page, tableIndex = 0 
       return (
         <>
           {page && !page.suppressTableSeoIntro && <TableSeoIntro page={page} block={block} tableIndex={tableIndex} />}
-          {renderTable(block.rows)}
+          {renderTable(block.rows, page)}
         </>
       );
     case "quote":

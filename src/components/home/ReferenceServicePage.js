@@ -296,7 +296,7 @@ export default function ReferenceServicePage({ page, children, interactivePositi
   );
 
   return (
-    <div className="cmg-template-home cmg-template-service bg-[var(--bg)] text-[var(--ink)] [--container:min(1220px,calc(100%-40px))] max-[1120px]:[--container:min(1220px,calc(100%-32px))] max-[620px]:[--container:calc(100%-28px)] max-[620px]:text-[15px]" data-concept="nocturne">
+    <div className={cn("cmg-template-home cmg-template-service bg-[var(--bg)] text-[var(--ink)] [--container:min(1220px,calc(100%-40px))] max-[1120px]:[--container:min(1220px,calc(100%-32px))] max-[620px]:[--container:calc(100%-28px)] max-[620px]:text-[15px]", page.quickAnswer && "service-page--authored-guide")} data-concept="nocturne">
       <TemplateMotion />
       <section className="hero service-hero relative isolate before:absolute before:inset-0 before:z-[-2] before:pointer-events-none before:content-[''] after:absolute after:z-[-2] after:pointer-events-none after:content-[''] before:bg-[linear-gradient(180deg,color-mix(in_srgb,var(--cmg-template-deep-surface)_2%,transparent),color-mix(in_srgb,var(--bg)_52%,transparent)_145%)] after:top-[-180px] after:right-[-170px] after:h-[520px] after:w-[520px] after:rounded-full after:bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] after:blur-[80px] w-full overflow-hidden bg-transparent pb-20 min-[881px]:min-h-[max(880px,100svh)]" aria-labelledby="service-hero-title">
         <div className="ambient a" aria-hidden="true" />
@@ -309,16 +309,16 @@ export default function ReferenceServicePage({ page, children, interactivePositi
             <p className="eyebrow m-0 !mb-[18px] flex items-start gap-3 text-[var(--primary)] !font-extrabold !text-xs !leading-[1.65] tracking-[.18em] max-[480px]:tracking-[.09em] uppercase before:w-[38px] before:h-0.5 before:mt-1.5 before:flex-none before:bg-current before:content-[''] [text-shadow:0_1px_8px_color-mix(in_srgb,var(--cmg-template-deep-surface)_28%,transparent)]">Licensed Canadian immigration guidance</p>
             <h1 id="service-hero-title" className="max-w-[790px] text-[clamp(42px,2.2rem+3.4vw,66px)] !font-semibold max-[620px]:!font-extrabold !leading-[1.04] !tracking-[-.03em] max-[1120px]:!text-[clamp(36px,4.2vw,48px)] max-[620px]:!text-[clamp(24px,6.7vw,28px)] max-[1023.98px]:text-center max-[1023.98px]:mx-auto text-[var(--template-on-primary)] [text-shadow:0_2px_18px_color-mix(in_srgb,var(--cmg-template-deep-surface)_42%,transparent),0_1px_2px_color-mix(in_srgb,var(--cmg-template-deep-surface)_55%,transparent)]">{title}</h1>
             {page.author ? (
-              <p className="m-0 mt-4 text-xs font-semibold text-[color-mix(in_srgb,var(--template-on-primary)_78%,transparent)] max-[1023.98px]:text-center">
+              <p className="service-hero-byline m-0 mt-4 text-xs font-semibold text-[color-mix(in_srgb,var(--template-on-primary)_90%,transparent)] max-[1023.98px]:text-center">
                 By <a href={page.author.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{page.author.name}, {page.author.credential}</a>{page.lastUpdatedLabel ? ` · ${page.lastUpdatedLabel}` : ""}
               </p>
             ) : page.lastUpdatedLabel ? (
               <p className="m-0 mt-3 text-xs font-semibold text-[color-mix(in_srgb,var(--template-on-primary)_72%,transparent)] max-[1023.98px]:text-center">{page.lastUpdatedLabel}</p>
             ) : null}
             {page.quickAnswer ? (
-              <aside className="mt-6 max-w-[820px] rounded-[16px] bg-[var(--template-on-primary)] px-6 py-5 text-[var(--ink)] shadow-[0_16px_40px_color-mix(in_srgb,var(--cmg-template-deep-surface)_24%,transparent)] max-[620px]:px-4 max-[620px]:py-4" aria-label="Quick answer">
-                <span className="block text-[10px] font-extrabold uppercase tracking-[.15em] text-[var(--primary)]">Quick answer</span>
-                <p className="!m-0 !mt-2 !text-[14px] !leading-[1.75] !text-[var(--ink)]">{page.quickAnswer}</p>
+              <aside className="mt-6 max-w-[680px] max-[1023.98px]:mx-auto max-[1023.98px]:text-center" aria-label="Quick answer">
+                <span className="service-hero-answer-label block text-[11px] font-extrabold uppercase tracking-[.15em] text-[var(--template-on-primary)] [text-shadow:0_1px_8px_#000]">Quick answer</span>
+                <p className="lead !m-0 !mt-2 !text-[15px] !leading-[1.75]">{page.quickAnswer}</p>
               </aside>
             ) : (
               <p className="lead max-w-[680px] max-[1023.98px]:text-center max-[1023.98px]:mx-auto !mt-6 text-[color-mix(in_srgb,var(--template-on-primary)_82%,transparent)] [text-shadow:0_1px_10px_color-mix(in_srgb,var(--cmg-template-deep-surface)_48%,transparent)] text-[17px] leading-[1.8] max-[620px]:text-[15px]">{lead}</p>

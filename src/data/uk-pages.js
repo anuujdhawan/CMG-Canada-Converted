@@ -125,7 +125,7 @@ export const ukPages = [
     },
     heroSecondaryCta: { label: "Compare routes", href: "#routes" },
     quickAnswer:
-      "Move to Canada from the UK through a permanent-residence route such as Express Entry or a provincial nominee program. Temporary work, study or IEC participation may also fit; family sponsorship may be available if an eligible relationship and program rules apply. A UK address alone does not establish British citizenship or IEC eligibility. UK applicants for Express Entry still need an approved language test; an ECA, funds, police certificates and other evidence depend on the route and personal history.",
+      "Move to Canada from the UK through a route that fits your goals and circumstances. Compare permanent residence through Express Entry, provincial nomination or family sponsorship with temporary work, study and working holiday options. Each route has its own eligibility and document requirements.",
     author: {
       name: consultant.name,
       credential: `RCIC ${site.rcic.number}`,
@@ -138,11 +138,9 @@ export const ukPages = [
     status: "Content Ready",
     contentMode: "authored",
     suppressTableSeoIntro: true,
-    hideHeroVisual: true,
     hideServicePlanSection: true,
     hideServiceImageGallery: true,
     hideServiceRouteGuide: true,
-    hideServiceReadingImage: true,
     hideTransitionSection: true,
     faqSectionId: "faqs",
     contentEyebrow: "UK applicant guide",

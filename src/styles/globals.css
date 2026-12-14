@@ -1677,6 +1677,29 @@ html[data-theme="light"] .cmg-template-home .faq-item__answer p {
   body:has(.cmg-template-home) .site-header__nav-shell .header-logo-shell,
   body:has(.cmg-template-home) .site-header__nav-shell .header-logo-shell img { width: 86px; height: 44px; }
 }
+
+/* The UK guide follows the shared hero's light mobile contrast treatment. */
+@media (max-width: 880px) {
+  html[data-theme="light"] .service-page--authored-guide .service-hero-byline,
+  html[data-theme="light"] .service-page--authored-guide .service-hero-answer-label {
+    color: var(--cmg-light-ink) !important;
+    text-shadow: none !important;
+  }
+}
+
+.service-page--authored-guide .service-hero-byline {
+  line-height: 1.5;
+}
+
+.cmg-template-service.service-page--authored-guide .service-reading {
+  background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 28%), var(--surface);
+}
+
+.service-page--authored-guide .service-reading-copy .content-section-heading,
+.service-page--authored-guide #faqs,
+.service-page--authored-guide #assessment {
+  scroll-margin-top: 150px;
+}
 @media (max-width: 620px) {
   .cmg-template-home h2 { font-size: 33px; }
   body:has(.cmg-template-home) .site-header__nav-shell { margin: 0 1px; }
