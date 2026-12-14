@@ -85,6 +85,14 @@ These free Pexels photos were downloaded from the contributors’ photo pages an
 - `bc-pnp-draw-december-10-2026.webp` / `.jpg`: Luka Franzi, [Vancouver skyline and waterfront](https://www.pexels.com/photo/stunning-vancouver-skyline-and-waterfront-view-40300185/). Depicts Vancouver as geographic context; it is not a BC PNP office or invitation recipient.
 - `canada-holiday-travel-entry-checklist-2026.webp` / `.jpg`: Magic K, [Busy people on an airport terminal](https://www.pexels.com/photo/busy-people-on-the-airport-terminal-6726195/). Generic travel illustration; the people are not identified as immigration applicants or as travelling to Canada.
 
+## Images added December 14, 2026
+
+The two new article covers below were downloaded from Pexels and converted to 1600×900 WebP covers and 1200×630 JPEG social previews. The Pexels License allows free use and modification; credit is not required, but source details are retained here. The RCIP cover replaces the previous town image because its location could not be verified.
+
+- express-entry-cec-invitation-notice-2026.webp / .jpg: SHVETS production, [Man working on a laptop in an office](https://www.pexels.com/photo/man-working-on-laptop-in-an-office-9052865/). Illustrative photo of a person reviewing papers beside a laptop; it is not an IRCC account or a client file.
+- lmia-job-match-removed-2026.webp / .jpg: Sora Shimazaki, [Professional interviewing an applicant](https://www.pexels.com/photo/professional-man-interviewing-an-applicant-5668863/). Illustrates a recruitment interview; it does not depict an LMIA assessment or a Canadian employer.
+- rural-community-immigration-program-north-bay-2027.webp / .jpg: Hayden Soloviev, [North Bay, Ontario](https://commons.wikimedia.org/wiki/File:North_Bay,_Ontario.jpg), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The image was resized and cropped from the original. North Bay is one of the communities named by IRCC for the rural program; the photograph does not depict an applicant or program office.
+
 ## Topic-matched article hero backdrops checked December 11, 2026
 
 The resource hero uses the existing layout and wash treatment. These two posts now select a geographically or contextually relevant backdrop instead of the shared Toronto skyline; their separate cover images above remain in use for the article body and blog cards.

@@ -14,7 +14,7 @@ const article = {
   slug: "rural-community-immigration-pilot-canada",
 
   quickAnswer:
-    "As of November 2026, the Rural Community Immigration Pilot is scheduled to close on January 1, 2027, while IRCC prepares a permanent Rural Community Immigration Program. Until the transition, an RCIP application still depends on a designated employer, a participating community, a recommendation and the pilot's current criteria. Verify dates and intake details with IRCC before you plan.",
+    "For RCIP Canada 2027, IRCC says the pilot closes January 1, 2027. If your community recommendation is dated December 31, 2026 or earlier, apply for permanent residence before it expires. Applications already received will keep processing, and eligible applicants may still seek a work permit. The new Rural Community Immigration Program opens January 1, 2027, with its own instructions.",
 
   keyTakeaways: [
     "The pilot needs a designated employer, a genuine job offer in a participating community, and a recommendation from that community.",
@@ -23,7 +23,9 @@ const article = {
     "You must show settlement funds for yourself and your family unless the pilot exempts you because you already work in the community.",
     "The recommendation is not a permanent residence approval; it is the community’s endorsement that lets you apply to IRCC.",
     "Rural immigration Canada rewards commitment — the application includes a promise to live and work in the community.",
-    "IRCC announced a permanent Rural Community Immigration Program on November 9, 2026. Check its published implementation details separately from the pilot's rules.",
+    "RCIP closes January 1, 2027. A recommendation dated December 31, 2026 or earlier must be used to apply for permanent residence before it expires.",
+    "IRCC says RCIP applications already received continue processing; eligible applicants may still apply for a work permit.",
+    "The Rural Community Immigration Program opens January 1, 2027. Check its requirements separately rather than assuming the pilot rules carry over.",
   ],
 
   sections: [
@@ -32,13 +34,39 @@ const article = {
       heading: "What is the Rural Community Immigration Pilot?",
       body: [
         "The Rural Community Immigration Pilot is a permanent residence route for foreign workers who take a genuine job in a smaller Canadian community. It exists because many rural employers cannot fill skilled and essential roles locally, and because a newcomer who arrives with a job and a community behind them is more likely to stay.",
-        "There is an upcoming transition to keep in view: IRCC says the pilot will close on January 1, 2027, and announced a permanent Rural Community Immigration Program on November 9, 2026. The announcement does not make the new program's application rules interchangeable with the current pilot. Check IRCC's latest instructions for the program and dates that apply to you.",
+        "The date now matters as much as the community: RCIP closes January 1, 2027. IRCC’s November 9 announcement says the new Rural Community Immigration Program opens January 1, 2027. The two names may sound similar, but they refer to separate sets of program instructions. Check which one can apply to your stage before you build a plan around either route.",
         "The pilot is not run by IRCC alone. A community has to opt in, and its economic development organisation has to be willing to assess employers and candidates. That local filter is the defining feature: the federal department assesses the permanent residence application, but the community decides first whether your job and your profile are worth recommending.",
         "Because the participating communities and their criteria are set locally, the pilot looks different from one place to another. Some communities prioritise healthcare roles, others trades, transport or food processing. The current list of communities and the priorities each one publishes are the starting point for any plan, and that list changes.",
       ],
       callout: {
         label: "What this means for you",
         text: "Before you look at any federal form, confirm that the community you are targeting is currently participating and that your occupation is one it actually needs.",
+      },
+    },
+    {
+      id: "pilot-transition-deadlines",
+      heading: "What happens to RCIP recommendations and applications at the transition?",
+      body: [
+        "IRCC’s current instructions are clear about the pilot’s final date. The pilot closes on January 1, 2027. If your community recommendation is dated December 31, 2026 or earlier, you must submit the permanent-residence application before that recommendation expires. The date printed on the recommendation and its expiry matter; do not assume that a recommendation issued near year-end is automatically valid after the transition.",
+        "The rule is not that every recommendation holder must file by December 31. It is that a qualifying recommendation dated on or before that date must be used before its own expiry. Apply through the PR Portal and follow the current document checklist. If you are close to expiry, confirm the date on your certificate and act promptly rather than treating an incomplete application as filed.",
+        "IRCC says RCIP applications already received continue processing. Eligible applicants may also still apply for a work permit while their permanent-residence file is processed. A work permit has separate eligibility and conditions, so this statement does not automatically extend anyone’s current status or authorize work for a different employer.",
+        "If you do not have a recommendation under the pilot, IRCC directs candidates to the new permanent Rural Community Immigration Program, which opens January 1, 2027. The new program has its own instructions and eligibility checks. The announcement does not say that an incomplete RCIP file, a job offer or a community conversation automatically transfers into a new application.",
+        "For anyone trying to decide whether to rush, pause or start over, begin with the document you actually hold: a recommendation certificate, a submitted PR application, a work permit or none of these. The next step depends on that status. Use IRCC’s live pages and ask the community organization about its intake process before spending money or making a travel or work decision.",
+        "In other words, the RCIP recommendation December 31, 2026 cutoff identifies which dated recommendations can still support a pilot application; it does not replace each certificate’s expiry date. RCIP Canada 2027 candidates should keep the old pilot and the new permanent program distinct in their notes and forms.",
+      ],
+      table: {
+        caption: "IRCC’s published transition instructions for RCIP applicants",
+        columns: ["Your current position", "What IRCC says", "Practical next check"],
+        rows: [
+          ["Recommendation dated December 31, 2026 or earlier", "Apply for permanent residence before the recommendation expires", "Check the certificate expiry and submit through the PR Portal in time"],
+          ["Permanent-residence application already received", "IRCC will continue processing applications already received", "Monitor the application account and respond to IRCC requests"],
+          ["No recommendation under the pilot", "Explore the new Rural Community Immigration Program, opening January 1, 2027", "Read the new program’s own eligibility and community instructions"],
+          ["Eligible RCIP applicant who needs to work while PR is processed", "May still apply for a work permit if eligible", "Check work-permit eligibility and current status separately"],
+        ],
+      },
+      callout: {
+        label: "The date to confirm on your document",
+        text: "A recommendation must be dated on or before December 31, 2026 and used before it expires. Check the actual certificate and current IRCC instructions before filing.",
       },
     },
     {
@@ -211,6 +239,14 @@ const article = {
     {
       "question": "Can an international graduate use RCIP without one year of work experience?",
       "answer": "Some graduates can qualify for the work-experience exemption if they completed an eligible credential at a public post-secondary school in the recommending community and meet the study-duration, timing and in-community residence conditions. The exemption is specific, so compare your program and dates with IRCC’s checklist before relying on it."
+    },
+    {
+      "question": "When does the Rural Community Immigration Pilot close?",
+      "answer": "IRCC says the Rural Community Immigration Pilot closes on January 1, 2027. If your community recommendation is dated December 31, 2026 or earlier, you must apply for permanent residence before that certificate expires. A recommendation’s issue date and its expiry date are both important, so check the document itself."
+    },
+    {
+      "question": "What happens if I already submitted an RCIP permanent-residence application?",
+      "answer": "IRCC says it will continue processing applications it has already received. Keep checking your account, respond to requests and maintain any temporary status you need under its own rules. If you are eligible, you may still apply for a work permit while the PR application is being processed."
     }
   ],
 
@@ -229,6 +265,14 @@ const article = {
     {
       "label": "IRCC — Permanent Rural Community Immigration Program announcement",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/canada-creates-a-permanent-immigration-pathway-to-help-rural-communities-attract-and-retain-talent0.html"
+    },
+    {
+      "label": "IRCC — Pilot applicants: apply for permanent residence",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/permanent-residence/apply.html"
+    },
+    {
+      "label": "IRCC — Rural Community Immigration Program opens January 1, 2027",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration-program.html"
     },
     {
       "label": "IRCC — Check processing times",
