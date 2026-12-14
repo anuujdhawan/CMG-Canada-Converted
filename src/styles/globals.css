@@ -1680,8 +1680,7 @@ html[data-theme="light"] .cmg-template-home .faq-item__answer p {
 
 /* The UK guide follows the shared hero's light mobile contrast treatment. */
 @media (max-width: 880px) {
-  html[data-theme="light"] .service-page--authored-guide .service-hero-byline,
-  html[data-theme="light"] .service-page--authored-guide .service-hero-answer-label {
+  html[data-theme="light"] .service-page--authored-guide .service-hero-byline {
     color: var(--cmg-light-ink) !important;
     text-shadow: none !important;
   }
@@ -1700,6 +1699,7 @@ html[data-theme="light"] .cmg-template-home .faq-item__answer p {
 .service-page--authored-guide #assessment {
   scroll-margin-top: 150px;
 }
+
 @media (max-width: 620px) {
   .cmg-template-home h2 { font-size: 33px; }
   body:has(.cmg-template-home) .site-header__nav-shell { margin: 0 1px; }

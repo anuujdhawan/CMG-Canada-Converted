@@ -13,6 +13,7 @@ import WhatsAppBubble from "@/components/layout/WhatsAppBubble";
 import CallBubble from "@/components/layout/CallBubble";
 import ConsultationModal from "@/components/layout/ConsultationModal";
 import GuidedChatbotShell from "@/components/chatbot/GuidedChatbotShell";
+import SiteContactActions from "@/components/layout/SiteContactActions";
 import PageChrome from "@/components/layout/PageChrome";
 import OntarioPrLandingHeader from "@/components/landing/OntarioPrLandingHeader";
 
@@ -269,10 +270,8 @@ export default function RootLayout({ children }) {
             <>
               <Footer />
               <StickyMobileCTA />
-              <WhatsAppBubble />
-              <CallBubble />
+              <SiteContactActions whatsappHref={whatsappUrl} />
               <ConsultationModal />
-              <GuidedChatbotShell whatsappHref={whatsappUrl} />
             </>
           }
           landingAfter={

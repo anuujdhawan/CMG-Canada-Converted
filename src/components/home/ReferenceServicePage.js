@@ -317,7 +317,7 @@ export default function ReferenceServicePage({ page, children, interactivePositi
             ) : null}
             {page.quickAnswer ? (
               <aside className="mt-6 max-w-[680px] max-[1023.98px]:mx-auto max-[1023.98px]:text-center" aria-label="Quick answer">
-                <span className="service-hero-answer-label block text-[11px] font-extrabold uppercase tracking-[.15em] text-[var(--template-on-primary)] [text-shadow:0_1px_8px_#000]">Quick answer</span>
+                <span className="lead block !m-0 !text-[11px] font-extrabold uppercase tracking-[.15em]">Quick answer</span>
                 <p className="lead !m-0 !mt-2 !text-[15px] !leading-[1.75]">{page.quickAnswer}</p>
               </aside>
             ) : (
