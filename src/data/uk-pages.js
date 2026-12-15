@@ -21,6 +21,7 @@ const OFFICIAL = {
   processingTimes: "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html",
   expressEntryStatus: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/apply-permanent-residence/check-your-status.html",
   fees: "https://ircc.canada.ca/English/information/fees/fees.asp",
+  exchangeRate: "https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/",
   crs: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html",
   iec: "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec.html",
   iecEligibility: "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/eligibility.html?selection=gb-wh",
@@ -125,15 +126,15 @@ export const ukPages = [
     },
     heroSecondaryCta: { label: "Compare routes", href: "#routes" },
     quickAnswer:
-      "Move to Canada from the UK through a route that fits your goals and circumstances. Compare permanent residence through Express Entry, provincial nomination or family sponsorship with temporary work, study and working holiday options. Each route has its own eligibility and document requirements.",
+      "British citizens can move to Canada if they qualify for a route such as Express Entry, provincial nomination, family sponsorship, work, study or International Experience Canada. Eligibility depends on the program. IRCC aims to process many complete Express Entry applications within six months, after invitation and submission.",
     author: {
       name: consultant.name,
       credential: `RCIC ${site.rcic.number}`,
       role: consultant.role,
       url: OFFICIAL.ciccProfile,
     },
-    lastUpdatedLabel: "Updated 14 December 2026",
-    lastModified: "2026-12-14",
+    lastUpdatedLabel: "Updated 15 December 2026",
+    lastModified: "2026-12-15",
     priority: 0.9,
     status: "Content Ready",
     contentMode: "authored",
@@ -215,6 +216,24 @@ export const ukPages = [
         type: "paragraph",
         text: `British citizenship can affect travel and IEC eligibility, but it is not the same as living in the UK. If you hold another passport or dual nationality, check the rules for the passport and program you will actually use. A temporary permit does not automatically become permanent residence.`,
       },
+      { type: "heading", level: 3, text: "Route outcomes, timing and government fees" },
+      {
+        type: "paragraph",
+        text: `These are starting points. Processing times vary and exclude preparation and invitation waits. Fees are in Canadian dollars and may exclude biometrics, medicals and other charges. Check the [IRCC fee list](${OFFICIAL.fees}) and [processing times](${OFFICIAL.processingTimes}) before applying.`,
+      },
+      {
+        type: "table",
+        rows: [
+          ["Route", "PR and timing", "Government fees"],
+          ["Express Entry", "A route to PR after invitation and approval. IRCC aims to process many complete applications within 6 months.", "CAD $1,590 per principal applicant, including the right of PR fee. Biometrics may be extra."],
+          ["Provincial Nominee Program", "A nomination can lead to PR. Provincial and federal stages vary.", "Federal economic PR fee plus any provincial fee."],
+          ["International Experience Canada", "Temporary work. A later PR application requires separate eligibility. Pool and permit timing vary.", "CAD $187.75 IEC fee, plus CAD $100 open work permit holder fee for Working Holiday."],
+          ["Work permit", "Temporary permission. Canadian work experience may support a separate PR route. Timing varies.", "Usually CAD $155 for a work permit. Other fees may apply."],
+          ["Study permit", "Temporary permission. A PGWP and later PR each have separate requirements. Timing varies.", "CAD $150 per study permit."],
+          ["Family sponsorship", "Can lead to PR if approved. Timing depends on the sponsorship category and processing location.", "See the IRCC fee list for the family category."],
+          ["Visitor eTA or visa", "A visit does not itself lead to PR. Some eTAs are approved quickly, while others take longer.", "CAD $7 for an eTA or CAD $100 for a visitor visa per person."],
+        ],
+      },
       {
         type: "heading",
         level: 2,
@@ -224,6 +243,46 @@ export const ukPages = [
       {
         type: "paragraph",
         text: "Yes. Eligible UK citizens and UK residents can use the same federal Express Entry programs as other applicants; there is no separate UK permanent-residence stream. First qualify for a participating program, then your CRS profile may be considered in an invitation round that fits its rules.",
+      },
+      { type: "heading", level: 3, text: "Worked example of a CRS score" },
+      {
+        type: "paragraph",
+        text: "Consider a single applicant aged 32 with a bachelor’s degree assessed as equivalent to a Canadian bachelor’s, four years of qualifying foreign skilled work and IELTS General Training scores of 8 in listening and 7 in reading, writing and speaking. Assume no Canadian work experience, French results or additional points.",
+      },
+      {
+        type: "table",
+        rows: [
+          ["Factor", "Points"],
+          ["Age", "94"],
+          ["Education", "120"],
+          ["First official language, CLB 9 in all abilities", "124"],
+          ["Education and language transferability", "25"],
+          ["Foreign work and language transferability", "50"],
+          ["Estimated CRS", "413"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: `This example does not establish program eligibility or guarantee an invitation. An eligible Express Entry aligned provincial nomination can add 600 points. French proficiency and category eligibility have separate requirements. Try the [CRS calculator](/tools/express-entry-crs-calculator) and check [IRCC’s scoring criteria](${OFFICIAL.crs}).`,
+      },
+      { type: "heading", level: 3, text: "Recent Express Entry invitation rounds" },
+      {
+        type: "paragraph",
+        text: `The four most recent rounds in the [official IRCC feed](https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_123_en.json) checked on 15 December 2026 are shown below. Each round has its own eligibility criteria.`,
+      },
+      {
+        type: "table",
+        rows: [
+          ["Round type", "Date", "Invitations", "Lowest CRS"],
+          ["Skilled Military Recruits", "14 December 2026", "2", "367"],
+          ["Canadian Experience Class", "9 December 2026", "6,000", "550"],
+          ["Provincial Nominee Program", "7 December 2026", "717", "688"],
+          ["STEM occupations", "26 November 2026", "600", "547"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: `A lower cutoff in a targeted round only applies to eligible candidates. See the [live draw tracker](/immigration-draws) for newer rounds and [IRCC’s invitation instructions](${OFFICIAL.expressEntryRounds}) for the full criteria.`,
       },
       {
         type: "paragraph",
@@ -332,6 +391,25 @@ export const ukPages = [
         level: 2,
         id: "costs",
         text: "How much does it cost to move to Canada from the UK?",
+      },
+      {
+        type: "paragraph",
+        text: `For a single economic immigration applicant, the federal PR processing and right of PR fees total CAD $1,590. Biometrics and other costs may be extra. Settlement funds are a separate requirement for applicable programs. The GBP estimates below use the [Bank of Canada daily rate](${OFFICIAL.exchangeRate}) for 14 December 2026 of GBP 1 = CAD 1.8554.`,
+      },
+      {
+        type: "table",
+        rows: [
+          ["Item", "CAD", "Approximate GBP"],
+          ["PR processing fee, per principal applicant", "$990", "£533.58"],
+          ["Right of permanent residence fee, per adult", "$600", "£323.38"],
+          ["Biometrics, per person if required", "$85", "£45.81"],
+          ["Settlement funds, family of 1", "$15,263", "£8,226.26"],
+          ["Settlement funds, family of 4", "$28,362", "£15,286.19"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: `Settlement funds are not a fee. Canadian Experience Class applicants and applicants who are authorized to work in Canada and have a valid job offer do not need to show settlement funds under these IRCC rules. Check [current proof-of-funds requirements](${OFFICIAL.proofFunds}) for family size and exemptions. Exchange rates and fees can change. Allow for language tests, education assessments, police certificates, medicals and travel where applicable.`,
       },
       {
         type: "paragraph",

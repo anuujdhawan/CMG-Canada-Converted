@@ -153,6 +153,27 @@ export function pageStructuredData(page, { includeFaq = true, pageType = "WebPag
     });
   }
 
+  if (isUkLandingPage && page.author) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": `${url}#article`,
+      headline: page.h1,
+      description: page.seo?.description || site.description,
+      inLanguage: pageLanguage,
+      ...(page.meta?.lastModified ? { dateModified: page.meta.lastModified } : {}),
+      mainEntityOfPage: { "@id": `${url}#webpage` },
+      author: {
+        "@type": "Person",
+        name: page.author.name,
+        jobTitle: page.author.role,
+        identifier: site.rcic.number,
+        url: page.author.url,
+      },
+      publisher: { "@id": organizationId },
+    });
+  }
+
   if (page.path.startsWith("/blog/")) {
     schemas.push({
       "@context": "https://schema.org",
