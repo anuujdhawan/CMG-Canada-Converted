@@ -219,19 +219,19 @@ export const ukPages = [
       { type: "heading", level: 3, text: "Route outcomes, timing and government fees" },
       {
         type: "paragraph",
-        text: `These are starting points. Processing times vary and exclude preparation and invitation waits. Fees are in Canadian dollars and may exclude biometrics, medicals and other charges. Check the [IRCC fee list](${OFFICIAL.fees}) and [processing times](${OFFICIAL.processingTimes}) before applying.`,
+        text: `These are approximate GBP conversions using the Bank of Canada rate for 15 December 2026, GBP 1 = CAD 1.8508. IRCC collects fees in CAD. Processing times vary and exclude preparation and invitation waits. Biometrics and other charges may be extra. Check the [IRCC fee list](${OFFICIAL.fees}) and [processing times](${OFFICIAL.processingTimes}) before applying.`,
       },
       {
         type: "table",
         rows: [
-          ["Route", "PR and timing", "Government fees"],
-          ["Express Entry", "A route to PR after invitation and approval. IRCC aims to process many complete applications within 6 months.", "CAD $1,590 per principal applicant, including the right of PR fee. Biometrics may be extra."],
-          ["Provincial Nominee Program", "A nomination can lead to PR. Provincial and federal stages vary.", "Federal economic PR fee plus any provincial fee."],
-          ["International Experience Canada", "Temporary work. A later PR application requires separate eligibility. Pool and permit timing vary.", "CAD $187.75 IEC fee, plus CAD $100 open work permit holder fee for Working Holiday."],
-          ["Work permit", "Temporary permission. Canadian work experience may support a separate PR route. Timing varies.", "Usually CAD $155 for a work permit. Other fees may apply."],
-          ["Study permit", "Temporary permission. A PGWP and later PR each have separate requirements. Timing varies.", "CAD $150 per study permit."],
+          ["Route", "PR and timing", "Approximate government fees in GBP"],
+          ["Express Entry", "A route to PR after invitation and approval. IRCC aims to process many complete applications within 6 months.", "About £859 per principal applicant, including the right of PR fee. Biometrics may be extra."],
+          ["Provincial Nominee Program", "A nomination can lead to PR. Provincial and federal stages vary.", "About £859 federal economic PR fee, plus any provincial fee."],
+          ["International Experience Canada", "Temporary work. A later PR application requires separate eligibility. Pool and permit timing vary.", "About £101.44 IEC fee, plus £54.03 for the Working Holiday open work permit holder fee."],
+          ["Work permit", "Temporary permission. Canadian work experience may support a separate PR route. Timing varies.", "Usually about £83.75. Other fees may apply."],
+          ["Study permit", "Temporary permission. A PGWP and later PR each have separate requirements. Timing varies.", "About £81.05 per study permit."],
           ["Family sponsorship", "Can lead to PR if approved. Timing depends on the sponsorship category and processing location.", "See the IRCC fee list for the family category."],
-          ["Visitor eTA or visa", "A visit does not itself lead to PR. Some eTAs are approved quickly, while others take longer.", "CAD $7 for an eTA or CAD $100 for a visitor visa per person."],
+          ["Visitor eTA or visa", "A visit does not itself lead to PR. Some eTAs are approved quickly, while others take longer.", "About £3.78 for an eTA or £54.03 for a visitor visa per person."],
         ],
       },
       {
@@ -394,17 +394,17 @@ export const ukPages = [
       },
       {
         type: "paragraph",
-        text: `For a single economic immigration applicant, the federal PR processing and right of PR fees total CAD $1,590. Biometrics and other costs may be extra. Settlement funds are a separate requirement for applicable programs. The GBP estimates below use the [Bank of Canada daily rate](${OFFICIAL.exchangeRate}) for 14 December 2026 of GBP 1 = CAD 1.8554.`,
+        text: `For a single economic immigration applicant, federal PR processing and right of PR fees total about £859.09 at the [Bank of Canada rate](${OFFICIAL.exchangeRate}) for 15 December 2026 of GBP 1 = CAD 1.8508. IRCC collects these fees in CAD. Biometrics and other costs may be extra. Settlement funds are a separate requirement for applicable programs.`,
       },
       {
         type: "table",
         rows: [
-          ["Item", "CAD", "Approximate GBP"],
-          ["PR processing fee, per principal applicant", "$990", "£533.58"],
-          ["Right of permanent residence fee, per adult", "$600", "£323.38"],
-          ["Biometrics, per person if required", "$85", "£45.81"],
-          ["Settlement funds, family of 1", "$15,263", "£8,226.26"],
-          ["Settlement funds, family of 4", "$28,362", "£15,286.19"],
+          ["Item", "Approximate GBP"],
+          ["PR processing fee, per principal applicant", "£534.90"],
+          ["Right of permanent residence fee, per adult", "£324.18"],
+          ["Biometrics, per person if required", "£45.93"],
+          ["Settlement funds, family of 1", "£8,246.70"],
+          ["Settlement funds, family of 4", "£15,324.18"],
         ],
       },
       {
