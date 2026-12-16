@@ -87,6 +87,11 @@ import irccSeptember2026ApplicationInventoryGuide from "./ircc-september-2026-ap
 import oecdCanadaPermanentMigration2025WhatItMeans from "./oecd-canada-permanent-migration-2025-what-it-means";
 import bramptonIrccRestorationFeesDecember2026 from "./brampton/brampton-ircc-restoration-fees-december-2026";
 import iec2027SeasonPreparation from "./iec-2027-season-preparation";
+import iec2027WorkingHolidayJobOfferDraws from "./iec-2027-working-holiday-job-offer-draws";
+import manitobaEntrepreneurPathway2026Requirements from "./manitoba-entrepreneur-pathway-2026-requirements";
+import albertaAaipRegulatedProfessionPointsDecember2026 from "./alberta-aaip-regulated-profession-points-december-2026";
+import expressEntryResearchersCategoryNoc412002026 from "./express-entry-researchers-category-noc-41200-2026";
+import francophoneImmigrationOutsideQuebecTargets20272029 from "./francophone-immigration-outside-quebec-targets-2027-2029";
 import bcPnpNovember262026Invitations from "./bc-pnp-november-26-2026-invitations";
 import albertaAaipNovember2026Update from "./alberta-aaip-november-2026-update";
 import cbsaRabcTelephoneReportingDecember2026 from "./cbsa-rabc-telephone-reporting-december-2026";
@@ -129,6 +134,11 @@ export const BLOG_ARTICLES = {
   "oecd-canada-permanent-migration-2025-what-it-means": oecdCanadaPermanentMigration2025WhatItMeans,
   "brampton-ircc-restoration-fees-december-2026": bramptonIrccRestorationFeesDecember2026,
   "iec-2027-season-preparation": iec2027SeasonPreparation,
+  "iec-2027-working-holiday-job-offer-draws": iec2027WorkingHolidayJobOfferDraws,
+  "manitoba-entrepreneur-pathway-2026-requirements": manitobaEntrepreneurPathway2026Requirements,
+  "alberta-aaip-regulated-profession-points-december-2026": albertaAaipRegulatedProfessionPointsDecember2026,
+  "express-entry-researchers-category-noc-41200-2026": expressEntryResearchersCategoryNoc412002026,
+  "francophone-immigration-outside-quebec-targets-2027-2029": francophoneImmigrationOutsideQuebecTargets20272029,
   "bc-pnp-november-26-2026-invitations": bcPnpNovember262026Invitations,
   "alberta-aaip-november-2026-update": albertaAaipNovember2026Update,
   "cbsa-rabc-telephone-reporting-december-2026": cbsaRabcTelephoneReportingDecember2026,

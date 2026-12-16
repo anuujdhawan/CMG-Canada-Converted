@@ -99,3 +99,13 @@ The resource hero uses the existing layout and wash treatment. These two posts n
 
 - BC PNP draw article: `public/images/pages/vancouver-harbour.webp` — Anthony Maw, [Vancouver downtown and False Creek from Kitsilano Burrard Bridge](https://unsplash.com/photos/boats-docked-in-a-harbor-with-city-skyline-background-NoMLQqe3c4M). Free under the [Unsplash License](https://unsplash.com/license); location is Vancouver, British Columbia, and the photo does not depict an immigration office or applicant.
 - Holiday travel article: `public/images/blog/canada-visitor-record-airport-waiting.webp` — JESHOOTS.com, [Man in an airport waiting for boarding](https://www.pexels.com/photo/man-in-airport-waiting-for-boarding-on-plane-1201995/). Free under the [Pexels License](https://www.pexels.com/license/); generic airport travel context, not a CMG client or identified traveller to Canada.
+
+## AI-generated covers added December 16, 2026
+
+The following original illustrative images were generated with OpenAI ImageGen for their respective articles. Production WebP files are 1600×900; JPEG files are optimized 1200×630 social previews. The people and workplaces are fictional and do not depict CMG clients, applicants, employers, researchers or government officials.
+
+- `iec-2027-working-holiday-job-offer.webp` / `.jpg`: A candidate and small-business owner discuss a written job offer in a Canadian winter setting; illustrates the IEC Working Holiday job-offer draws.
+- `manitoba-entrepreneur-pathway.webp` / `.jpg`: A small-business owner reviews financial papers with an adviser in a shop; illustrates business planning and the Manitoba Entrepreneur Pathway. No specific city landmark is implied.
+- `alberta-aaip-professional-occupation.webp` / `.jpg`: An engineer reviews blueprints with Calgary’s skyline in the background; illustrates Alberta’s regulated-profession points list.
+- `express-entry-researcher-noc-41200.webp` / `.jpg`: A professor holds a document in an academic workspace; illustrates IRCC’s Express Entry researcher update.
+- `francophone-immigration-outside-quebec.webp` / `.jpg`: A family speaks with a community volunteer in a welcoming community space; illustrates French-speaking settlement pathways outside Quebec.

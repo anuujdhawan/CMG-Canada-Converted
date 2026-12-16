@@ -21,3 +21,13 @@ License: [Pexels License](https://www.pexels.com/legal-pages/license/)
 Pexels assets were downloaded and converted to local 1600×900 WebP covers and 1200×630 JPEG social previews. The North Bay Commons photo was resized and cropped; attribution and license links are preserved above.
 
 Image filenames describe the subject or use without repeating keyword variants. Alt text is based on what is visible in the crop, concise, and does not suggest that the stock models are clients.
+
+## AI-generated article images created December 16, 2026
+
+These five original illustrative covers were generated with OpenAI ImageGen for the articles listed below. They were reviewed against the article subject before use. Each production cover is a 1600×900 WebP; a separate 1200×630 JPEG is used for social metadata. The people and settings are illustrative and are not CMG clients, applicants, employers, researchers or government officials.
+
+- `iec-2027-working-holiday-job-offer.webp` / `.jpg`: A candidate and small-business owner discuss a written job offer in a Canadian winter setting; used for the 2027 IEC Working Holiday job-offer draw guide.
+- `manitoba-entrepreneur-pathway.webp` / `.jpg`: A small-business owner reviews financial and business papers with an adviser in a shop; used for the Manitoba Entrepreneur Pathway requirements guide. The scene is generic and is not presented as a specific Winnipeg landmark.
+- `alberta-aaip-professional-occupation.webp` / `.jpg`: An engineer reviews blueprints with Calgary’s skyline in the background; used for Alberta’s regulated-profession points update.
+- `express-entry-researcher-noc-41200.webp` / `.jpg`: A university professor holds a document during a discussion in an academic workspace; used for IRCC’s NOC 41200 researcher update.
+- `francophone-immigration-outside-quebec.webp` / `.jpg`: A family speaks with a community volunteer in a welcoming community space; used for French-speaking immigration pathways outside Quebec.
