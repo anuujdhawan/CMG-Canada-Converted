@@ -66,6 +66,13 @@ const OFFICIAL_DOMAINS = [
   "gov.nl.ca",
   "yukon.ca",
   "princeedwardisland.ca",
+  "cno.org",
+  "nnas.ca",
+  "cfpc.ca",
+  "cpso.on.ca",
+  "touchstoneinstitute.ca",
+  "skilledtradesontario.ca",
+  "red-seal.ca",
 ];
 
 const failures = [];
@@ -122,6 +129,11 @@ function liveRoutes() {
   addAll(readJson("pageData/route-map.json"));
   addAll(list(readJson("src/data/cmg-pages.json")));
   addAll(list(readJson("src/data/cmg-legal.json")));
+  // The UK landing page is authored in a dedicated JS module and is included
+  // by getCmgPages(), so make its canonical route visible to this link audit.
+  const ukPageSource = fs.readFileSync(path.join(root, "src/data/uk-pages.js"), "utf8");
+  const ukPath = ukPageSource.match(/const ukPath = "([^"]+)"/)?.[1];
+  if (ukPath) routes.add(ukPath);
   // City pages are generated from CITY_LINKS in this JS data module rather
   // than listed in cmg-pages.json, so include their canonical routes here.
   routes.add("/locations");

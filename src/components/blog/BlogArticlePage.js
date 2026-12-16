@@ -189,6 +189,13 @@ const OFFICIAL_SOURCE_HOSTS = [
   "brampton.ca",
   "college-ic.ca",
   "lso.ca",
+  "cno.org",
+  "nnas.ca",
+  "cfpc.ca",
+  "cpso.on.ca",
+  "touchstoneinstitute.ca",
+  "skilledtradesontario.ca",
+  "red-seal.ca",
   "statcan.gc.ca",
 ];
 const LINK_LABEL_STOP_WORDS = new Set([
@@ -355,7 +362,9 @@ function ArticleParagraph({ text, citationLinks = {}, inlineLinks = {} }) {
 
         const inlineLink = inlineEntries.find(([label]) => label.toLowerCase() === part.toLowerCase());
         if (inlineLink) {
-          return <a key={`inline-${index}`} href={inlineLink[1]} target="_blank" rel="noopener noreferrer" className={ARTICLE_LINK_CLASS}>{part}</a>;
+          return inlineLink[1].startsWith("/")
+            ? <Link key={`inline-${index}`} href={inlineLink[1]} className={ARTICLE_LINK_CLASS}>{part}</Link>
+            : <a key={`inline-${index}`} href={inlineLink[1]} target="_blank" rel="noopener noreferrer" className={ARTICLE_LINK_CLASS}>{part}</a>;
         }
 
         return part;
@@ -773,6 +782,10 @@ export default function BlogArticlePage({ post, article = null }) {
                     ? <a href={post.authorUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--border)] underline-offset-2 hover:text-[var(--primary)]">{author}</a>
                     : author}</span>
                 </span>
+                {post.reviewer && <span className="inline-flex items-start gap-[7px]">
+                  <BadgeCheck width={14} height={14} aria-hidden="true" className="mt-[2px] flex-none text-[var(--primary)]" />
+                  <span className="text-[12.5px] font-bold leading-[1.5] text-[var(--muted)]">Reviewed by {post.reviewer}</span>
+                </span>}
                 {publishedLabel && <span className="inline-flex items-center gap-[7px]">
                   <CalendarDays width={14} height={14} aria-hidden="true" className="text-[var(--primary)]" />
                   <span className="text-[12.5px] font-bold text-[var(--muted)]">{publishedLabel}</span>

@@ -105,6 +105,7 @@ import bcPnpDrawDecember102026 from "./bc-pnp-draw-december-10-2026";
 import canadaHolidayTravelEntryChecklist2026 from "./canada-holiday-travel-entry-checklist-2026";
 import expressEntryCecInvitationReviewDecember2026 from "./express-entry-cec-invitation-review-december-2026";
 import lmiaJobBankJobMatchDecember2026 from "./lmia-job-bank-job-match-december-2026";
+import moveToCanadaFromUkNursesDoctorsTrades from "./move-to-canada-from-uk-nurses-doctors-trades";
 
 /** Article bodies keyed by the slug used in `blog-research.js`. */
 export const BLOG_ARTICLES = {
@@ -198,6 +199,7 @@ export const BLOG_ARTICLES = {
   "top-immigration-consultants-canada": topImmigrationConsultantsCanada,
   "procedural-fairness-letter-how-to-respond": proceduralFairnessLetterHowToRespond,
   "choosing-right-immigration-consultant-mississauga": choosingRightImmigrationConsultantMississauga,
+  "move-to-canada-from-uk-nurses-doctors-trades": moveToCanadaFromUkNursesDoctorsTrades,
 };
 
 /** The body for a slug, or null when a post has not been expanded yet. */

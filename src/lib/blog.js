@@ -348,6 +348,13 @@ const BLOG_IMAGE_BY_CATEGORY = {
  * image hosts or runtime downloads.
  */
 const BLOG_IMAGE_BY_RESEARCH_SLUG = {
+  "move-to-canada-from-uk-nurses-doctors-trades": {
+    src: "/images/blog/move-to-canada-from-uk-nurses-doctors-trades.jpg",
+    alt: "Nurse in a UK hospital corridor with a red London bus visible outside",
+    socialSrc: "/images/blog/move-to-canada-from-uk-nurses-doctors-trades.jpg",
+    socialAlt: "A UK nurse in a London hospital corridor, representing healthcare professionals planning a move to Canada",
+    socialType: "image/jpeg",
+  },
   "brampton-oinp-earnings-2026": {
     src: "/images/blog/brampton-oinp-earnings-2026.webp",
     alt: "Hands reviewing paperwork together for an Ontario immigration application",
