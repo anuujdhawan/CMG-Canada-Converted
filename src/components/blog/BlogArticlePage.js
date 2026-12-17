@@ -666,7 +666,7 @@ export default function BlogArticlePage({ post, article = null }) {
   const publishedLabel = publishedDate ? `Published ${publishedDate}` : null;
   const updateLabel = post.updatedLabel || (reviewed ? `Last updated ${reviewed}` : null);
   const author = post.author || site.rcic.consultant.nameWithCredential;
-  const marketingByline = post.marketingLicensee
+  const marketingByline = post.marketingLicensee && post.marketingLicensee !== author
     ? `Published by ${author} · Licensed representative: ${post.marketingLicensee}`
     : `By ${author}`;
   const sourceLinkPlan = buildSourceLinkPlan(article, post);
