@@ -14,6 +14,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { site } from "@/config/site";
+import coverStyles from "./BlogArticlePage.module.css";
 import BlogHero, { TemplateLink } from "./BlogHero";
 import BlogCard from "./BlogCard";
 import TemplateMotion from "@/components/home/TemplateMotion";
@@ -733,7 +734,7 @@ export default function BlogArticlePage({ post, article = null }) {
         }
       />
 
-      <section className="relative z-[2] -mt-[82px] pb-[22px] max-[880px]:-mt-[52px] max-[620px]:-mt-[30px] max-[620px]:pb-3" aria-label="Article cover image">
+      <section className={`${coverStyles.coverSection} relative z-[2] pb-[22px] max-[620px]:pb-3`} aria-label="Article cover image">
         <div className="section-inner mx-auto w-[var(--container)]">
           <figure className="relative isolate m-0 aspect-[16/6] overflow-hidden rounded-[26px] border border-[color-mix(in_srgb,var(--template-on-primary)_18%,var(--border))] bg-[var(--secondary)] shadow-[0_24px_70px_color-mix(in_srgb,var(--cmg-template-deep-surface)_42%,transparent)] max-[620px]:aspect-[16/8]">
             <Image

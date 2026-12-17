@@ -1,0 +1,15 @@
+.coverSection {
+  margin-top: -36px;
+}
+
+@media (max-width: 880px) {
+  .coverSection {
+    margin-top: -24px;
+  }
+}
+
+@media (max-width: 620px) {
+  .coverSection {
+    margin-top: -14px;
+  }
+}
