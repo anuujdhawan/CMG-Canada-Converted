@@ -1,3 +1,5 @@
+import { site } from "../config/site.js";
+
 export const UK_MOVING_BLOG_POSTS = [
   {
     slug: "move-to-canada-from-uk-nurses-doctors-trades",
@@ -9,7 +11,8 @@ export const UK_MOVING_BLOG_POSTS = [
     metaTitle: "Move to Canada from UK: Nurses, Doctors & Trades 2026",
     metaDescription: "NHS nurses, UK doctors and tradespeople: see Canada’s 2026 Express Entry categories, licensing steps, costs and official pathways to permanent residence.",
     source: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html",
-    author: "Chetan Kumbhar",
+    author: site.rcic.consultant.nameWithCredential,
+    authorUrl: site.rcic.profileUrl,
     authorType: "Person",
     publishedAt: "2026-12-15",
     updated: "2026-12-16",
