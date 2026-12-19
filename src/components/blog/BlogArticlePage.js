@@ -40,6 +40,7 @@ const ARTICLE_PRESENTATION = {
     ],
   },
   "how-to-apply-for-express-entry-2026": {
+    useSitewideHeroBackground: true,
     relatedPaths: [
       "/blog/how-to-increase-crs-score",
       "/blog/express-entry-proof-of-funds",
@@ -47,6 +48,7 @@ const ARTICLE_PRESENTATION = {
     ],
   },
   "labour-market-integration-factor-crs": {
+    useSitewideHeroBackground: true,
     relatedPaths: [
       "/blog/how-to-increase-crs-score",
       "/blog/express-entry-category-based-draws",
@@ -54,6 +56,7 @@ const ARTICLE_PRESENTATION = {
     ],
   },
   "how-to-increase-crs-score": {
+    useSitewideHeroBackground: true,
     relatedPaths: [
       "/blog/labour-market-integration-factor-crs",
       "/blog/express-entry-category-based-draws",
@@ -61,6 +64,7 @@ const ARTICLE_PRESENTATION = {
     ],
   },
   "express-entry-proof-of-funds": {
+    useSitewideHeroBackground: true,
     relatedPaths: [
       "/blog/how-to-apply-for-express-entry-2026",
       "/blog/how-to-increase-crs-score",
@@ -68,6 +72,7 @@ const ARTICLE_PRESENTATION = {
     ],
   },
   "express-entry-category-based-draws": {
+    useSitewideHeroBackground: true,
     relatedPaths: [
       "/blog/how-to-increase-crs-score",
       "/blog/labour-market-integration-factor-crs",
@@ -75,6 +80,7 @@ const ARTICLE_PRESENTATION = {
     ],
   },
   "canada-passport-ranks-sixth-2026": {
+    useSitewideHeroBackground: true,
     relatedPaths: [
       "/blog/how-to-apply-for-express-entry-2026",
       "/blog/canadian-citizenship-requirements",
@@ -702,6 +708,11 @@ export default function BlogArticlePage({ post, article = null }) {
   const cover = getResearchBlogImage(post.slug, post.category);
   const coverPosition = getImageObjectPosition(cover.src);
   const presentation = ARTICLE_PRESENTATION[post.slug];
+  const heroBackgroundImage = presentation?.useSitewideHeroBackground
+    ? undefined
+    : cover.heroSrc
+      ? { src: cover.heroSrc, alt: cover.heroAlt }
+      : undefined;
   const guidance = CATEGORY_GUIDANCE[categorySlug] || CATEGORY_GUIDANCE["immigration-guides"];
   const reviewed = formatMonth(post.updated || post.date || post.meta?.lastModified);
   const publishedDate = formatFullDate(post.publishedAt);
@@ -750,7 +761,7 @@ export default function BlogArticlePage({ post, article = null }) {
 
       <BlogHero
         showPortrait={presentation?.showPortrait}
-        backgroundImage={cover.heroSrc ? { src: cover.heroSrc, alt: cover.heroAlt } : undefined}
+        backgroundImage={heroBackgroundImage}
         eyebrow={`${post.marketingLicensee ? `${post.marketingLicensee} · ` : ""}Resources · ${post.category}`}
         title={post.articleTitle || post.title}
         lead={post.description}
