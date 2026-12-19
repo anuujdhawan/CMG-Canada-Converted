@@ -212,8 +212,8 @@ const article = {
   ],
   related: [
     { label: "Express Entry 2026 categories for Brampton workers", href: "/blog/express-entry-2026-categories-brampton-workers", note: "Compare the federal categories and current eligibility basics." },
-    { label: "Express Entry high-wage CRS points: November 2026 changes", href: "/blog/express-entry-high-wage-crs-points-november-2026", note: "Understand the Labour Market Integration factor." },
-    { label: "CRS score Canada: how to improve your ranking", href: "/blog/crs-score-canada-how-to-improve", note: "Review the factors you can plan for and document." },
+    { label: "Express Entry high-wage CRS points: November 2026 changes", href: "/blog/labour-market-integration-factor-crs", note: "Understand the Labour Market Integration factor." },
+    { label: "CRS score Canada: how to improve your ranking", href: "/blog/how-to-increase-crs-score", note: "Review the factors you can plan for and document." },
     { label: "Ontario Workforce Priority stream for Brampton applicants", href: "/blog/oinp-workforce-priority-stream-brampton-2026", note: "Read the separate Ontario route and employer requirements." },
   ],
   sourcesHeading: "Official sources",

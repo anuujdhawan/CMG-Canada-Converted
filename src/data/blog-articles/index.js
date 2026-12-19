@@ -30,12 +30,9 @@ import familyPrTransitionSpaces2027Canada from "./family-pr-transition-spaces-20
 import expressEntryFrenchLanguageDrawNovember2026 from "./express-entry-french-language-draw-november-2026";
 import protectedPersonsPrInitiativeCanada2026 from "./protected-persons-pr-initiative-canada-2026";
 import canadaImmigrationLevelsPlan2027To2029 from "./canada-immigration-levels-plan-2027-2029";
-import expressEntryHighWageCrsPointsNovember2026 from "./express-entry-high-wage-crs-points-november-2026";
 import canadaAsylumProcessChangesNovember2026 from "./canada-asylum-process-changes-november-2026";
 import canadaPrTransitionMeasures2027InCanadaWorkers from "./canada-pr-transition-measures-2027-in-canada-workers";
 import canadaImmigrationLevelsPlan2026 from "./canada-immigration-levels-plan-2026";
-import expressEntryCanada2026Categories from "./express-entry-canada-2026-categories";
-import crsScoreCanadaHowToImprove from "./crs-score-canada-how-to-improve";
 import canadaImmigrationNewsMonthlyIrccUpdate from "./canada-immigration-news-monthly-ircc-update";
 import canadaPrPathways2026 from "./canada-pr-pathways-2026";
 import newPrPathwaysCanada2026 from "./new-pr-pathways-canada-2026";
@@ -57,7 +54,6 @@ import prCardRenewalCanada from "./pr-card-renewal-canada";
 import whatDelaysCanadaImmigrationApplication from "./what-delays-canada-immigration-application";
 import expressEntryFrenchLanguageCategory2026 from "./express-entry-french-language-category-2026";
 import canadianExperienceClass2026Requirements from "./canadian-experience-class-2026-requirements";
-import expressEntryProofOfFunds2026 from "./express-entry-proof-of-funds-2026";
 import expressEntryProfileExpiryWhatToDo from "./express-entry-profile-expiry-what-to-do";
 import expressEntryOinpChanges2026 from "./express-entry-oinp-changes-2026";
 import ontarioPnp2026OinpUpdates from "./ontario-pnp-2026-oinp-updates";
@@ -111,6 +107,12 @@ import canadaHolidayTravelEntryChecklist2026 from "./canada-holiday-travel-entry
 import expressEntryCecInvitationReviewDecember2026 from "./express-entry-cec-invitation-review-december-2026";
 import lmiaJobBankJobMatchDecember2026 from "./lmia-job-bank-job-match-december-2026";
 import moveToCanadaFromUkNursesDoctorsTrades from "./move-to-canada-from-uk-nurses-doctors-trades";
+import canadaPassportRanksSixth2026 from "./canada-passport-ranks-sixth-2026";
+import howToApplyForExpressEntry2026 from "./how-to-apply-for-express-entry-2026";
+import labourMarketIntegrationFactorCrs from "./labour-market-integration-factor-crs";
+import howToIncreaseCrsScore from "./how-to-increase-crs-score";
+import expressEntryProofOfFunds from "./express-entry-proof-of-funds";
+import expressEntryCategoryBasedDraws from "./express-entry-category-based-draws";
 
 /** Article bodies keyed by the slug used in `blog-research.js`. */
 export const BLOG_ARTICLES = {
@@ -158,12 +160,9 @@ export const BLOG_ARTICLES = {
   "express-entry-cec-invitation-review-december-2026": expressEntryCecInvitationReviewDecember2026,
   "lmia-job-bank-job-match-december-2026": lmiaJobBankJobMatchDecember2026,
   "canada-immigration-levels-plan-2027-2029": canadaImmigrationLevelsPlan2027To2029,
-  "express-entry-high-wage-crs-points-november-2026": expressEntryHighWageCrsPointsNovember2026,
   "canada-asylum-process-changes-november-2026": canadaAsylumProcessChangesNovember2026,
   "canada-pr-transition-measures-2027-in-canada-workers": canadaPrTransitionMeasures2027InCanadaWorkers,
   "canada-immigration-levels-plan-2026": canadaImmigrationLevelsPlan2026,
-  "express-entry-canada-2026-categories": expressEntryCanada2026Categories,
-  "crs-score-canada-how-to-improve": crsScoreCanadaHowToImprove,
   "canada-immigration-news-monthly-ircc-update": canadaImmigrationNewsMonthlyIrccUpdate,
   "canada-pr-pathways-2026": canadaPrPathways2026,
   "new-pr-pathways-canada-2026": newPrPathwaysCanada2026,
@@ -185,7 +184,6 @@ export const BLOG_ARTICLES = {
   "what-delays-canada-immigration-application": whatDelaysCanadaImmigrationApplication,
   "express-entry-french-language-category-2026": expressEntryFrenchLanguageCategory2026,
   "canadian-experience-class-2026-requirements": canadianExperienceClass2026Requirements,
-  "express-entry-proof-of-funds-2026": expressEntryProofOfFunds2026,
   "express-entry-profile-expiry-what-to-do": expressEntryProfileExpiryWhatToDo,
   "express-entry-oinp-changes-2026": expressEntryOinpChanges2026,
   "ontario-pnp-2026-oinp-updates": ontarioPnp2026OinpUpdates,
@@ -210,6 +208,12 @@ export const BLOG_ARTICLES = {
   "procedural-fairness-letter-how-to-respond": proceduralFairnessLetterHowToRespond,
   "choosing-right-immigration-consultant-mississauga": choosingRightImmigrationConsultantMississauga,
   "move-to-canada-from-uk-nurses-doctors-trades": moveToCanadaFromUkNursesDoctorsTrades,
+  "canada-passport-ranks-sixth-2026": canadaPassportRanksSixth2026,
+  "how-to-apply-for-express-entry-2026": howToApplyForExpressEntry2026,
+  "labour-market-integration-factor-crs": labourMarketIntegrationFactorCrs,
+  "how-to-increase-crs-score": howToIncreaseCrsScore,
+  "express-entry-proof-of-funds": expressEntryProofOfFunds,
+  "express-entry-category-based-draws": expressEntryCategoryBasedDraws,
 };
 
 /** The body for a slug, or null when a post has not been expanded yet. */

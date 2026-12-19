@@ -200,10 +200,10 @@ const article = {
     },
   ],
   related: [
-    { label: "Express Entry 2026 categories and eligibility", href: "/blog/express-entry-canada-2026-categories", note: "Compare the categories and understand how they fit the Express Entry pool." },
+    { label: "Express Entry 2026 categories and eligibility", href: "/blog/express-entry-category-based-draws", note: "Compare the categories and understand how they fit the Express Entry pool." },
     { label: "French-language category guide for 2026", href: "/blog/express-entry-french-language-category-2026", note: "Review the year’s French category rules and preparation basics." },
-    { label: "CRS score Canada: how to improve your ranking", href: "/blog/crs-score-canada-how-to-improve", note: "See how French results sit alongside other CRS factors." },
-    { label: "Express Entry changes now in effect", href: "/blog/express-entry-high-wage-crs-points-november-2026", note: "Understand the Labour Market Integration factor effective November 3." },
+    { label: "CRS score Canada: how to improve your ranking", href: "/blog/how-to-increase-crs-score", note: "See how French results sit alongside other CRS factors." },
+    { label: "Express Entry changes now in effect", href: "/blog/labour-market-integration-factor-crs", note: "Understand the Labour Market Integration factor effective November 3." },
   ],
   sourcesHeading: "Official sources",
   sources: [

@@ -55,7 +55,7 @@ const article = {
       ],
       related: [
         { href: "/immigrate/express-entry", label: "Express Entry program" },
-        { href: "/blog/express-entry-canada-2026-categories", label: "Express Entry 2026 categories" },
+        { href: "/blog/express-entry-category-based-draws", label: "Express Entry 2026 categories" },
         { href: "/blog/canadian-experience-class-2026-requirements", label: "Canadian Experience Class requirements" },
       ],
     },
@@ -191,7 +191,7 @@ const article = {
   ],
   related: [
     { href: "/blog/canada-pr-pathways-2026", label: "Canada PR pathways: compare the main routes", note: "An evergreen guide to choosing between economic, regional, family and in-Canada pathways." },
-    { href: "/blog/express-entry-canada-2026-categories", label: "Express Entry 2026 categories", note: "Review the category criteria and preparation steps." },
+    { href: "/blog/express-entry-category-based-draws", label: "Express Entry 2026 categories", note: "Review the category criteria and preparation steps." },
     { href: "/blog/ontario-pnp-2026-oinp-updates", label: "Ontario PNP and OINP updates", note: "Explore the provincial pathway and current OINP changes." },
     { href: "/blog/rural-community-immigration-pilot-canada", label: "Rural Community Immigration Program guide", note: "Understand the pilot closure and permanent program transition." },
   ],

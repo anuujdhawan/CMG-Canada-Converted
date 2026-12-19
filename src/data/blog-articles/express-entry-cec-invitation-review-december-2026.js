@@ -161,7 +161,7 @@ export default {
   ],
   related: [
     { href: "/blog/canadian-experience-class-2026-requirements", label: "Canadian Experience Class requirements", note: "Review the work, language and program rules behind CEC eligibility." },
-    { href: "/blog/crs-score-canada-how-to-improve", label: "Understand your CRS score", note: "See how the ranking factors fit together and which details need evidence." },
+    { href: "/blog/how-to-increase-crs-score", label: "Understand your CRS score", note: "See how the ranking factors fit together and which details need evidence." },
     { href: "/blog/express-entry-profile-expiry-what-to-do", label: "What to do when an Express Entry profile expires", note: "Keep profile expiry separate from a round or invitation issue." },
   ],
   sources: [

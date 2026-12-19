@@ -68,7 +68,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Category-based rounds invite eligible candidates who meet the criteria for a specified occupation or language group. The category list, invitation numbers and CRS cut-offs can change between rounds, so treat past scores as context rather than a forecast. IRCC also said invitations would pause while existing profiles are recalculated under the November 3, 2026 CRS changes; check the live rounds page for the latest status. For a concise overview of recent changes across permanent-residence programs, read our [new PR pathways in 2026](/blog/new-pr-pathways-canada-2026) guide."
+        "text": "Category-based rounds invite eligible candidates who meet the criteria for a specified occupation or language group. The category list, invitation numbers and CRS cut-offs can change, so treat past scores as context rather than a forecast. IRCC held category-based rounds through December 17, 2026, including a Researchers round with a 518 cut-off; check the live rounds page for confirmed results. Read our [2026 category-draw guide](/blog/express-entry-category-based-draws) for current categories and eligibility, the [CRS improvement guide](/blog/how-to-increase-crs-score) and [Labour Market Integration explainer](/blog/labour-market-integration-factor-crs) for score planning, and the [Express Entry application steps](/blog/how-to-apply-for-express-entry-2026) and [proof-of-funds guide](/blog/express-entry-proof-of-funds) for the application stage. For other permanent-residence programs, see our [new PR pathways in 2026](/blog/new-pr-pathways-canada-2026) guide."
       },
       {
         "type": "table",
@@ -76,56 +76,68 @@
           [
             "Category",
             "Status",
-            "Typical CRS window",
+            "2026 CRS results through Dec. 17",
             "Who it favours"
           ],
           [
-            "French language proficiency",
-            "Active",
-            "390–420",
+            "French-language proficiency",
+            "NCLC 7+ in all 4 skills",
+            "382–435; latest 424 (Dec. 16)",
             "NCLC 7+ across all four abilities"
           ],
           [
             "Healthcare & social services",
-            "Active",
-            "460–480",
+            "Eligible NOC and work period",
+            "467–475; latest 475 (Sept. 4)",
             "Nurses, PSWs, allied health, social workers"
           ],
           [
-            "Skilled trades",
-            "Active",
-            "390–505",
+            "Trades",
+            "Generally 12 months in an eligible NOC",
+            "476–477; latest 476 (Oct. 1)",
             "Electricians, welders, carpenters, plumbers"
           ],
           [
-            "Education occupations",
-            "Active",
-            "460–480",
+            "Education",
+            "No 2026 round; last 462 (2025)",
+            "No 2026 result",
             "Teachers, ECE workers, education assistants"
           ],
           [
-            "Physicians (Canadian experience)",
-            "New for 2026",
-            "~170",
+            "Physicians with Canadian experience",
+            "Eligible physician work in Canada",
+            "169–223; latest 198 (Sept. 3)",
             "GPs and specialists with qualifying Canadian work"
           ],
           [
-            "Senior managers (Canadian experience)",
-            "New for 2026",
-            "~430",
+            "Senior managers with Canadian experience",
+            "Eligible management NOC and Canadian work",
+            "389–429; latest 389 (Sept. 16)",
             "NOC 00012–00015 with Canadian management experience"
           ],
           [
-            "STEM occupations",
-            "Dormant",
-            "480–490",
-            "Software, data, engineering — inactive since 2024"
+            "STEM",
+            "Eligible NOC and work period",
+            "547 (Nov. 26)",
+            "Science, technology, engineering and mathematics occupations"
           ],
           [
-            "Provincial nomination",
-            "Active",
-            "700+",
-            "Reflects the flat +600 CRS bonus"
+            "Transport",
+            "Eligible occupation under current instructions",
+            "470–477; latest 477 (Oct. 28)",
+            "Occupations listed in IRCC's current category instructions"
+          ],
+          [
+            "Skilled military recruits",
+            "Qualifying Canadian Armed Forces offer",
+            "367–368; latest 367 (Dec. 14)",
+            "Eligible recruits with a qualifying offer"
+          ],
+          [
+            "Researchers with Canadian experience",
+            "Eligible Canadian research work",
+            "518 (Dec. 17)",
+            "Research occupations listed in the current instructions"
           ]
         ]
       },
@@ -199,7 +211,7 @@
           ],
           [
             "5. Government fee",
-            "CAD $1,365 per adult applicant (right of permanent residence fee included)"
+            "CAD $1,590 per adult applicant (processing fee and right of permanent residence fee; checked Dec. 19, 2026)"
           ],
           [
             "6. Submission",
@@ -254,7 +266,7 @@
       },
       {
         "type": "paragraph",
-        "text": "A: Yes — a provincial nomination adds 600 CRS points, which places nearly any nominated candidate above recent draw cutoffs, so eligibility is checked against all ten provinces as standard practice."
+        "text": "A: An enhanced provincial nomination adds 600 CRS points under the current CRS rules, but a nomination and an invitation are separate decisions. We can discuss provincial and territorial options that fit your background without treating a points bonus or past cut-off as a guarantee."
       },
       {
         "type": "paragraph",
@@ -285,7 +297,12 @@
           "Canadian Experience Class → /immigrate/canadian-experience-class",
           "Federal Skilled Trades → /immigrate/federal-skilled-trades",
           "Provincial Nominee Program → /immigrate/provincial-nominee-program-all-provinces-consolidated",
-          "CRS Calculator (tool) → /tools/crs-calculator-canada"
+          "CRS Calculator (tool) → /tools/crs-calculator-canada",
+          "How to Apply for Express Entry → /blog/how-to-apply-for-express-entry-2026",
+          "How to Increase Your CRS Score → /blog/how-to-increase-crs-score",
+          "Labour Market Integration Factor → /blog/labour-market-integration-factor-crs",
+          "Express Entry Proof of Funds → /blog/express-entry-proof-of-funds",
+          "Category-Based Draws → /blog/express-entry-category-based-draws"
         ]
       },
       {

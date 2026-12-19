@@ -150,8 +150,8 @@ export default {
   ],
   related: [
     { href: "/blog/brampton-express-entry-researchers-november-2026", label: "Express Entry researcher update for Brampton academics", note: "See how the federal change applies in a local planning context." },
-    { href: "/blog/express-entry-high-wage-crs-points-november-2026", label: "November 2026 Express Entry points changes", note: "Read about the separate Labour Market Integration factor and job-offer rules." },
-    { href: "/blog/express-entry-canada-2026-categories", label: "Express Entry category-based selection", note: "Compare the Researchers category with other current invitation categories." },
+    { href: "/blog/labour-market-integration-factor-crs", label: "November 2026 Express Entry points changes", note: "Read about the separate Labour Market Integration factor and job-offer rules." },
+    { href: "/blog/express-entry-category-based-draws", label: "Express Entry category-based selection", note: "Compare the Researchers category with other current invitation categories." },
   ],
   sourcesHeading: "Official sources",
   sources: [

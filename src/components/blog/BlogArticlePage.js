@@ -39,6 +39,48 @@ const ARTICLE_PRESENTATION = {
       "/blog/choosing-right-immigration-consultant-mississauga",
     ],
   },
+  "how-to-apply-for-express-entry-2026": {
+    relatedPaths: [
+      "/blog/how-to-increase-crs-score",
+      "/blog/express-entry-proof-of-funds",
+      "/blog/express-entry-category-based-draws",
+    ],
+  },
+  "labour-market-integration-factor-crs": {
+    relatedPaths: [
+      "/blog/how-to-increase-crs-score",
+      "/blog/express-entry-category-based-draws",
+      "/blog/how-to-apply-for-express-entry-2026",
+    ],
+  },
+  "how-to-increase-crs-score": {
+    relatedPaths: [
+      "/blog/labour-market-integration-factor-crs",
+      "/blog/express-entry-category-based-draws",
+      "/blog/how-to-apply-for-express-entry-2026",
+    ],
+  },
+  "express-entry-proof-of-funds": {
+    relatedPaths: [
+      "/blog/how-to-apply-for-express-entry-2026",
+      "/blog/how-to-increase-crs-score",
+      "/blog/express-entry-category-based-draws",
+    ],
+  },
+  "express-entry-category-based-draws": {
+    relatedPaths: [
+      "/blog/how-to-increase-crs-score",
+      "/blog/labour-market-integration-factor-crs",
+      "/blog/how-to-apply-for-express-entry-2026",
+    ],
+  },
+  "canada-passport-ranks-sixth-2026": {
+    relatedPaths: [
+      "/blog/how-to-apply-for-express-entry-2026",
+      "/blog/canadian-citizenship-requirements",
+      "/blog/canadian-citizenship-by-descent-bill-c3",
+    ],
+  },
 };
 
 /**

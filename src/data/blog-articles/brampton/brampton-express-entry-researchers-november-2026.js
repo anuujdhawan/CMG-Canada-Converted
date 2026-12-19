@@ -134,7 +134,7 @@ const article = {
   ],
   related: [
     { href: "/blog/express-entry-2026-categories-brampton-workers", label: "Express Entry categories for Brampton workers", note: "Review the wider 2026 category list and evidence checks." },
-    { href: "/blog/express-entry-high-wage-crs-points-november-2026", label: "November 2026 Express Entry points changes", note: "See how the separate Labour Market Integration factor works." },
+    { href: "/blog/labour-market-integration-factor-crs", label: "November 2026 Express Entry points changes", note: "See how the separate Labour Market Integration factor works." },
     { href: "/blog/brampton-stem-express-entry-draw-2026", label: "Brampton STEM draw guide", note: "Understand how a category round differs from eligibility." },
   ],
   sourcesHeading: "Official sources",

@@ -29,7 +29,7 @@ const FEATURED_BLOG_SLUGS = [
   "temporary-resident-permit-canada",
   "express-entry-oinp-changes-2026",
   "canada-immigration-levels-plan-2026",
-  "express-entry-canada-2026-categories",
+  "express-entry-category-based-draws",
   "provincial-nominee-program-canada-2026",
   "canada-work-permit-types-2026",
   "canada-study-permit-2026",

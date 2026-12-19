@@ -30,7 +30,7 @@ export function articleStructuredData(post, article) {
   const nodes = [
     {
       "@context": "https://schema.org",
-      "@type": post.authorUrl || post.authorType === "Person" ? "BlogPosting" : "Article",
+      "@type": post.schemaType || (post.authorUrl || post.authorType === "Person" ? "BlogPosting" : "Article"),
       "@id": `${url}#article`,
       headline: articleTitle,
       description: post.description,
@@ -84,6 +84,24 @@ export function articleStructuredData(post, article) {
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    });
+  }
+
+  if (article?.howTo?.steps?.length) {
+    nodes.push({
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "@id": `${url}#how-to`,
+      name: article.howTo.name || articleTitle,
+      description: article.howTo.description || post.description,
+      inLanguage: "en-CA",
+      step: article.howTo.steps.map((step, index) => ({
+        "@type": "HowToStep",
+        position: index + 1,
+        name: step.name,
+        text: step.text,
+        ...(step.url ? { url: `${url}#${step.url}` } : {}),
       })),
     });
   }

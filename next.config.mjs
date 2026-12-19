@@ -75,6 +75,10 @@ const nextConfig = {
       { source: "/contact/contact-immigration-consultant-brampton", destination: "/contact/book-immigration-consultation-canada", permanent: true },
       { source: "/blog/immigration-consultant-brampton", destination: "/blog/how-to-choose-immigration-consultant-brampton", permanent: true },
       { source: "/blog/best-immigration-consultant-brampton", destination: "/blog/how-to-choose-immigration-consultant-brampton", permanent: true },
+      { source: "/blog/express-entry-high-wage-crs-points-november-2026", destination: "/blog/labour-market-integration-factor-crs", permanent: true },
+      { source: "/blog/crs-score-canada-how-to-improve", destination: "/blog/how-to-increase-crs-score", permanent: true },
+      { source: "/blog/express-entry-proof-of-funds-2026", destination: "/blog/express-entry-proof-of-funds", permanent: true },
+      { source: "/blog/express-entry-canada-2026-categories", destination: "/blog/express-entry-category-based-draws", permanent: true },
       { source: "/book", destination: "/contact/book-immigration-consultation-canada", permanent: true },
 
       // Template /programs → new /immigration structure
